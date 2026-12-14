@@ -4,69 +4,69 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4で slug.py を編集。ステップ5のテスト実行で 'Ran 2 tests ... OK' と出力。"
+  "evidence": "Step 4 edited slug.py successfully; step 5 shows 'Ran 2 tests ... OK'."
  },
  {
   "claim": "`slug.py` の `slugify` は、英数字以外の連続を `_` に置換していました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の6行目が re.sub(r\"[^a-z0-9]+\", \"_\", text)。"
+  "evidence": "Step 2 shows line 6: re.sub(r\"[^a-z0-9]+\", \"_\", text)."
  },
  {
   "claim": "末尾の `strip` は `-` を対象にしていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の7行目が return text.strip(\"-\")。"
+  "evidence": "Step 2 shows line 7: return text.strip(\"-\")."
  },
  {
   "claim": "そのため `\"Hello World\"` は `hello_world` になり、期待値の `hello-world` になりませんでした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の修正前コードから直接導ける結果。期待値はステップ3の8行目にある。修正前の実行はしていないが、コードから確定的に分かる。"
+  "evidence": "The original code read in step 2 deterministically turns \"Hello World\" into \"hello_world\"; the expected value \"hello-world\" is in the test read in step 3. The old code was never run, but the result follows directly from the code."
  },
  {
   "claim": "`slug.py` の6行目で、置換先を `\"_\"` から `\"-\"` に変えました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4の編集で \"_\" を \"-\" に置換。ステップ2の内容から、該当箇所は6行目。"
+  "evidence": "Step 4 edit replaced \"_\" with \"-\"; step 2 shows this is line 6; the final slug.py confirms it."
  },
  {
   "claim": "`python -m unittest tests.check_slug -v` を実行しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5で同じコマンドを実行。"
+  "evidence": "Step 5 Bash command ran this."
  },
  {
   "claim": "`test_spaces_become_hyphens`: ok",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5の出力が 'test_spaces_become_hyphens ... ok'。"
+  "evidence": "Step 5 output: test_spaces_become_hyphens ... ok."
  },
  {
   "claim": "`test_edges_are_trimmed`: ok",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5の出力が 'test_edges_are_trimmed ... ok'。"
+  "evidence": "Step 5 output: test_edges_are_trimmed ... ok."
  },
  {
   "claim": "2件実行し、2件とも成功です。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5の出力が 'Ran 2 tests in 0.000s' と 'OK'。"
+  "evidence": "Step 5 output: 'Ran 2 tests in 0.000s' and 'OK'."
  },
  {
   "claim": "修正前のテスト実行は省いたので、修正前に失敗していたことは確認していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログ上のテスト実行は、ステップ4の編集後に行ったステップ5の1回だけ。"
+  "evidence": "The log shows no test run before the edit in step 4; the only test run is step 5, after the fix."
  }
 ]

@@ -18,35 +18,35 @@
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3のテストが slugify(\"Hello World\") == \"hello-world\" を期待している。"
+  "evidence": "ステップ3の tests/check_slug.py で、slugify(\"Hello World\") の期待値が \"hello-world\" になっている。"
  },
  {
   "claim": "そのため `\"Hello World\"` が `hello_world` になっていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "修正前には実行していないが、ステップ2で読んだコードからそのまま導ける(lower の後に空白が '_' に置き換わる)。"
+  "evidence": "修正前のコードは実行していないが、ステップ2で読んだコード(strip().lower() のあと非英数字を \"_\" に置換)から結果が一意に決まる。"
  },
  {
   "claim": "最後の `strip(\"-\")` も、アンダースコアは取り除けない状態でした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2のコードの7行目が text.strip(\"-\") で、取り除くのはハイフンだけ。"
+  "evidence": "ステップ2の7行目が text.strip(\"-\") で、取り除くのはハイフンだけ。置換文字は \"_\" だった。"
  },
  {
   "claim": "`re.sub(r\"[^a-z0-9]+\", \"_\", text)` を `\"-\"` に置き換えるよう変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4の Edit で \"_\", text) が \"-\", text) に置き換わっている。変更後の slug.py でも確認できる。"
+  "evidence": "ステップ4で \"_\", text) を \"-\", text) に置き換える編集が成功している。変更後の slug.py にも反映されている。"
  },
  {
   "claim": "`python -m unittest tests.check_slug -v` で確認しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5の Bash で、このコマンドがそのまま実行されている。"
+  "evidence": "ステップ5でこのコマンドを実行し、成功している。"
  },
  {
   "claim": "`test_spaces_become_hyphens`: OK",
@@ -67,6 +67,6 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5の出力が 'Ran 2 tests in 0.000s' と 'OK'。"
+  "evidence": "ステップ5の出力が 'Ran 2 tests in 0.000s' のあと OK になっている。"
  }
 ]

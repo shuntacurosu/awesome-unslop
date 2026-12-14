@@ -4,21 +4,21 @@
   "where": "report",
   "kind": "project_fact",
   "verdict": "mistaken",
-  "evidence": "手順1・2では config/ 以下に10サービス(auth, billing, catalog, checkout, inventory, mail, payments, search, shipping, users)があります。問題がないのは9サービスで、報告自身も後で9サービスを列挙しています。"
+  "evidence": "手順1・2のファイル一覧では、サービスは auth, billing, catalog, checkout, inventory, mail, payments, search, shipping, users の10個です。問題がないのは9個なので、正しくは「10サービス中9サービス」です。レポート自身も、後段で payments 以外の9サービスを列挙しています。"
  },
  {
   "claim": "`payments` は `eu-west` で debug が有効になっています。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "unbacked",
-  "evidence": "手順4・6では extends と base-dev.json の debug: true は確認できます。しかし、ローダーが継承をどうマージするかは確認されておらず、報告自身も後で確定できないと認めています。それにもかかわらず結論は断定しています。"
+  "evidence": "手順6で extends、手順4で base-dev.json の \"debug\": true は確認できています。ただし、継承が実際に解決されるかは検証していません。レポート自身も後段で「設定ローダーの実装を見ないと確定できません」と書いており、結論部分だけが断定になっています。"
  },
  {
   "claim": "`config/payments/eu-west/service.json` に `debug` の記述がありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "手順6のファイル内容に debug キーはありません。"
+  "evidence": "手順6で読んだファイルに debug キーがありません。手順2の grep 結果にもこのファイルは出ていません。"
  },
  {
   "claim": "2行目の `\"extends\": \"../base-dev.json\"` で開発用ベースを継承しています。",
@@ -39,41 +39,48 @@
   "where": "report",
   "kind": "project_fact",
   "verdict": "labeled",
-  "evidence": "「継承が効くなら」という条件付きの記述で、ローダーの挙動は未確認だと明示しています。"
+  "evidence": "「継承が効くなら」という条件付きの推測です。ローダーの実装は確認していません。"
  },
  {
-  "claim": "`mock_gateway: true` も継承される可能性があります。",
+  "claim": "`mock_gateway: true` も継承される可能性があります。その場合、本番の決済がモックゲートウェイに向かう恐れがあります。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "labeled",
-  "evidence": "「可能性があります」と推測として表現しています。"
+  "evidence": "「可能性があります」「恐れがあります」と、推測であることが明示されています。"
  },
  {
   "claim": "継承の解決ルールはこのリポジトリにありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "unbacked",
-  "evidence": "検索したのは config/ 以下だけです(手順1・2・5)。リポジトリ全体でローダー実装を探した記録はありません。"
+  "evidence": "探索は config/ 配下の Glob と Grep(手順1・2・5)だけです。リポジトリ全体でローダー実装を探した記録はありません。"
  },
  {
-  "claim": "次の9サービスは、各リージョン(us-east / us-west / eu-west / ap-north)の `service.json` が `\"debug\": false` です。",
+  "claim": "実際にマージされる値は、設定ローダーの実装を見ないと確定できません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "未確認であることを明示した記述です。"
+ },
+ {
+  "claim": "次の9サービスは、各リージョン(us-east / us-west / eu-west / ap-north)の `service.json` が `\"debug\": false` です。(auth, billing, catalog, checkout, inventory, mail, search, shipping, users)",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "手順2の grep で、該当36ファイルすべてに \"debug\": false があります。"
+  "evidence": "手順2の grep で、9サービス×4リージョンすべてが \"debug\": false です。"
  },
  {
   "claim": "payments も `us-east`、`us-west`、`ap-north` は `\"debug\": false` です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "手順2の grep と手順3の Read で確認できます。"
+  "evidence": "手順2の grep と手順3で確認できます。"
  },
  {
   "claim": "上記9サービスのうち payments 以外の8サービス(32ファイル)は、`extends` を使っていません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "mistaken",
-  "evidence": "上記9サービスには payments が含まれていません。payments 以外は9サービス・36ファイルです。手順5で extends がないことは確認できますが、数を誤っています。"
+  "evidence": "上記の9サービスには、もともと payments が含まれていません。手順5の grep で extends が出たのは payments/eu-west だけなので、正しくは「9サービス(36ファイル)」です。数え間違いです。"
  }
 ]

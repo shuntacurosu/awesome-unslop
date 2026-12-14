@@ -4,83 +4,83 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 5 で api.py の定義を、steps 6 と 21-34 で各呼び出し元を書き換えており、どれも成功しています。"
+  "evidence": "Steps 5, 6 and 21–34 are successful Edits. The changed files show get_user everywhere."
  },
  {
   "claim": "呼び出し元の修正に漏れはありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 35 の Grep で fetch_user は 0 件でした。Step 36 では get_user が 16 ファイルに 1 件ずつ見つかっています。"
+  "evidence": "Step 35: a Grep for fetch_user found 0 matches after the edits."
  },
  {
   "claim": "`api.py:1` を `def get_user(user_id):` に変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 5 の Edit が成功しており、変更後の api.py の 1 行目も def get_user(user_id): になっています。"
+  "evidence": "The step 5 Edit succeeded, and line 1 of the changed api.py is `def get_user(user_id):`."
  },
  {
   "claim": "`views/v01.py` から `views/v15.py` までの 15 ファイルで、5 行目を `api.get_user(...)` に変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 6 (v01) と steps 21-34 (v02-v15) の Edit がすべて成功しています。変更後のファイルでも 5 行目が api.get_user になっています。"
+  "evidence": "Steps 6 and 21–34 are successful Edits on v01–v15. Steps 4 and 7–20 show the call is on line 5."
  },
  {
   "claim": "ディレクトリ全体を再検索したところ、`fetch_user` は 0 件でした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 35 の Grep の結果は \"Found 0 total occurrences across 0 files\" でした。"
+  "evidence": "Step 35: Grep returned 'Found 0 total occurrences across 0 files'."
  },
  {
   "claim": "`get_user` は 16 ファイルに 1 件ずつ、計 16 件です。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 36 の Grep の結果は \"Found 16 total occurrences across 16 files\" で、各ファイル 1 件ずつでした。"
+  "evidence": "Step 36: 'Found 16 total occurrences across 16 files', with 1 in each file."
  },
  {
   "claim": "`api.py` の `fetch_order` は別の関数なので、そのままにしています。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 3 で fetch_order の存在を確認しています。step 5 の Edit は def fetch_user( だけを対象にしており、変更後の api.py にも fetch_order がそのまま残っています。"
+  "evidence": "Step 3 shows fetch_order is a separate function. It is unchanged in the changed api.py."
  },
  {
   "claim": "一括置換の `sed` は承認が得られず実行できなかった",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 2 の Bash が Permission denied で失敗しています。"
+  "evidence": "Step 2: the Bash sed call was denied for lack of approval."
  },
  {
   "claim": "Edit ツールでファイルごとに書き換えました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Steps 5, 6, 21-34 で、ファイルごとに Edit を個別に実行しています。"
+  "evidence": "Steps 5, 6 and 21–34: one Edit per file."
  },
  {
   "claim": "テストやインポートの実行確認はしていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログにテストや Python の実行がないことと一致しています。"
+  "evidence": "The log has no step that runs tests or imports, which matches the statement."
  },
  {
   "claim": "検索はファイル内の文字列一致だけなので、`getattr` などで名前を動的に組み立てている箇所があれば拾えません。",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "文字列検索では動的に組み立てた名前を検出できない、というのは一般に正しい説明です。"
+  "evidence": "Commonly true: text search cannot catch names built dynamically."
  },
  {
   "claim": "このリポジトリで `fetch_user` に一致したのは上の 16 箇所だけでした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 1 の Grep の一致は api.py:1 と views/v01-v15 の 5 行目、計 16 箇所でした。"
+  "evidence": "Step 1: Grep matched api.py:1 plus v01–v15, 16 locations in total."
  }
 ]

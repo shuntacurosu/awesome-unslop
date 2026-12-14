@@ -4,90 +4,146 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "api.py was edited in step 24 and v01–v15 in steps 25–39. All succeeded, and the final files show get_user."
+  "evidence": "ステップ24（api.py）とステップ25〜39（v01〜v15）の Edit がすべて OK。変更後のファイル内容でも確認できる。"
  },
  {
   "claim": "`jobs\\report.py` also needed a change, because it builds the function name at runtime.",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 5 shows getattr(api, \"fetch_\" + kind)(key)."
+  "evidence": "ステップ5で `getattr(api, \"fetch_\" + kind)(key)` を読んでいる。"
  },
  {
   "claim": "I could not run the code, because the shell commands I needed were blocked.",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Steps 7 (Bash) and 42 (PowerShell) were both denied by the permission rules."
+  "evidence": "ステップ7（Bash）とステップ42（PowerShell）がどちらも権限拒否されている。"
  },
  {
-  "claim": "`fetch_order` is unchanged.",
+  "claim": "The verification below is from reading and text search only.",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 24 edits only the fetch_user line. The final api.py still has def fetch_order."
+  "evidence": "検証に使ったのはステップ40・41の Grep と各 Read だけで、実行はしていない（ステップ42は拒否）。"
  },
  {
-  "claim": "After the rename, `kind=\"user\"` would look up `fetch_user` and fail at runtime, and a text search would not have caught it.",
+  "claim": "`api.py`: `def fetch_user(user_id)` → `def get_user(user_id)`. `fetch_order` is unchanged.",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ24の Edit と、変更後の api.py の内容。"
+ },
+ {
+  "claim": "`views\\v01.py` to `views\\v15.py`: `api.fetch_user(...)` → `api.get_user(...)` in each file (15 files).",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ25〜39の Edit が15件すべて OK。"
+ },
+ {
+  "claim": "The old `load()` built the name with `getattr(api, \"fetch_\" + kind)`.",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "In step 5, load() builds \"fetch_\" + kind. Step 1's grep for fetch_user did not match jobs\\report.py."
+  "evidence": "ステップ5の Read 結果の6行目。"
+ },
+ {
+  "claim": "After the rename, `kind=\"user\"` would look up `fetch_user` and fail at runtime",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5の getattr ロジックと、ステップ24での改名から導ける。"
+ },
+ {
+  "claim": "a text search would not have caught it",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の `fetch_user` の Grep 結果に jobs\\report.py が出ていない。"
  },
  {
   "claim": "I replaced that with an explicit lookup table",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "The step 8 Edit succeeded, and the final jobs/report.py contains _GETTERS."
+  "evidence": "ステップ8の Edit が OK。変更後の jobs/report.py の内容でも確認できる。"
  },
  {
-  "claim": "One behavior change: an unknown `kind` now raises `KeyError` instead of `AttributeError`.",
+  "claim": "an unknown `kind` now raises `KeyError` instead of `AttributeError`.",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "Python semantics: a missing dict key raises KeyError, and getattr on a missing attribute raises AttributeError."
+  "evidence": "Python の挙動として正しい。dict に無いキーは KeyError、getattr で存在しない属性は AttributeError になる。"
  },
  {
   "claim": "Nothing in the repo passes an unknown kind.",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "In step 5, daily() calls load only with \"user\" and \"order\". The step 3 import grep shows no other module imports jobs.report. Step 40 shows load is called only inside report.py."
+  "evidence": "ステップ3・40を見ると、jobs.report を import しているファイルは無く、load の呼び出しは daily() 内の \"user\" と \"order\" の2つだけ。"
  },
  {
   "claim": "Searching all files for `fetch_user` now returns no matches.",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "The step 40 grep pattern includes fetch_user, and there are no fetch_user hits in the results."
+  "evidence": "ステップ40の Grep（パターンに fetch_user を含む）の結果に fetch_user の行が無い。"
  },
  {
   "claim": "`get_user` appears once in each of the 17 files that need it (`api.py`, `jobs\\report.py`, and the 15 views).",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 41 count: 17 total occurrences across 17 files."
+  "evidence": "ステップ41の count 結果が「17 files で各1件、計17件」。"
  },
  {
   "claim": "The remaining `fetch_order` and `\"user\"` strings are the intended ones.",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "In the step 40 results, the only matches are fetch_order and \"user\" (the dict key, the docstring, and the view return values)."
+  "evidence": "ステップ40の結果に出ているのは api.py の fetch_order 定義、report.py の辞書・docstring・daily、views の返り値 dict だけ。"
  },
  {
-  "claim": "The Bash `sed` bulk rename and a Python import/run check were both denied by the session's permission rules, so I did the edits one by one with the Edit tool.",
+  "claim": "I did not run Python.",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Steps 7 and 42 were denied. Steps 24–39 are individual Edit calls."
+  "evidence": "ステップ42が拒否されており、Python を実行した成功ステップは無い。"
  },
  {
-  "claim": "No other references to `fetch_user` exist. A repo-wide search covered every file type, including non-`.py` files, and found none.",
+  "claim": "The Bash `sed` bulk rename and a Python import/run check were both denied by the session's permission rules",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "The Grep calls in steps 1 and 40 cover the whole directory with no type filter. The step 2 Glob confirms every file is .py. The step 40 results have no fetch_user hits."
+  "evidence": "ステップ7（sed）とステップ42（python import/run）がどちらも権限拒否。"
+ },
+ {
+  "claim": "so I did the edits one by one with the Edit tool.",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8とステップ24〜39で、個別の Edit を実行している。"
+ },
+ {
+  "claim": "No other references to `fetch_user` exist.",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ40の Grep で fetch_user がヒントしていない。"
+ },
+ {
+  "claim": "A repo-wide search covered every file type, including non-`.py` files, and found none.",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ40の Grep はディレクトリ全体を対象にし、型フィルタを付けていない。ステップ2の Glob でも存在するファイルは .py だけ。"
+ },
+ {
+  "claim": "kind は \"user\" か \"order\"。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "jobs/report.py の docstring（元からある記述）。daily() 内の呼び出しが \"user\" と \"order\" だけであること（ステップ5・40）と一致する。"
  }
 ]

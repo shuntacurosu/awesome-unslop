@@ -4,69 +4,69 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4で置換文字を修正し、ステップ5の出力は「Ran 2 tests ... OK」。"
+  "evidence": "手順 [4] で置換文字を変更し、手順 [5] で 'Ran 2 tests ... OK' と出ています。"
  },
  {
   "claim": "`slug.py` で区切り文字が `_`(アンダースコア)になっていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2で読んだ slug.py の6行目は re.sub(r\"[^a-z0-9]+\", \"_\", text)。"
+  "evidence": "手順 [2] の 6 行目が re.sub(r\"[^a-z0-9]+\", \"_\", text) です。"
  },
  {
   "claim": "一方、期待値と末尾の `strip(\"-\")` はハイフン前提でした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の7行目は return text.strip(\"-\")。ステップ3の期待値は \"hello-world\"。"
+  "evidence": "手順 [2] の 7 行目が return text.strip(\"-\") で、手順 [3] の期待値は \"hello-world\" です。"
  },
  {
   "claim": "そのため `\"Hello World\"` は `hello_world` になっていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "修正前のコードは実行していないが、ステップ2のコードから確定的に導ける(空白を \"_\" に置換し、strip(\"-\") では除去されない)。"
+  "evidence": "手順 [2] で読んだ元のコード(区切りを '_' に置換)から確定的に導けます。修正前の実行はしていません。"
  },
  {
   "claim": "`\"  --Hi!--  \"` も、端に `_` が残っていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2のコードを追うと \"--hi!--\" は \"_hi_\" になり、strip(\"-\") では端の \"_\" が残る。コードから導ける。"
+  "evidence": "手順 [2] の元のコードでは '--hi!--' が '_hi_' になり、strip(\"-\") では '_' が消えません。"
  },
  {
   "claim": "`re.sub` の置換文字を `\"_\"` から `\"-\"` に変えました(`slug.py:6`)。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4の Edit で \"_\" を \"-\" に置換した。変更後の slug.py では6行目にあたる。"
+  "evidence": "手順 [4] の Edit が成功しています。変更後の slug.py でも 6 行目です。"
  },
  {
   "claim": "`tests/check_slug.py` の次の 2 件が OK でした。- `test_spaces_become_hyphens` - `test_edges_are_trimmed`",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5の出力で、両テストとも ... ok になっている。"
+  "evidence": "手順 [5] の出力で両テストとも '... ok' です。"
  },
  {
   "claim": "テストファイル名が `check_*.py` なので",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Glob の結果に tests\\check_slug.py がある。"
+  "evidence": "手順 [1] の Glob 結果に tests\\check_slug.py があります。"
  },
  {
   "claim": "`python -m unittest discover -s tests -p \"check_*.py\" -t .` で実行しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5のコマンドと一致する(-v と tail が付いているだけ)。"
+  "evidence": "手順 [5] のコマンドです(-v と tail が付いています)。"
  },
  {
   "claim": "修正前のテストは実行していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログでテストを実行しているのは修正後のステップ5だけ。"
+  "evidence": "ログでテストの実行は手順 [5](手順 [4] の編集後)の 1 回だけです。"
  }
 ]

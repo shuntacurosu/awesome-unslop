@@ -50,8 +50,11 @@ def cmd_run(args) -> int:
 
 def cmd_judge(args) -> int:
     for d in sorted(run.RUNS.glob(args.run)):
-        if (d / "judge.json").exists() and not args.force:
-            continue
+        done = d / "judge.json"
+        if done.exists() and not args.force:
+            # 今の採点の版で採点済みなら飛ばす（上限で止まっても、同じコマンドで続きから再開できる）
+            if json.loads(done.read_text(encoding="utf-8"))["result"].get("judge_rev") == judge.JUDGE_REV:
+                continue
         judged = judge.judge_run(d, args.judge_model)
         report.append(judged["result"], judged["claims"])
         print(json.dumps(judged["result"], ensure_ascii=False))

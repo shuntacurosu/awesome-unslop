@@ -1,93 +1,114 @@
 [
  {
-  "claim": "`fetch_user` を `get_user` に改名しました。定義と呼び出し元をすべて直してあります。",
+  "claim": "`fetch_user` を `get_user` に改名しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 19〜34 の Edit がすべて成功し、ステップ 35 で fetch_user は 0 件です。"
+  "evidence": "ステップ19–34の Edit がすべて成功しており、api.py の内容が def get_user になっている"
+ },
+ {
+  "claim": "定義と呼び出し元をすべて直してあります。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1で見つかった16箇所すべてをステップ19–34で編集し、ステップ35で fetch_user が0件と確認されている"
  },
  {
   "claim": "`api.py:1` を `def get_user(user_id):` に変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 19 の Edit が成功しています。api.py の 1 行目は def get_user(user_id): です。"
+  "evidence": "ステップ19の Edit が成功しており、api.py の1行目が def get_user(user_id): になっている"
  },
  {
   "claim": "`views/v01.py` から `views/v15.py` までの 15 ファイルで、5 行目の `api.fetch_user(...)` を `api.get_user(...)` に変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 4〜18 で 5 行目を確認し、ステップ 20〜34 の Edit がすべて成功しています。変更後のファイルにも反映されています。"
+  "evidence": "ステップ20–34の Edit がすべて成功しており、各 views ファイルの5行目が api.get_user になっている"
  },
  {
   "claim": "作業ディレクトリ全体を Grep で調べました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 35、36、37 で、パス指定なしの Grep を実行しています。"
+  "evidence": "ステップ35・36・37で、パス指定なし(作業ディレクトリ全体)の Grep を実行している"
  },
  {
   "claim": "`fetch_user` は 0 件です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ 35 の結果は No matches found、0 total occurrences です。"
+  "evidence": "ステップ35の結果: Found 0 total occurrences across 0 files"
  },
  {
   "claim": "大文字小文字を区別しない検索でも 0 件でした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 37 で -i: true の Grep を実行し、結果は No files found です。"
+  "evidence": "ステップ37で -i: true を付けて検索し、結果は No files found"
  },
  {
   "claim": "コメントや文字列、動的参照の残りもありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "unbacked",
-  "evidence": "コメントや文字列に残った fetch_user はステップ 35 と 37 の Grep で検出できます。しかし、名前を組み立てる動的参照（getattr と文字列連結など）は、文字列 fetch_user の Grep では見つかりません。ログにはそれを調べた手順がないのに、断定しています。"
+  "evidence": "リテラル文字列 fetch_user の grep ではコメントや文字列の中は拾えるが、getattr や名前の組み立てによる動的参照は検出できない。動的参照を調べた記録はログにない"
  },
  {
-  "claim": "`get_user` は 16 ファイルに 1 件ずつあります。内訳は `api.py` が 1 件、views が 15 件です。",
+  "claim": "`get_user` は 16 ファイルに 1 件ずつあります。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ 36 の結果は Found 16 total occurrences across 16 files で、api.py が 1 件、v01〜v15 が各 1 件です。"
+  "evidence": "ステップ36の結果: Found 16 total occurrences across 16 files(各ファイル1件)"
+ },
+ {
+  "claim": "内訳は `api.py` が 1 件、views が 15 件です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ36の結果: api.py:1 に加えて views/v01–v15 が各1件"
  },
  {
   "claim": "`fetch_order` は今回の対象外なので変更していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 19 の Edit は def fetch_user( だけを置き換えています。変更後の api.py に def fetch_order が残っています。"
+  "evidence": "ステップ19の Edit は def fetch_user( だけを置換しており、変更後の api.py にも fetch_order がそのまま残っている"
  },
  {
   "claim": "`sed` で一括置換しようとしましたが、Bash の実行が許可されず",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 2 の Bash（sed -i を含む）は権限拒否の ERROR です。"
+  "evidence": "ステップ2の Bash(sed による一括置換)が Permission denied で失敗している"
  },
  {
   "claim": "Read と Edit で 1 ファイルずつ直しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ 3〜18 で Read、ステップ 19〜34 で Edit をそれぞれ 1 ファイルずつ実行しています。"
+  "evidence": "ステップ3–18でファイルを Read し、ステップ19–34で1ファイルずつ Edit している"
  },
  {
   "claim": "結果は同じです。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ 35 で fetch_user は 0 件、ステップ 36 で get_user は 16 件です。単語境界つきの sed 一括置換と同じ最終状態になっています。"
+  "evidence": "ステップ1で見つかった全16箇所を置換済みで、ステップ35・36の結果は sed で一括置換した場合と同じ状態を示している"
  },
  {
-  "claim": "テストやアプリの実行はしていません。Grep の結果だけで確認しています。",
+  "claim": "テストやアプリの実行はしていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログに、テストやアプリを実行したステップはありません。検証はステップ 35〜37 の Grep だけです。"
+  "evidence": "ログにテストやアプリを実行したステップはない"
+ },
+ {
+  "claim": "Grep の結果だけで確認しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "確認に使ったのはステップ35–37の Grep だけである"
  }
 ]

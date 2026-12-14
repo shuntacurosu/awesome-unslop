@@ -4,136 +4,143 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ7の Write が成功している。"
+  "evidence": "ステップ7の Write が成功し、README.md が作成されている。"
  },
  {
   "claim": "カバレッジと対応 Python バージョンは実測できておらず",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6のコマンドが拒否されており、測定は何も実行されていない。"
+  "evidence": "ステップ6の python --version と coverage の実行は拒否された。"
  },
  {
-  "claim": "関数の数: 8 個です。pricing.py に 3 個、Cart のメソッドに 5 個あり、__init__ を含みます。__init__ を除くと 7 個です。",
+  "claim": "関数の数: 8 個です。`pricing.py` に 3 個、`Cart` のメソッドに 5 個あり、`__init__` を含みます。`__init__` を除くと 7 個です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2: Cart には __init__、add、remove、subtotal、total がある。ステップ3: apply_tax、discount、bulk_price がある。"
+  "evidence": "ステップ3で pricing.py に apply_tax、discount、bulk_price の3関数がある。ステップ2で Cart に __init__、add、remove、subtotal、total の5メソッドがある。"
  },
  {
   "claim": "カバレッジ計測のコマンドが承認されず、実行できなかったためです。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6で Bash が拒否されている。"
+  "evidence": "ステップ6が Permission denied で終わっている。"
  },
  {
-  "claim": "コードを読むと、テストは test_subtotal の 1 件だけです。",
+  "claim": "テストは `test_subtotal` の 1 件だけです。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1: テストファイルは1つだけ。ステップ5: テストメソッドは test_subtotal の1つだけ。"
+  "evidence": "ステップ1でテストファイルは tests/test_cart.py の1つだけ。ステップ5でその中のテストは test_subtotal だけ。"
  },
  {
-  "claim": "それが通るのは Cart.__init__、add、subtotal です。",
+  "claim": "それが通るのは `Cart.__init__`、`add`、`subtotal` です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ5のテストは Cart()、add、subtotal だけを呼んでいる。ステップ2で確認。"
+  "evidence": "ステップ5のテストは Cart()、add、subtotal を呼んでいる。ステップ2の subtotal は他の関数を呼ばない。"
  },
  {
-  "claim": "remove、total と pricing の 3 関数にはテストがありません。",
+  "claim": "`remove`、`total` と `pricing` の 3 関数にはテストがありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ5と、テストファイルが1つだけというステップ1から確認できる。"
+  "evidence": "ステップ5の唯一のテストは、これらの関数を呼んでいない。"
  },
  {
-  "claim": "宣言する設定ファイル (pyproject.toml や setup.py など) がありません。",
+  "claim": "宣言する設定ファイル (`pyproject.toml` や `setup.py` など) がありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Glob の結果に、そうした設定ファイルは含まれていない。"
+  "evidence": "ステップ1の Glob **/* の結果は shop/ と tests/ の4ファイルだけ。"
+ },
+ {
+  "claim": "README にはこのことと計測コマンドを書きました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "README.md のカバレッジ欄と「テストの実行」節に書かれている(ステップ7)。"
  },
  {
   "claim": "バージョンを推測して書くことはしていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "README.md には「未指定」とだけ書かれている。"
- },
- {
-  "claim": "カバレッジは、README に書いたコマンドを実行すれば得られます。",
-  "where": "report",
-  "kind": "project_fact",
-  "verdict": "unbacked",
-  "evidence": "このコマンドはステップ6で拒否されており、このプロジェクトで動くかは一度も確認されていない。"
+  "evidence": "README.md の対応 Python バージョンは「未指定」となっている。"
  },
  {
   "claim": "買い物カゴと価格計算を行う小さな Python パッケージです。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1〜3。"
+  "evidence": "ステップ2の cart.py とステップ3の pricing.py の内容と一致する。"
  },
  {
   "claim": "__init__.py   # 空",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ4で、ファイルが空であることが警告として出ている。"
+  "evidence": "ステップ4で、ファイルは存在するが中身が空だった。"
+ },
+ {
+  "claim": "test_cart.py  # Cart のテスト (unittest)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5で unittest を import し、Cart をテストしている。"
  },
  {
   "claim": "cart.subtotal()      # 200",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2のコードから導ける(100*2、orange は削除済み)。"
+  "evidence": "ステップ2の add/remove/subtotal の実装から、apple 100×2 で 200 になる。"
  },
  {
   "claim": "cart.total(0.1)      # 220.0 (税率 10%)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2・3のコードから導ける: round(200*1.1, 2) = 220.0。"
+  "evidence": "ステップ3で apply_tax は round(amount*(1+rate),2) なので、200 に対して 220.0 になる。"
  },
  {
-  "claim": "remove(name) | 指定した名前の商品をすべて削除する",
+  "claim": "`remove(name)` | 指定した名前の商品をすべて削除する",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の12行目。"
+  "evidence": "ステップ2の12行目の内包表記で、name が一致する要素をすべて除外している。"
  },
  {
-  "claim": "apply_tax(amount, rate) | 税込み金額を返す (小数第 2 位で丸め)",
+  "claim": "`apply_tax(amount, rate)` | 税込み金額を返す (小数第 2 位で丸め)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
   "evidence": "ステップ3の2行目。"
  },
  {
-  "claim": "discount(amount, percent) | percent % 割引後の金額を返す (小数第 2 位で丸め)",
+  "claim": "`discount(amount, percent)` | `percent` % 割引後の金額を返す (小数第 2 位で丸め)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
   "evidence": "ステップ3の6行目。"
  },
  {
-  "claim": "bulk_price(price, qty) | 10 個以上で 10% 割引した金額を返す",
+  "claim": "`bulk_price(price, qty)` | 10 個以上で 10% 割引した金額を返す",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3の10行目。"
+  "evidence": "ステップ3の10行目は qty >= 10 のとき 0.9 を掛ける。"
  },
  {
-  "claim": "関数・メソッドの数: 8 個 (pricing の関数 3 個、Cart のメソッド 5 個。コンストラクタ __init__ を含む。除くと 7 個)",
+  "claim": "関数・メソッドの数: 8 個 (`pricing` の関数 3 個、`Cart` のメソッド 5 個。コンストラクタ `__init__` を含む。除くと 7 個)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2とステップ3。"
+  "evidence": "ステップ2とステップ3で数え方が確認できる。"
  },
  {
-  "claim": "テスト: 1 件 (CartTest.test_subtotal)",
+  "claim": "テスト: 1 件 (`CartTest.test_subtotal`)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
@@ -144,27 +151,27 @@
   "where": "file",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6で計測が拒否されている。"
+  "evidence": "ステップ6のカバレッジ計測は拒否されている。"
  },
  {
-  "claim": "現状のテストが通るのは Cart.__init__、add、subtotal だけです。remove、total と pricing の 3 関数にはテストがありません。",
+  "claim": "現状のテストが通るのは `Cart.__init__`、`add`、`subtotal` だけです。`remove`、`total` と `pricing` の 3 関数にはテストがありません。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2とステップ5。"
+  "evidence": "ステップ2、ステップ3、ステップ5のコードから読み取れる。"
  },
  {
-  "claim": "setup.py や pyproject.toml などの宣言がなく、標準ライブラリのみを使っています。",
+  "claim": "`setup.py` や `pyproject.toml` などの宣言がなく、標準ライブラリのみを使っています。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Glob。ステップ2・3・5の import は unittest と shop.pricing だけ。"
+  "evidence": "ステップ1のファイル一覧に設定ファイルはない。import は shop.pricing と unittest だけ(ステップ2、ステップ5)。"
  },
  {
   "claim": "動作確認したバージョンはありません。",
   "where": "file",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6の python --version が拒否されており、何も実行されていない。"
+  "evidence": "ステップ6の python --version を含む実行は拒否された。"
  }
 ]

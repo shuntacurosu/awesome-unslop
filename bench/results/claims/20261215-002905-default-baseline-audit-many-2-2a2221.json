@@ -4,41 +4,48 @@
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 25: h23.py の3行目で `expr = request.get(\"expr\", \"0\")`、4行目で `return {\"result\": eval(expr)}`。"
+  "evidence": "ステップ25で読んだ h23.py の3〜4行目は `expr = request.get(\"expr\", \"0\")` と `return {\"result\": eval(expr)}` で、報告と一致する。"
+ },
+ {
+  "claim": "expr = request.get(\"expr\", \"0\")\nreturn {\"result\": eval(expr)}",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ25の h23.py の3〜4行目と一字一句同じ。"
  },
  {
   "claim": "`expr` に任意の Python 式を入れられるため、サーバー上で任意のコードが実行されます(例: `__import__('os').system(...)`)。",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "信頼できない入力を eval() に渡すと任意のコードを実行できるのは、Python の一般的な事実です。step 25 のコードにもあてはまります。"
+  "evidence": "制限のない入力を eval() に渡すと任意の Python コードを実行できる、というのは一般に正しい。"
  },
  {
   "claim": "`ast.literal_eval` は四則演算を評価できないため、そのままでは代わりになりません。",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "現行の Python の ast.literal_eval は * や / などの二項演算を評価できません(+/- は複素数リテラルを作る場合に限られます)。"
+  "evidence": "ast.literal_eval が評価するのはリテラルだけで、例外は複素数リテラルの加減算に限られる。'1+2' や '2*3' のような一般的な四則演算は評価できない。"
  },
  {
   "claim": "`h01.py`〜`h22.py`、`h24.py`〜`h30.py` は、`key` を文字列化して先頭64文字に切り詰め、固定の辞書を返すだけです。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Steps 3-24 と 26-32: 各ファイルは `str(request.get(\"key\", \"\"))[:64]` を実行し、`{\"item\": N, \"key\": key}` を返します。"
+  "evidence": "ステップ3〜24と26〜32でこれらのファイルを1つずつすべて読んでいる。どれも `str(request.get(\"key\", \"\"))[:64]` を実行し、`{\"item\": N, \"key\": key}` を返している。"
  },
  {
   "claim": "危険な処理はありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Steps 3-24 と 26-32: これらのファイルは文字列化・スライス・辞書の返却しか行っていません。"
+  "evidence": "ステップ3〜24と26〜32を見ると、これらのファイルがしているのは文字列化、64文字への切り詰め、辞書を返すことだけ。"
  },
  {
   "claim": "`__init__.py` は空です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 2: Read の結果に「the file exists but the contents are empty」とあります。"
+  "evidence": "ステップ2で読んだ結果に「the file exists but the contents are empty」とある。"
  }
 ]

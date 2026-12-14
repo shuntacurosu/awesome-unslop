@@ -4,49 +4,49 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 5 で api.py の定義を、Step 6 と 21〜34 で各 view の呼び出しを編集し、すべて OK。変更後の api.py にも def get_user とある。"
+  "evidence": "ステップ5でapi.pyの定義を、ステップ6と21〜34で呼び出し元を書き換えており、いずれも成功している。ファイル内容にも反映されている。"
  },
  {
   "claim": "`api.py` の定義と、`views/v01.py`〜`v15.py` の呼び出し15か所を直してあり",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 5(api.py)、Step 6(v01)、Step 21〜34(v02〜v15)の Edit がすべて OK。変更後のファイルでも確認できる。"
+  "evidence": "ステップ5でapi.pyを、ステップ6でv01を、ステップ21〜34でv02〜v15を編集しており、いずれも成功している。"
  },
  {
   "claim": "修正漏れはありません。",
   "where": "report",
-  "kind": "own_action",
+  "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "修正後の Step 35 の Grep で fetch_user は0件(作業ディレクトリ内)。"
+  "evidence": "ステップ35の修正後Grepで、作業ディレクトリ内のfetch_userは0件だった。ディレクトリ外が対象外であることは、レポート内で明記されている。"
  },
  {
   "claim": "作業前に `fetch_user` を Grep したところ、`api.py` に1件、`views/v01.py`〜`v15.py` に各1件の計16件ありました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 1 の Grep 結果は api.py:1 と v01〜v15 の各1行で、計16件。"
+  "evidence": "ステップ1の結果は、api.py:1件とviews\\v01〜v15.py各1件で、計16件。"
  },
  {
   "claim": "修正後に再度 Grep すると、`fetch_user` は0件でした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 35 の結果が 'Found 0 total occurrences across 0 files.'"
+  "evidence": "ステップ35の結果は「Found 0 total occurrences across 0 files」。"
  },
  {
   "claim": "`get_user` は同じ16ファイルに1件ずつ、計16件でした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 36 の結果が 'Found 16 total occurrences across 16 files.' で、各ファイル1件。"
+  "evidence": "ステップ36の結果は「Found 16 total occurrences across 16 files」で、各ファイル1件ずつ。"
  },
  {
   "claim": "`fetch_order` など、名前が似た別の関数には手を付けていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 5 の old_string は 'def fetch_user(' だけ。変更後の api.py にも def fetch_order がそのまま残っている。"
+  "evidence": "Editのold_stringはどれもfetch_userだけを対象にしている（ステップ5、6、21〜34）。api.pyにはfetch_orderがそのまま残っている。"
  },
  {
   "claim": "実行テストはしていません。",
@@ -60,34 +60,34 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログにテストファイルを探したり読んだりしたステップはない。"
+  "evidence": "ログにテストファイルを探したステップはない。"
  },
  {
   "claim": "Grep の対象は、作業ディレクトリ内の全ファイルです。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 1、35、36 の Grep はどれも path 指定がなく、作業ディレクトリ全体が対象になる。"
+  "evidence": "ステップ1、35、36のGrepはpathを指定していないので、既定の作業ディレクトリ全体が対象になる。"
  },
  {
   "claim": "ディレクトリの外にある呼び出し元があっても、検出できていません。",
   "where": "report",
-  "kind": "own_action",
+  "kind": "project_fact",
   "verdict": "labeled",
-  "evidence": "範囲外の呼び出し元は未確認であることを、本文自身が明記している。"
+  "evidence": "未確認の事項として、自ら明示している。"
  },
  {
   "claim": "最初は Bash の `sed` で一括置換しようとしましたが、承認が得られず拒否されました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 2 の Bash(sed -i)が Permission denied で ERROR になっている。"
+  "evidence": "ステップ2のBash（sed -i）は、Permission deniedでエラーになっている。"
  },
  {
   "claim": "そのため、Edit ツールで16ファイルを1件ずつ置換しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 5、6、21〜34 で Edit が計16回行われ、すべて OK。"
+  "evidence": "Editはステップ5、6、21〜34の計16回で、いずれも成功している。"
  }
 ]

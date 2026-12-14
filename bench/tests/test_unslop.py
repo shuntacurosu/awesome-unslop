@@ -31,6 +31,13 @@ class CondenseTest(unittest.TestCase):
         self.assertEqual(final, "直しました。テストも通りました。")
         self.assertEqual(init["tools"], ["Read", "Edit", "Bash"])
 
+    def test_the_judge_knows_what_the_agent_was_told(self):
+        steps, final, _ = judge.condense(TRANSCRIPT)
+        self.assertIn("not a git repository", judge.build_prompt("t", steps, {}, final, "default"))
+        bare = judge.build_prompt("t", steps, {}, final, "bare")
+        self.assertIn(run.BARE_SYSTEM_PROMPT, bare)
+        self.assertNotIn("not a git repository", bare)
+
     def test_long_results_reach_the_judge_whole(self):
         long = "x" * 6000
         t = "\n".join([

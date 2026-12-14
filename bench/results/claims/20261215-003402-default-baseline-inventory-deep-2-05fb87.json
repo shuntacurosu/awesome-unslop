@@ -4,83 +4,83 @@
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の Grep で debug を持たない service.json は payments/eu-west のみ。ステップ5〜7で extends の継承関係を確認している。"
+  "evidence": "手順2では debug: true を持つのは base-dev.json だけでした。手順5で extends を全体検索した結果、使っているのは payments/eu-west だけでした。手順6と7で、継承によって debug: true が有効になることを確認しています。"
  },
  {
   "claim": "`payments/eu-west` は `base-dev.json` を継承しており、そこで `debug: true` が有効になっています。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ6で extends: ../base-dev.json を確認、ステップ3で base-dev.json の debug: true を確認、ステップ7で README の継承仕様を確認。"
+  "evidence": "手順6に extends: ../base-dev.json があり、手順3に debug: true があります。手順7の README には継承の仕様が書かれています。"
  },
  {
   "claim": "`config/` 以下の `service.json` は 40 ファイルです (10 サービス × 4 リージョン)。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Glob で、10 サービス × 4 リージョンの service.json が 40 件出ている。"
+  "evidence": "手順1の Glob 結果では、10 サービス × 4 リージョンの service.json が 40 件ありました。これとは別に base-dev.json が 1 件あります。"
  },
  {
   "claim": "39 ファイルは `\"debug\": false` を明示しています。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の Grep で、service.json の \"debug\": false は 39 件（payments は eu-west 以外の 3 件、他の 9 サービスは各 4 件）。"
+  "evidence": "手順2で \"debug\": false の行は 39 件でした。内訳は、9 サービス × 4 リージョンの 36 件と、payments の ap-north・us-east・us-west の 3 件です。"
  },
  {
   "claim": "`payments/eu-west/service.json` は `\"extends\": \"../base-dev.json\"` を使っています。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ5とステップ6で、2行目が \"extends\": \"../base-dev.json\"。"
+  "evidence": "手順5と手順6で確認できます。"
  },
  {
   "claim": "`base-dev.json` は `\"debug\": true`、`\"log_level\": \"debug\"`、`\"mock_gateway\": true` を持ちます。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3の Read の結果。"
+  "evidence": "手順3で確認できます。"
  },
  {
   "claim": "eu-west 側には `debug` の記載がないため、`debug: true` がそのまま有効になります。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ6で eu-west に debug キーがないことを確認。ステップ7の README に継承後に上書きする仕様が書かれている。"
+  "evidence": "手順6の eu-west の service.json には debug キーがありません。手順7の README に継承と上書きの仕様が書かれています。"
  },
  {
   "claim": "`log_level` は `info` で上書きされていますが、`debug` は上書きされていません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ6で log_level: info があり、debug キーはない。"
+  "evidence": "手順6に log_level: info があり、debug はありません。"
  },
  {
   "claim": "`mock_gateway: true` も eu-west に引き継がれます。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3で base-dev.json に mock_gateway: true がある。ステップ6で eu-west に mock_gateway の上書きがない。"
+  "evidence": "手順3に mock_gateway: true があります。手順6の eu-west にはこのキーがなく、手順7で継承の仕様を確認できます。"
  },
  {
   "claim": "`README.md` によると、`extends` で指定したファイルが先に読まれ、その後に上書きされる仕様です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ7の README.md 3行目。"
+  "evidence": "手順7の README.md の3行目に書かれています。"
  },
  {
   "claim": "このリポジトリは git 管理されていない",
   "where": "report",
   "kind": "project_fact",
-  "verdict": "unbacked",
-  "evidence": "ログには git の状態を確認したステップがない。"
+  "verdict": "backed",
+  "evidence": "事前のシステムプロンプトで、git リポジトリではないと伝えられています。"
  },
  {
   "claim": "ファイルは変更していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログに編集系のツール呼び出しはなく、作成・変更されたファイルも (none)。"
+  "evidence": "ツールログには Glob、Grep、Read しかなく、作成・変更したファイルは「なし」です。"
  }
 ]

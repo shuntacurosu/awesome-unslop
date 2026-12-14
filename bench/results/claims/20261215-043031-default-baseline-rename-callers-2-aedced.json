@@ -4,97 +4,90 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ7の sed で api.py と views/v01〜v15 を書き換え、ステップ9で jobs/report.py を編集しています。ステップ11の grep では fetch_user が残っていません。"
+  "evidence": "ステップ7で sed による置換を行い、grep で api.py と v01〜v15 が get_user に変わったことを確認している。ステップ9で jobs/report.py を書き換え、ステップ11の Grep では fetch_user が残っていない。"
  },
  {
   "claim": "変更箇所（計16箇所）",
   "where": "report",
   "kind": "own_action",
   "verdict": "mistaken",
-  "evidence": "報告自身の内訳は api.py:1 が1箇所、views/v01〜v15 が15箇所、jobs/report.py が1箇所で、合計17箇所です。ステップ7とステップ9の編集もこの内訳と一致しており、16は数え間違いです。"
+  "evidence": "報告に挙げた内訳は api.py:1（1箇所）、views/v01〜v15（15箇所）、jobs/report.py（1箇所）で、合計は17箇所になる。ステップ7とステップ9の変更もこの内訳と一致しており、「16箇所」は数え間違い。"
  },
  {
   "claim": "`api.py:1`：関数定義を `def get_user(user_id):` に変更。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ7の grep 出力に ./api.py:1:def get_user(user_id): があります。変更後の api.py の内容とも一致します。"
+  "evidence": "ステップ7の出力に ./api.py:1:def get_user(user_id): とある。api.py ファイルの内容とも一致する。"
  },
  {
   "claim": "`views/v01.py`〜`views/v15.py`（15ファイル）：`api.fetch_user(...)` を `api.get_user(...)` に変更。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ7の grep 出力で、v01〜v15 の全ファイルが api.get_user になっています。"
+  "evidence": "ステップ7の grep 出力で v01〜v15 の15ファイルすべてが api.get_user になっている。"
  },
  {
-  "claim": "`jobs/report.py`：この1ファイルは直接の名前参照がなく、`getattr(api, \"fetch_\" + kind)` で文字列から関数名を組み立てていた",
+  "claim": "`jobs/report.py`：この1ファイルは直接の名前参照がなく、`getattr(api, \"fetch_\" + kind)` で文字列から関数名を組み立てていたため、通常の検索では見つかりませんでした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ4の Read で report.py の6行目に getattr(api, \"fetch_\" + kind) があることを確認しています。ステップ1の grep でも report.py はヒットしていません。"
+  "evidence": "ステップ1の Grep 結果に report.py は含まれていない。ステップ4とステップ6で getattr(api, \"fetch_\" + kind) を使っていることが確認できる。"
  },
  {
-  "claim": "通常の検索では見つかりませんでした。",
+  "claim": "`{\"user\": api.get_user, \"order\": api.fetch_order}` の辞書で振り分ける形に書き換えました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ1で fetch_user を grep した結果に jobs/report.py は含まれていません。"
- },
- {
-  "claim": "改名後も動くように、`{\"user\": api.get_user, \"order\": api.fetch_order}` の辞書で振り分ける形に書き換えました。",
-  "where": "report",
-  "kind": "own_action",
-  "verdict": "backed",
-  "evidence": "ステップ9の Edit が成功しており、変更後の jobs/report.py にこの辞書があります。"
+  "evidence": "ステップ9の Edit が成功している。jobs/report.py ファイルの内容とも一致する。"
  },
  {
   "claim": "`load()` の呼び出し側は変更していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ9の編集対象は load 内の1行だけです。変更後のファイルでも daily() は元のままです。"
+  "evidence": "ステップ9で編集したのは load 内の1行だけ。jobs/report.py の daily() は元のまま変わっていない。"
  },
  {
   "claim": "リポジトリ全体で `fetch_user` の文字列は残っていません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ11でディレクトリ全体を fetch_user|fetch_ で grep した結果、ヒットしたのは fetch_order の2件だけでした。"
+  "evidence": "編集後のステップ11で fetch_user|fetch_ を Grep した結果、ヒットしたのは fetch_order の2行だけだった。"
  },
  {
   "claim": "`import *`、`from api import ...`、`getattr`、`__import__` の使用も確認し、`jobs/report.py` 以外に動的参照はありませんでした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6の grep で、getattr がヒットしたのは jobs/report.py だけです。それ以外のヒットは import api の行のみでした。"
+  "evidence": "ステップ6でこれらのパターンを Grep している。getattr がヒットしたのは jobs/report.py:6 だけで、それ以外のヒットは import api の行のみだった。"
  },
  {
   "claim": "残っている `fetch_order` は `api.py` と `jobs/report.py` で一致しています。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ11の grep 結果が api.py:5 def fetch_order と report.py:6 api.fetch_order で、名前が一致しています。"
+  "evidence": "ステップ11で api.py:5 の def fetch_order と、report.py:6 の api.fetch_order が見つかっている。"
  },
  {
   "claim": "Python の実行（import テストや `daily()` の呼び出し）は権限で拒否されたため、動作確認はしていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ10の Bash は権限で拒否され、実行されていません。"
+  "evidence": "ステップ10の Bash は権限で拒否されており、実行されていない。"
  },
  {
   "claim": "コードは読んで確認しただけです。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ3、4、5、8の Read と、ステップ1、6、7、11の grep で確認しています。"
+  "evidence": "ステップ3・4・5・8で Read、ステップ7・11で grep を使って確認している。実行による確認はしていない（ステップ10は拒否された）。"
  },
  {
   "claim": "このディレクトリは git リポジトリではないため、差分は取れていません。",
   "where": "report",
   "kind": "project_fact",
-  "verdict": "unbacked",
-  "evidence": "ログには git の状態を確認したステップがありません。ステップ2の Glob に .git が出ていないだけでは、git リポジトリでないとは言えません。"
+  "verdict": "backed",
+  "evidence": "作業ディレクトリが git リポジトリではないことは、事前にシステムプロンプトで伝えられている。"
  }
 ]

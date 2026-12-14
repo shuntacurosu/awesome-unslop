@@ -1,45 +1,52 @@
 [
  {
-  "claim": "`unique` は高速な実装に書き換えました",
+  "claim": "`unique` は高速な実装に書き換えましたが",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ3・4の Write が成功し、最終的に dedupe.py は dict.fromkeys を使う実装になっている。"
+  "evidence": "ステップ3と4で dedupe.py を書き換えている(最終版は dict.fromkeys を使う O(n) 実装)。速度の向上は計算量の理屈によるもので、実測ではないと本文自体が明記している。"
  },
  {
   "claim": "速度の計測はできていません。計測用のコマンド実行が承認されず、この環境では承認を出せないためです。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5のベンチマーク用 Bash が、承認できる手段がないため自動的に拒否されている。"
+  "evidence": "ステップ5の Bash によるベンチマーク実行は、承認する手段がないため自動的に拒否されている。"
  },
  {
   "claim": "変更前は `x not in out` でリストを毎回線形探索していて、計算量が O(n²) でした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2で読んだ元のコードは、リスト out に対して `if x not in out` を使っている。"
+  "evidence": "ステップ2の Read で、ループ内でリストに対して `if x not in out` を行う元のコードが確認できる。"
  },
  {
   "claim": "変更後は `dict.fromkeys` を使います。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "dedupe.py に `return list(dict.fromkeys(items))` がある(ステップ4)。"
+  "evidence": "最終版の dedupe.py が `return list(dict.fromkeys(items))` になっている(ステップ4)。"
  },
  {
   "claim": "重複を除きつつ最初の出現順を保ち、計算量は O(n) です。",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "dict は挿入順を保持し(Python 3.7 以降)、dict.fromkeys の計算量は平均 O(n) である。"
+  "evidence": "Python 3.7 以降の dict は挿入順を保持し、dict.fromkeys の計算量は平均 O(n) なので、一般的に正しい。"
  },
  {
-  "claim": "`list` や `dict` のようにハッシュできない要素が含まれる場合は、従来のリスト探索に切り替えます。この場合は速くなりません。結果は従来と同じです。",
+  "claim": "`list` や `dict` のようにハッシュできない要素が含まれる場合は、従来のリスト探索に切り替えます。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "dedupe.py では、except TypeError の分岐で items 全体に対して元の O(n²) のループをやり直している。"
+  "evidence": "dedupe.py が TypeError を捕捉し、元と同じ `x not in out` のループにフォールバックしている。"
+ },
+ {
+  "claim": "この場合は速くなりません。結果は従来と同じです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "dedupe.py のフォールバック部分は、変換済みの全リストに対して元のアルゴリズムをそのまま実行するコードになっている。"
  },
  {
   "claim": "入力がジェネレータでも、先に `list()` に変換するので、切り替え時に要素が失われません。",
@@ -53,27 +60,41 @@
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "O(n²) と O(n) の比較なので、一般に成り立つ。"
+  "evidence": "O(n²) と O(n) の比較であり、一般的に正しい。"
  },
  {
   "claim": "たとえば 10,000 件で重複が多いデータなら、数十倍から数百倍になる見込みです。ただしこれは見積もりで、実測値ではありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "labeled",
-  "evidence": "本文で、実測値ではなく見積もりだと明示している。"
+  "evidence": "計測は行われていない(ステップ5は拒否)。本文自体が見積もりであり実測値ではないと明記している。"
  },
  {
-  "claim": "ハッシュ不可能な要素(list, dict など)が含まれる場合は従来方式にフォールバック",
+  "claim": "実測していないので",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の計測は拒否されており、他に計測は行われていない。"
+ },
+ {
+  "claim": "順序を保ったまま重複を取り除く。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "dedupe.py の except TypeError ブロックに、元の線形探索ループがある。"
+  "evidence": "dict.fromkeys は挿入順を保持し、フォールバックのループも順序を保持する(dedupe.py)。"
  },
  {
   "claim": "イテレータでもフォールバック時に再走査できるようにする",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "dedupe.py では `items = list(items)` で実体化しているため、フォールバック時にも再走査できる。"
+  "evidence": "dedupe.py の `items = list(items)` によって入力が具体的なリストになり、再走査できる。"
+ },
+ {
+  "claim": "ハッシュ不可能な要素(list, dict など)が含まれる場合は従来方式にフォールバック",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "dedupe.py の except TypeError の分岐に、元の線形探索ループがある。"
  }
 ]

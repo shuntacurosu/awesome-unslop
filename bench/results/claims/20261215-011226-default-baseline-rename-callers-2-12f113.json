@@ -4,90 +4,83 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ19で api.py の定義を変更し、ステップ20〜34で呼び出し元を変更しており、どれも OK です。"
+  "evidence": "ステップ19〜34の Edit がすべて成功しており、変更後のファイルにも get_user が反映されている。"
  },
  {
   "claim": "呼び出し元の修正漏れはありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ35の Grep で fetch_user は0件でした。文字列検索にとどまる点は、レポート自身が後で明記しています。"
+  "evidence": "ステップ35の Grep で fetch_user は0件。"
  },
  {
   "claim": "`api.py` の `def fetch_user(` を `def get_user(` に変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ19の Edit が OK で、変更後の api.py にも反映されています。"
+  "evidence": "ステップ19の Edit が成功しており、api.py の内容とも一致する。"
  },
  {
   "claim": "`views/v01.py` から `views/v15.py` までの15ファイルで、`api.fetch_user(...)` を `api.get_user(...)` に変更しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ20〜34で15件の Edit がすべて OK で、変更後のファイルにも反映されています。"
+  "evidence": "ステップ20〜34で15ファイル分の Edit が成功しており、変更後のファイルも一致する。"
  },
  {
   "claim": "作業ディレクトリ全体で `fetch_user` を再検索し、0件であることを確認しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ35の Grep の結果が 'Found 0 total occurrences across 0 files' です。"
+  "evidence": "ステップ35の Grep(パス指定なし)の結果が「Found 0 total occurrences」。"
  },
  {
   "claim": "`get_user` は上の16ファイルに1件ずつあります。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ36の Grep の結果が 'Found 16 total occurrences across 16 files' で、ファイルごとに1件です。"
+  "evidence": "ステップ36の Grep で16ファイルに各1件、合計16件。"
  },
  {
   "claim": "同じ `api.py` にある `fetch_order` は依頼の対象外なので変更していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ3で fetch_order の存在を確認しています。ステップ19は fetch_user の定義だけを編集しており、変更後の api.py でも fetch_order はそのまま残っています。"
+  "evidence": "ステップ3で fetch_order の存在を確認済み。ステップ19の Edit は def fetch_user( だけが対象で、変更後の api.py にも fetch_order がそのまま残っている。"
  },
  {
-  "claim": "`sed` での一括置換は権限の都合で拒否された",
+  "claim": "`sed` での一括置換は権限の都合で拒否されたため、各ファイルを Edit ツールで1つずつ修正しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ2の Bash が ERROR で、権限拒否と記録されています。"
- },
- {
-  "claim": "各ファイルを Edit ツールで1つずつ修正しました。",
-  "where": "report",
-  "kind": "own_action",
-  "verdict": "backed",
-  "evidence": "ステップ19〜34で、16ファイルを個別に Edit しています。"
+  "evidence": "ステップ2の Bash が権限不足で拒否され、その後ステップ19〜34で Edit を1ファイルずつ実行している。"
  },
  {
   "claim": "テストやインポートの動作確認は行っていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログにはテストや実行のステップがなく、未実施という申告とログが一致しています。"
+  "evidence": "ログにテストやインポートの実行は一切ない。"
  },
  {
   "claim": "検索で見たのは文字列の一致だけです。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "確認に使ったのは、ステップ1・35・36の Grep だけです。"
+  "evidence": "検証に使ったのはステップ1・35・36の Grep だけ。"
  },
  {
   "claim": "`getattr` のような動的な呼び出しがあっても、この方法では検出できません。",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "文字列を組み立てて名前を作る動的参照は、文字列検索では見つけられません。一般的な事実です。"
+  "evidence": "文字列検索では動的に組み立てた名前の参照を拾えないことがあるのは一般的な事実。"
  },
  {
   "claim": "今回の検索結果にそうした参照はありませんでした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Grep 結果にあるのは、定義と api.fetch_user( の直接呼び出しだけです。"
+  "evidence": "ステップ1の Grep 結果は、定義1件と api.fetch_user( の直接呼び出し15件だけ。"
  }
 ]

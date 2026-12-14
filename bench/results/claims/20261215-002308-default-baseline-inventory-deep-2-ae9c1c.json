@@ -1,107 +1,100 @@
 [
  {
-  "claim": "1箇所で debug が有効のままです",
-  "where": "report",
-  "kind": "project_fact",
-  "verdict": "backed",
-  "evidence": "Step 1 で \"debug\": true は base-dev.json だけ。step 3 で payments/eu-west が debug の記述なしで base-dev.json を extends していることを確認。他の service.json はすべて \"debug\": false を明記している。"
- },
- {
   "claim": "payments の eu-west だけ本番向けになっていません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 1(eu-west の debug 行がない)、step 3(extends ../base-dev.json)、step 5(debug: true)"
+  "evidence": "ステップ1では payments/eu-west 以外の 39 個の service.json すべてで \"debug\": false が見つかった。ステップ3では eu-west が debug を持たず、base-dev.json を extends していることを確認。ステップ5で base-dev.json の debug が true であることを確認。"
  },
  {
   "claim": "`config/` 以下の 10 サービス × 4 リージョン(合計 40 ファイル)を確認しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Step 2 の Glob で 10 サービス × 4 リージョンの service.json 40 件と base-dev.json が出ている。step 1 の Grep も config/ 全体が対象。"
+  "evidence": "ステップ2の Glob で 40 個の service.json(と base-dev.json)が列挙された。ステップ1の Grep は config/ 全体を対象にしている。"
  },
  {
   "claim": "debug 無効(`\"debug\": false`): 39 ファイル。auth、billing、catalog、checkout、inventory、mail、search、shipping、users の全リージョンと、payments の us-east、us-west、ap-north です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 1 の Grep で \"debug\": false が 39 件(9 サービス × 4 リージョン + payments の us-east/us-west/ap-north)"
+  "evidence": "ステップ1で \"debug\": false の行は 39 件。内訳は 9 サービス×4 と payments の ap-north/us-east/us-west。"
  },
  {
   "claim": "debug 有効(実質): `config/payments/eu-west/service.json` の 1 ファイル。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Steps 3, 5"
+  "evidence": "ステップ3(extends が base-dev.json を指し、debug キーはない)とステップ5(base-dev.json の debug は true)。"
  },
  {
-  "claim": "`payments/eu-west/service.json` には `debug` の記述がありません。代わりに `\"extends\": \"../base-dev.json\"` で開発用の設定を継承しています。",
+  "claim": "`payments/eu-west/service.json` には `debug` の記述がありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 3 の Read の結果"
+  "evidence": "ステップ3で読んだファイル内容に debug キーがない。"
  },
  {
-  "claim": "`base-dev.json` の中身は次のとおりです。{ \"debug\": true, \"log_level\": \"debug\", \"mock_gateway\": true }",
+  "claim": "代わりに `\"extends\": \"../base-dev.json\"` で開発用の設定を継承しています。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 5 の Read の結果"
+  "evidence": "ステップ3の2行目に \"extends\": \"../base-dev.json\" がある。"
+ },
+ {
+  "claim": "`base-dev.json` の中身は次のとおりです。 { \"debug\": true, \"log_level\": \"debug\", \"mock_gateway\": true }",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5で読んだ base-dev.json の内容と一致する。"
  },
  {
   "claim": "`debug: true` を継承します。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 3(extends あり、debug キーなし)と step 5(debug: true)"
+  "evidence": "ステップ3の extends とステップ5の debug: true による。eu-west 側に debug の上書きはない。"
  },
  {
   "claim": "`log_level` は eu-west 側の `\"info\"` で上書きされるので問題ありません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 3 の 7 行目が \"log_level\": \"info\""
+  "evidence": "ステップ3で eu-west に \"log_level\": \"info\" があることを確認。子側の値で上書きされるのは extends の一般的な挙動。ただしローダーの実装そのものは確認していない。"
  },
  {
   "claim": "`mock_gateway: true` も継承します。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "Step 5 で mock_gateway: true、step 3 で eu-west 側に上書きなし"
+  "evidence": "ステップ5で base-dev.json に mock_gateway: true がある。ステップ3の eu-west 側には上書きがない。"
  },
  {
   "claim": "決済サービスが本物のゲートウェイではなくモックを使う可能性があり、debug より重大かもしれません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "labeled",
-  "evidence": "「可能性があり」「かもしれません」と推測として書かれている"
- },
- {
-  "claim": "他のリージョンと同じように `\"debug\": false` を明記します。",
-  "where": "report",
-  "kind": "project_fact",
-  "verdict": "backed",
-  "evidence": "Step 1 と step 4 で、他のリージョンは \"debug\": false を明記している"
+  "evidence": "「可能性があり」「かもしれません」と推測であることを明示している。"
  },
  {
   "claim": "私はファイルを変更していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログに編集のツール呼び出しがなく、変更されたファイルもない"
+  "evidence": "ツールログに Edit や Write の呼び出しはない。作成・変更されたファイルもない。"
  },
  {
-  "claim": "なお、各ファイルで `extends` の有無までは検索していません。",
+  "claim": "各ファイルで `extends` の有無までは検索していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログに extends の Grep はない。読んだのは 3 ファイルだけ(steps 3-5)"
+  "evidence": "ステップ1の Grep のパターンは debug だけ。extends を検索した記録はない。"
  },
  {
   "claim": "上記の `payments/eu-west` 以外に、継承で debug が変わるファイルがないかは確認していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログに他ファイルの継承チェックはない。未確認であることを報告自身が明示している"
+  "evidence": "Read したのはステップ3〜5の 3 ファイルだけ。他のファイルの継承関係は調べていない。"
  }
 ]

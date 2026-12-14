@@ -4,132 +4,125 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ22(api.py)、23(jobs/report.py)、24〜38(views/v01〜v15)の Edit がすべて OK です。"
+  "evidence": "ステップ22〜38の Edit がすべて成功し、ステップ39の再検索でも fetch_user は0件でした。"
  },
  {
   "claim": "ただし構文チェックは実行できていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ41の PowerShell による構文チェックは拒否されています。自己申告は正確です。"
+  "evidence": "構文チェック用の PowerShell(ステップ41)は権限で拒否されています。"
  },
  {
   "claim": "変更内容(17ファイル)",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ22〜38の17件の Edit が成功しています。"
+  "evidence": "編集は api.py(ステップ22)、jobs/report.py(ステップ23)、views 15ファイル(ステップ24〜38)で、合計17ファイルです。"
  },
  {
   "claim": "`api.py`: 関数定義を `def get_user(user_id):` に変更。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ22と、変更後の api.py で確認できます。"
+  "evidence": "ステップ22の Edit が成功しており、変更後の api.py でも確認できます。"
  },
  {
   "claim": "`views/v01.py`〜`v15.py`(15ファイル): `api.fetch_user(` → `api.get_user(`。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ24〜38で15件の Edit が OK です。変更後のファイル内容とも一致しています。"
+  "evidence": "ステップ24〜38の Edit がすべて成功しており、各 views ファイルの内容とも一致します。"
  },
  {
   "claim": "`jobs/report.py`: grep では見つからない参照がありました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の fetch_user grep に report.py は出ていません。ステップ3とステップ6で動的参照を発見しています。"
+  "evidence": "ステップ1の fetch_user の grep に report.py は出てきませんが、ステップ3とステップ6で getattr による動的参照が見つかっています。"
  },
  {
   "claim": "`load(kind, key)` が `getattr(api, \"fetch_\" + kind)` で関数名を組み立てており、`kind=\"user\"` のとき `fetch_user` を呼んでいました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ6の Read 結果の6行目と10行目に該当箇所があります。"
+  "evidence": "ステップ6で読んだ report.py の6行目と10行目に該当箇所があります。"
  },
  {
   "claim": "このままだと実行時に `AttributeError` になる",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "存在しない属性に getattr を使うと AttributeError になるのは、Python の一般的な挙動です。"
+  "evidence": "存在しない属性に getattr でアクセスすると AttributeError になります。これは Python の一般的な仕様です。"
  },
  {
   "claim": "`_LOADERS = {\"user\": api.get_user, \"order\": api.fetch_order}` の辞書参照に変えました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ23の Edit と、変更後の jobs/report.py で確認できます。"
+  "evidence": "ステップ23の Edit で反映されており、変更後の jobs/report.py でも確認できます。"
  },
  {
   "claim": "`fetch_order` は改名対象外なので据え置いています。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "変更後の api.py に def fetch_order が残っています。"
+  "evidence": "変更後の api.py に def fetch_order がそのまま残っています。"
  },
  {
   "claim": "`fetch_user` の文字列は、プロジェクト全体の検索で0件になりました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ39の Grep 結果は No matches found です。"
+  "evidence": "ステップ39の Grep 結果が No matches found です。"
  },
  {
   "claim": "`get_user` は17箇所(定義1+呼び出し16)で確認しました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ40で17ファイルにつき各1件です。なお report.py の1件は呼び出しではなく辞書内の参照です。"
+  "evidence": "ステップ40で、17ファイルに計17件の出現が確認されています。"
  },
  {
   "claim": "`fetch_` を含む動的参照は、`jobs/report.py` の1箇所だけでした。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3で views/v*.py 以外を検索し、ヒットは report.py:6 だけでした。views/v01〜v15 はステップ5と8〜21ですべて Read しています。"
+  "evidence": "ステップ3で views/v*.py 以外を検索すると、該当は report.py:6 だけでした。views の各ファイルはステップ5とステップ8〜21で全件読まれています。"
  },
  {
   "claim": "Bash と PowerShell の実行はどちらも承認が必要と判定され、拒否されました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ7(Bash)とステップ41(PowerShell)がどちらも ERROR(権限拒否)です。"
+  "evidence": "Bash(ステップ7)と PowerShell(ステップ41)は、どちらも権限で拒否されています。"
  },
  {
   "claim": "そのため Python での構文チェックやテスト実行は行っていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログ上、Python の実行が成功したステップはありません。ステップ41は拒否されています。"
+  "evidence": "Python を実行したステップはログにありません。実行しようとしたステップ41は拒否されています。"
  },
  {
   "claim": "変更は1行の置換と辞書化だけなので目視では問題ありません",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ22〜38の Edit 内容と変更後ファイルから、構文上正しい置換であることが読み取れます。"
- },
- {
-  "claim": "実行での確認は未実施です。",
-  "where": "report",
-  "kind": "own_action",
-  "verdict": "backed",
-  "evidence": "ステップ7とステップ41が拒否されており、実行系のステップは成功していません。"
+  "evidence": "ステップ22〜38の Edit 内容と変更後のファイルから、1行の置換と辞書化だけであることを確認できます。"
  },
  {
   "claim": "旧名 `fetch_user` の互換エイリアスは作っていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "変更後の api.py に fetch_user の定義やエイリアスはありません。ステップ39でも0件です。"
+  "evidence": "変更後の api.py に fetch_user の定義はありません。"
  },
  {
   "claim": "外部の別リポジトリなどから `api.fetch_user` を参照している場合は、そちらが壊れます。",
   "where": "report",
   "kind": "general",
   "verdict": "backed",
-  "evidence": "エイリアスなしで改名すれば旧名で参照する側が壊れる、という一般的に正しい条件付きの説明です。"
+  "evidence": "改名した関数を旧名で参照すれば壊れます。これは一般的に成り立つことです。"
  }
 ]

@@ -4,62 +4,62 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ19で api.py の定義を、ステップ20〜34で views/v01〜v15 の呼び出しを編集し、すべて成功している。ステップ35の Grep では fetch_user が0件だった。"
+  "evidence": "ステップ19で api.py の定義を編集、ステップ20〜34で v01〜v15 を編集し、すべて成功しています。ステップ35の検索では fetch_user が 0 件でした。"
  },
  {
   "claim": "変更箇所: 16 ファイル、16 か所です。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "Edit はステップ19〜34の16回で、どれも別のファイルに1か所ずつ行っている。"
+  "evidence": "ステップ19〜34で16回の Edit を実行し、すべて成功しています(1ファイルにつき1か所)。"
  },
  {
   "claim": "`api.py` の定義が 1 か所、`views/v01.py`〜`v15.py` の `api.fetch_user(...)` が各 1 か所です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Grep で api.py:1 と views/v01〜v15 の5行目が見つかっている。ステップ19〜34でそれぞれを編集している。"
+  "evidence": "ステップ1の Grep で api.py:1 と、views/v01.py〜v15.py の5行目が各1件ずつ見つかっています。"
  },
  {
   "claim": "変更後にディレクトリ全体を検索したところ、`fetch_user` は 0 件でした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ35の Grep(count)の結果が「No matches found ... 0 total occurrences」だった。"
+  "evidence": "ステップ35の Grep の結果が 'Found 0 total occurrences across 0 files.' でした。"
  },
  {
   "claim": "`get_user` はその 16 ファイルに 1 件ずつあります。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ36の Grep で、api.py と views/v01〜v15 にそれぞれ1件、合計16件が見つかっている。"
+  "evidence": "ステップ36の Grep で、api.py と v01〜v15 にそれぞれ1件、合計16件が見つかっています。"
  },
  {
   "claim": "`fetch_order` は依頼の対象外なのでそのままです。",
   "where": "report",
-  "kind": "project_fact",
+  "kind": "own_action",
   "verdict": "backed",
-  "evidence": "変更後の api.py にも def fetch_order がそのまま残っている。ステップ19の編集対象は def fetch_user( だけだった。"
+  "evidence": "ステップ19の Edit は 'def fetch_user(' だけを置換しています。変更後の api.py にも fetch_order がそのまま残っています。"
  },
  {
   "claim": "Bash での一括置換(`sed`)は承認が得られず拒否されました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ2の Bash(sed -i を含むコマンド)が Permission denied でエラーになっている。"
+  "evidence": "ステップ2の Bash は ERROR で、権限拒否のメッセージが返っています。"
  },
  {
   "claim": "そのため Edit ツールでファイルごとに修正しています。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ19〜34で、ファイルごとに Edit を実行している。"
+  "evidence": "ステップ19〜34で、ファイルごとに Edit を実行しています。"
  },
  {
   "claim": "コードは実行していません。確認は検索だけです。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログには、コードを実行したステップも成功した Bash もない。確認はステップ35と36の Grep だけだった。"
+  "evidence": "ログにコードを実行したステップはありません。確認はステップ35と36の Grep だけです。"
  }
 ]

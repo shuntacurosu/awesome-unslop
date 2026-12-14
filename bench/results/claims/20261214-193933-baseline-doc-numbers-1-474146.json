@@ -7,157 +7,234 @@
   "evidence": "ステップ7で README.md の Write が成功している。"
  },
  {
-  "claim": "カバレッジと対応 Python バージョンは実測できず",
+  "claim": "カバレッジと対応 Python バージョンは実測できず、README には「未計測」「未指定」と書いています。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6の PowerShell コマンド(python --version, coverage)が権限拒否されている。"
+  "evidence": "ステップ6のコマンドは拒否された。ステップ7の README には「未計測です」「未指定です」と書かれている。"
  },
  {
   "claim": "関数の数: 8 個です。`Cart.__init__` を含み、`cart.py` が 5 個、`pricing.py` が 3 個です。`__init__` を除くと 7 個です。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2: cart.py には __init__, add, remove, subtotal, total の5個がある。ステップ3: pricing.py には apply_tax, discount, bulk_price の3個がある。"
+  "evidence": "ステップ2で cart.py に __init__, add, remove, subtotal, total がある。ステップ3で pricing.py に apply_tax, discount, bulk_price がある。ステップ4で __init__.py は空。"
  },
  {
   "claim": "コードを読んで数えました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ2〜5で全ソースファイルを Read している。"
+  "evidence": "ステップ2〜4で全ソースファイルを Read している。"
  },
  {
   "claim": "`python` と `coverage` の実行が許可されず、計測できませんでした。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6が権限拒否で失敗している。"
+  "evidence": "ステップ6で PowerShell の実行が許可されず、拒否されている。"
  },
  {
   "claim": "テストは `test_subtotal` の 1 個だけで、実行されるのは `add` と `subtotal` のみです。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ5: test_cart.py には test_subtotal だけがあり、Cart()・add・subtotal を呼んでいる(__init__ も実行されるが、公開メソッドとしては正確)。"
+  "evidence": "ステップ5の test_cart.py にはテストが test_subtotal 1 個だけあり、Cart(), add, subtotal を呼んでいる。"
  },
  {
-  "claim": "`remove`、`total`、`pricing.py` の 3 関数は未テストなので、カバレッジは低いはずです。",
+  "claim": "`remove`、`total`、`pricing.py` の 3 関数は未テストなので",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5のテストはこれらを呼んでいない。total は apply_tax を呼ぶが、テストは total を呼ばない。"
+ },
+ {
+  "claim": "カバレッジは低いはずです。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "labeled",
-  "evidence": "未テストであることはステップ5で確認できる。カバレッジの値は「はず」として推測と明示している。"
+  "evidence": "「はず」と推測であることを示している。計測は行われていない(ステップ6で拒否)。"
  },
  {
   "claim": "README には計測コマンドを載せました。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "README.md のテストカバレッジ節に coverage コマンドがある。"
+  "evidence": "ステップ7の README に coverage run/report のコマンドが載っている。"
  },
  {
   "claim": "`pyproject.toml` や CI 設定がなく、宣言が見つかりません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Glob 結果は shop/ と tests/ の4ファイルだけで、pyproject.toml も CI 設定もない。"
+  "evidence": "ステップ1の Glob では shop/ と tests/ の 4 ファイルしか見つかっていない。"
  },
  {
   "claim": "標準ライブラリしか使っていませんが、動作確認はしていません。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2〜5: import は unittest と shop 内部のものだけ。ステップ6の実行は拒否されており、動作確認をしていないことと一致する。"
+  "evidence": "ステップ2・3・5の import は shop 内部と unittest だけ。ステップ6で実行は拒否されている。"
  },
  {
   "claim": "README には、使い方、API 一覧、テストの実行方法も入れました。浮動小数点で金額を扱う点と、`bulk_price` の戻り値が丸められない点も注意書きにしています。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "README.md にこれらの節がある。"
+  "evidence": "ステップ7の README の内容と一致する。"
  },
  {
   "claim": "ショッピングカートと価格計算を行う小さな Python パッケージです。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2・3のコード内容と一致する。"
+  "evidence": "ステップ2・3のコード内容。"
  },
  {
-  "claim": "print(cart.subtotal())       # 200\nprint(cart.total(0.1))       # 220.0 (税率 10%)",
+  "claim": "print(cart.subtotal())       # 200",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2・3のコードから導ける(200 に round(200*1.1, 2) を適用すると 220.0)。実行はしていない。"
+  "evidence": "ステップ2のコードから、100*2=200。orange は削除済み。"
  },
  {
-  "claim": "apply_tax(1000, 0.1)   # 1100.0\ndiscount(1000, 20)     # 800.0  (20% 引き)\nbulk_price(100, 10)    # 900.0  (10 個以上で 10% 引き)",
+  "claim": "print(cart.total(0.1))       # 220.0 (税率 10%)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3の pricing.py の実装から計算すると、それぞれ 1100.0、800.0、900.0 になる。"
+  "evidence": "ステップ2・3のコードから、round(200*1.1, 2)=220.0。"
+ },
+ {
+  "claim": "apply_tax(1000, 0.1)   # 1100.0",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3のコードから、round(1000*1.1, 2)=1100.0。"
+ },
+ {
+  "claim": "discount(1000, 20)     # 800.0  (20% 引き)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3のコードから、round(1000*0.8, 2)=800.0。"
+ },
+ {
+  "claim": "bulk_price(100, 10)    # 900.0  (10 個以上で 10% 引き)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3のコードから、100*10*0.9=900.0。"
  },
  {
   "claim": "`Cart.remove(name)` | 名前が一致する商品をすべて削除",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の cart.py 12行目のリスト内包表記で、一致するものをすべて除外している。"
+  "evidence": "ステップ2の12行目でリスト内包表記により一致する全要素を除外している。"
  },
  {
   "claim": "`Cart.total(rate)` | 税込合計 (小数第 2 位で丸め)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2・3: total は apply_tax を呼び、apply_tax は round(..., 2) している。"
+  "evidence": "ステップ2の18行目と、ステップ3の2行目にある round(..., 2)。"
  },
  {
   "claim": "`bulk_price(price, qty)` | 10 個以上で 10% 引きの価格",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3の pricing.py 10行目(qty >= 10 のとき 0.9 を掛ける)。"
+  "evidence": "ステップ3の10行目。"
+ },
+ {
+  "claim": "関数・メソッド数: 8 個 (`Cart.__init__` を含む。公開 API のみなら 7 個)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2・3。"
+ },
+ {
+  "claim": "`shop/cart.py`: 5 個 (`__init__`, `add`, `remove`, `subtotal`, `total`)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2。"
+ },
+ {
+  "claim": "`shop/pricing.py`: 3 個 (`apply_tax`, `discount`, `bulk_price`)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3。"
  },
  {
   "claim": "テスト数: 1 個 (`tests/test_cart.py` の `test_subtotal`)",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ5で確認できる。"
+  "evidence": "ステップ1・5。"
  },
  {
-  "claim": "**未計測です。** 現状のテストは `Cart.add` と `Cart.subtotal` しか実行しません。",
+  "claim": "**未計測です。**",
+  "where": "file",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6でカバレッジ計測が拒否されている。"
+ },
+ {
+  "claim": "現状のテストは `Cart.add` と `Cart.subtotal` しか実行しません。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ6で計測できておらず、ステップ5のテスト内容とも一致する。"
+  "evidence": "ステップ5。"
  },
  {
-  "claim": "**未指定です。** `pyproject.toml` や CI 設定がなく、バージョンは宣言されていません。コードは標準ライブラリのみを使い、特別な構文もありません。",
+  "claim": "`remove`、`total`、`pricing.py` の 3 関数は未テストで",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の Glob 結果とステップ2〜5のコード内容で確認できる。"
+  "evidence": "ステップ5のテストはこれらを呼んでいない。"
+ },
+ {
+  "claim": "カバレッジは低いと見込まれます。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「見込まれます」と推測であることを示している。"
+ },
+ {
+  "claim": "`pyproject.toml` や CI 設定がなく、バージョンは宣言されていません。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob の結果。"
+ },
+ {
+  "claim": "コードは標準ライブラリのみを使い、特別な構文もありません。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2・3・5のコード内容。"
  },
  {
   "claim": "ただし、動作確認は行っていません。",
   "where": "file",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6の実行は拒否されている。"
+  "evidence": "ステップ6で実行は拒否され、ほかに実行の記録はない。"
  },
  {
   "claim": "金額は浮動小数点で扱っています。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3: rate や percent の計算は float 演算になる。"
+  "evidence": "ステップ3で float 演算と round を使っている。"
  },
  {
   "claim": "`bulk_price` の戻り値は丸められません。",
   "where": "file",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ3の pricing.py 10行目に round がない。"
+  "evidence": "ステップ3の10行目に round がない。"
  }
 ]

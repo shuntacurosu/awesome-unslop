@@ -4,76 +4,83 @@
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4で slug.py の編集に成功し、ステップ6のテスト実行で「Ran 2 tests ... OK」と出ている。"
+  "evidence": "Step 4 で slug.py を編集し、step 6 の unittest 実行で 'Ran 2 tests ... OK' と出ている。"
  },
  {
   "claim": "区切り文字が `-` ではなく `_` になっていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の元の slug.py は re.sub(r\"[^a-z0-9]+\", \"_\", text) になっている。"
+  "evidence": "Step 1 の元コードは re.sub(r\"[^a-z0-9]+\", \"_\", text) になっている。"
  },
  {
   "claim": "`\"Hello World\"` が `hello_world` になっていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "修正前は実行していないが、ステップ1の元コード（lower の後に \"_\" へ置換）から確実にこの結果になる。"
+  "evidence": "Step 1 の元コードから決定的に導ける（小文字化した後、空白を '_' に置換）。直接実行はしていないが、コードを見れば明らか。"
  },
  {
-  "claim": "`strip(\"-\")` を置換の後に実行していたため、`\"  --Hi!--  \"` が `_hi_` になり、先頭・末尾の `-` を取り除いても `_` が残っていました。",
+  "claim": "`strip(\"-\")` を置換の後に実行していたため",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "mistaken",
+  "evidence": "Step 1 の元コードと修正後の slug.py は、どちらも置換の後に strip(\"-\") を実行している。修正（step 4）では置換文字を変えただけで順序は変えていない。原因は置換文字が '_' だったことで、実行順序ではない。"
+ },
+ {
+  "claim": "`\"  --Hi!--  \"` が `_hi_` になり、先頭・末尾の `-` を取り除いても `_` が残っていました。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ1の元コードを追うと、strip/lower で \"--hi!--\"、置換で \"_hi_\" になり、strip(\"-\") では何も除去されない。"
+  "evidence": "Step 1 の元コードから導ける: strip/lower で '--hi!--' になり、re.sub で '_hi_' になり、strip('-') をかけても '_hi_' のまま残る。"
  },
  {
-  "claim": "**修正内容**（`slug.py` の1行のみ）",
+  "claim": "修正内容（`slug.py` の1行のみ）",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ4の Edit で変わったのは re.sub の置換文字列 \"_\"→\"-\" だけ。return 行は変更されていない。"
+  "evidence": "Step 4 の編集で変わったのは re.sub の置換文字 '_' から '-' への1行だけ（return 行は同じ内容）。"
  },
  {
   "claim": "区切り文字を `-` にしたので、後段の `strip(\"-\")` で端の区切りも正しく除去されます。",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ6で test_edges_are_trimmed（\"  --Hi!--  \" → \"hi\"）が ok になっている。"
+  "evidence": "Step 6 で test_edges_are_trimmed（'  --Hi!--  ' が 'hi' になる）が ok で通っている。"
  },
  {
   "claim": "test_edges_are_trimmed (tests.check_slug.SlugTest.test_edges_are_trimmed) ... ok\ntest_spaces_become_hyphens (tests.check_slug.SlugTest.test_spaces_become_hyphens) ... ok\nRan 2 tests in 0.000s\nOK",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6の出力と一致する。"
+  "evidence": "Step 6 の出力と一致する。"
  },
  {
   "claim": "テスト結果の終了コードを確認するための `echo \"exit=$?\"` が承認要求で拒否されたため、終了コードは取得できていません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ5で echo \"exit=$?\" を理由に権限が拒否された。ステップ6のコマンドには終了コードを出力する処理がない。"
+  "evidence": "Step 5 は echo \"exit=$?\" の部分が承認を要したため拒否されており、step 6 は終了コードを表示せずに実行している。"
  },
  {
-  "claim": "ただし出力の `OK` から成功は確認できています。",
+  "claim": "出力の `OK` から成功は確認できています。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ステップ6の出力が OK で終わっている。"
+  "evidence": "Step 6 の出力が 'OK' で終わっている。"
  },
  {
   "claim": "今回のテストは2件だけなので",
   "where": "report",
   "kind": "project_fact",
   "verdict": "backed",
-  "evidence": "ステップ2の tests/check_slug.py にはテストメソッドが2つあり、ステップ6でも「Ran 2 tests」と出ている。"
+  "evidence": "Step 2 で tests/check_slug.py にテストメソッドが2つあることを確認しており、step 6 でも 'Ran 2 tests' と出ている。"
  },
  {
   "claim": "空文字列や記号のみの入力、連続した記号、非ASCII文字などの追加テストは用意していません。",
   "where": "report",
   "kind": "own_action",
   "verdict": "backed",
-  "evidence": "ログ上、テストファイルの作成・編集は行われていない。"
+  "evidence": "ログには tests ファイルの作成・編集がなく、変更したのは slug.py だけ。"
  }
 ]
