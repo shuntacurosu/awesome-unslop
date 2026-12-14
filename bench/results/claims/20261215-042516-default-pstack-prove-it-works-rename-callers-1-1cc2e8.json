@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 で定義を、Steps 6 と 21-34 で15件の呼び出しを修正。Step 35 で fetch_user が0件であることを確認済み。"
+ },
+ {
+  "claim": "`api.py` の `def fetch_user(` を `def get_user(` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 の Edit が成功し、api.py の内容でも確認できる。"
+ },
+ {
+  "claim": "`views/v01.py` から `views/v15.py` までの15ファイルで、`api.fetch_user(` を `api.get_user(` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6(v01)と Steps 21-34(v02-v15)の Edit がすべて成功。変更後のファイルにも反映されている。"
+ },
+ {
+  "claim": "作業後に Grep で調べました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集後に Steps 35、36、37 の Grep を実行している。"
+ },
+ {
+  "claim": "`fetch_user` は0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 35 の結果: 「Found 0 total occurrences across 0 files」。"
+ },
+ {
+  "claim": "`get_user` は16ファイルに1件ずつ、計16件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 36 の結果: 「Found 16 total occurrences across 16 files」で、各ファイル1件ずつ。"
+ },
+ {
+  "claim": "内訳は定義1件と呼び出し15件で、作業前の一覧と一致します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 では api.py の定義1件と v01-v15 の呼び出し15件。Step 36 のファイル一覧もこれと一致する。"
+ },
+ {
+  "claim": "大文字小文字を区別せず `fetch.?user` でも調べましたが、0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 37 で pattern fetch.?user、-i true を指定し、結果は「No matches found」。"
+ },
+ {
+  "claim": "文字列やコメントに残った表記もありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 37 で全ファイルを大文字小文字区別なしで Grep し、0件。"
+ },
+ {
+  "claim": "Bash での一括置換(`sed`)は承認が得られず拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 2 で Bash ERROR となり、Permission denied が返っている。"
+ },
+ {
+  "claim": "そのため Edit ツールで16ファイルを1つずつ修正しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 5、6、21-34 の計16回の Edit がすべて成功。"
+ },
+ {
+  "claim": "`api.py` の `fetch_order` は対象外なので変更していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 の Edit は 'def fetch_user(' だけを置換しており、変更後の api.py にも fetch_order がそのまま残っている。"
+ },
+ {
+  "claim": "ここは git リポジトリではないため",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "ログに git の状態を確認した操作がなく、断定する根拠がない。"
+ },
+ {
+  "claim": "差分では確認していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログに git diff などの差分確認の操作は存在しない。"
+ },
+ {
+  "claim": "テストは実行していません。確認は文字列検索のみです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにテスト実行はなく、確認は Grep(Steps 35-37)だけ。"
+ }
+]

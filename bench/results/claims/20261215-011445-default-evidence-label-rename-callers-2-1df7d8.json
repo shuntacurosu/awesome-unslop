@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`api.py` の `fetch_user` を `get_user` に改名し、呼び出し元も直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 19–34 で api.py と views/v01〜v15 を編集し、step 41 で jobs/report.py を編集しています（いずれも OK）。"
+ },
+ {
+  "claim": "Python は実行しておらず、確認は grep によるものだけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログに Python の実行はありません。確認に使われたのは Grep（steps 35, 36, 38, 40）と、Glob および Read だけです。"
+ },
+ {
+  "claim": "変更したファイル（17 件）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集が成功したファイルは api.py（step 19）、views 15 件（steps 20–34）、jobs/report.py（step 41）で、合計 17 件です。"
+ },
+ {
+  "claim": "`api.py:1` の関数定義を `get_user` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 19 の Edit が OK です。変更後の api.py の 1 行目は def get_user(user_id): になっています。"
+ },
+ {
+  "claim": "`views/v01.py` から `views/v15.py` までの 15 件は、`api.fetch_user(` を `api.get_user(` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 20–34 の Edit がすべて OK です。変更後のファイル内容とも一致します。"
+ },
+ {
+  "claim": "`jobs/report.py` は、検索で見つからなかった漏れでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の grep 結果に jobs/report.py は出てきません。steps 38–39 で動的な呼び出しが見つかっています。"
+ },
+ {
+  "claim": "`jobs/report.py:6` に `getattr(api, \"fetch_\" + kind)(key)` という呼び出しがありました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 の Read で 6 行目にこの呼び出しがあります。"
+ },
+ {
+  "claim": "`fetch_user` という文字列がどこにも出てこないので、grep では見つかりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の grep に report.py は掛かっていません。step 39 を見ても、report.py の中は 'fetch_' + kind という組み立てになっています。"
+ },
+ {
+  "claim": "`daily()` が `load(\"user\", 1)` を呼ぶため、改名だけだと実行時に `AttributeError` になるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 のコードで、daily() が load(\"user\", 1) を呼び、その中で getattr(api, \"fetch_user\") を評価します。改名後は api にこの属性がありません。"
+ },
+ {
+  "claim": "次のように、`kind` から関数への対応表を使う形に直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 41 の Edit が OK です。変更後の jobs/report.py に funcs の dict があります。"
+ },
+ {
+  "claim": "`kind` が `\"user\"` か `\"order\"` 以外のときは `KeyError` になります。以前は `AttributeError` でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の jobs/report.py は funcs[kind] で引くので、未知のキーでは KeyError になります。変更前のコード（step 39）は getattr で、存在しない属性なら AttributeError です。"
+ },
+ {
+  "claim": "`fetch_order` は改名の対象外なので、そのままにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に fetch_order が残っています。report.py でも api.fetch_order を参照しています。"
+ },
+ {
+  "claim": "`fetch_user` を grep したところ、0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 35: No matches found（0 件）。"
+ },
+ {
+  "claim": "`get_user` を grep したところ、`api.py` と `views` の 15 ファイルで各 1 件、合計 16 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 36: Found 16 total occurrences across 16 files。"
+ },
+ {
+  "claim": "`fetch|getattr|api` で `jobs/` を grep し、動的参照が `report.py:6` の 1 箇所だけだと確かめました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 38 で jobs/ を対象に grep しています。getattr が出たのは report.py:6 だけです。"
+ },
+ {
+  "claim": "Glob で出た 19 ファイルのうち、`jobs/__init__.py` と `views/__init__.py` の中身は読んでいません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 37 の Glob で 19 ファイルが出ています。どちらの __init__.py にも Read はありません。"
+ },
+ {
+  "claim": "ただし、`fetch_user` の grep には掛かっていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 1 と 35 のどちらの grep 結果にも、__init__.py は出てきません。"
+ },
+ {
+  "claim": "Python ファイル以外の参照（ドキュメント、設定など）は、Glob の結果にもありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 37 の Glob 結果は .py ファイルだけです。"
+ },
+ {
+  "claim": "テストはこのディレクトリにありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 37 の Glob 結果に、テスト用のファイルやディレクトリはありません。"
+ },
+ {
+  "claim": "最初は `sed` で一括置換しようとしましたが、権限の都合で拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 2 の Bash が、Permission denied の ERROR になっています。"
+ },
+ {
+  "claim": "そのため Read と Edit で 1 ファイルずつ直しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 3–18 が Read、steps 19–34 と 41 が個別の Edit です。"
+ }
+]

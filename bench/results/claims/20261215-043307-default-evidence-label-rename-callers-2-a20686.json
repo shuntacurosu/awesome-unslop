@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "検索で残存箇所がないことは確認できました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 の Grep（fetch_user|\"fetch_\"）が 0 件を返している。"
+ },
+ {
+  "claim": "Bash による構文チェック・実行テストは権限で拒否されたため、実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 の Bash は権限により拒否され、実行されていない。"
+ },
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7（api.py）、Step 8（jobs/report.py）、Steps 9-23（views/v01-v15）の Edit がすべて成功している。"
+ },
+ {
+  "claim": "変更内容（17ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 7-23 で api.py 1件、jobs/report.py 1件、views 15件、計 17 ファイルを編集している。"
+ },
+ {
+  "claim": "`api.py`: `def fetch_user` → `def get_user`（`fetch_order` は変更なし）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 の Edit と、変更後の api.py の内容で確認できる。fetch_order は変更されていない。"
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`（15件）: `api.fetch_user(` → `api.get_user(`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 9-23 と、変更後の views ファイルで確認できる。"
+ },
+ {
+  "claim": "`jobs/report.py`: 動的呼び出しを修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 の Edit と、変更後の jobs/report.py で確認できる。"
+ },
+ {
+  "claim": "`jobs/report.py` の `load()` は `getattr(api, \"fetch_\" + kind)` で関数名を組み立てていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 で読んだ jobs/report.py の 6 行目にこの記述がある。"
+ },
+ {
+  "claim": "`kind=\"user\"` のとき `fetch_user` を引くため、改名すると `daily()` が `AttributeError` で落ちます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 で daily() が load(\"user\", 1) を呼ぶことが分かる。改名後に getattr で存在しない属性を引けば AttributeError になる。"
+ },
+ {
+  "claim": "名前を明示的にマップする形に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 の Edit で辞書によるマッピングを追加している。"
+ },
+ {
+  "claim": "`fetch_user` の残存箇所: 0件（Grep で確認済み）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 の Grep が 0 件を返している。"
+ },
+ {
+  "claim": "旧名への別名（エイリアス）は作っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に fetch_user のエイリアスはない。"
+ },
+ {
+  "claim": "外部から旧名で呼ぶコードがリポジトリ外にあれば壊れます。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "条件付きの一般的な記述であり、改名して別名を残さなければ旧名での呼び出しは失敗する。"
+ },
+ {
+  "claim": "構文チェックと実行テスト（`py_compile`、`daily()` と各 view の呼び出し）は、Bash の権限が拒否されたため実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 が拒否されている。コマンドには py_compile、daily()、各 view の呼び出しが含まれていた。"
+ },
+ {
+  "claim": "上の変更は差分を読んだ範囲での確認にとどまります。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "確認は Edit（Steps 7-23）と Grep（Step 24）に限られ、実行による検証はない（Step 25 は拒否）。"
+ },
+ {
+  "claim": "このディレクトリは git リポジトリではないため、差分は取れていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "ログには git コマンドや .git の確認が一度もない。Step 2 の Glob は隠しディレクトリを含まない可能性があり、これを裏付けない。"
+ },
+ {
+  "claim": "kind は \"user\" か \"order\"。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "jobs/report.py の daily() は load(\"user\", ...) と load(\"order\", ...) しか呼ばない（Step 6）。"
+ }
+]

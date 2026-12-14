@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を 16 箇所直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8で定義を改名、手順9で jobs/report.py、手順10〜24で views 15 ファイルを編集（呼び出し元は 15+1=16 箇所）。"
+ },
+ {
+  "claim": "Python の実行は許可が下りず実行できていないので、動作確認は未確認です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順27の Bash（python 実行）が許可拒否で ERROR になっている。"
+ },
+ {
+  "claim": "`api.py:1`: `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8の Edit が成功し、手順29で読み直した結果 1行目が def get_user になっている。"
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`: 各 5 行目の `api.fetch_user(` → `api.get_user(`（15 件）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順1で各ファイルの5行目にあることを確認し、手順10〜24の Edit がすべて成功している。"
+ },
+ {
+  "claim": "`jobs/report.py:6`: 動的呼び出しを修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順9の Edit が成功し、手順28で反映を確認している。"
+ },
+ {
+  "claim": "`jobs/report.py` は `getattr(api, \"fetch_\" + kind)` で関数名を文字列連結して呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順6の Read で6行目に getattr(api, \"fetch_\" + kind)(key) がある。"
+ },
+ {
+  "claim": "`fetch_user` という名前が文字列として現れないため、通常の grep では出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順1の fetch_user grep の結果に jobs/report.py が含まれていない。"
+ },
+ {
+  "claim": "このままだと `load(\"user\", 1)` が `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順8の改名後は api に fetch_user が存在しなくなるため、手順6のコードの getattr は AttributeError を送出する（Python の getattr の標準的な挙動）。"
+ },
+ {
+  "claim": "`{\"user\": api.get_user, \"order\": api.fetch_order}` という明示的な辞書に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順9の Edit と手順28の Read で確認できる。"
+ },
+ {
+  "claim": "`fetch_order` は今回の対象外なので名前はそのままです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順29の Read で api.py に def fetch_order が残っている。"
+ },
+ {
+  "claim": "挙動は変わりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "実行による確認はない（手順27は拒否）。また kind が想定外の値の場合、例外が AttributeError から KeyError に変わるため、完全に同一とは言えない。"
+ },
+ {
+  "claim": "`fetch_user` の検索結果は 0 件です（対象: リポジトリ内の全ファイル）。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順25でフォルダ全体を grep し、No matches found。"
+ },
+ {
+  "claim": "`get_user` は 17 ファイルに 1 件ずつ、合計 17 件あります（api.py、report.py、views 15 件）。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順26の count grep の結果：17 ファイルに各1件、合計17件。"
+ },
+ {
+  "claim": "変更後の `api.py` と `jobs/report.py` を読み直し、内容が意図どおりであることを確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順28（jobs/report.py）と手順29（api.py）の Read。"
+ },
+ {
+  "claim": "Python の構文チェック（`py_compile`）と `jobs.report.daily()` の実行は、Bash の許可が下りず実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順27が許可拒否。コマンド内容は py_compile と r.daily() の実行。"
+ },
+ {
+  "claim": "このフォルダは git リポジトリではないため、差分は取れていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "git の有無を確認する操作（git status など）はログにない。手順2の Glob では .git が出ていないが、隠しディレクトリは Glob の対象外の可能性があり、根拠にならない。"
+ },
+ {
+  "claim": "`fetch_user` を外部から使っているコード（このフォルダの外）があれば、そちらは検索対象外です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順1・3・7・25の grep はすべて一時フォルダを path に指定しており、検索範囲がこのフォルダに限られている。"
+ }
+]
