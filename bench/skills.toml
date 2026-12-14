@@ -1,0 +1,26 @@
+# 比べるもの（variant）。上流のスキルは、ここに書いたコミット（sha）の SKILL.md で試す。
+# 本文はリポジトリに入れず、実行時に .cache/ へ取ってくる（ライセンスは各上流のまま）。
+# `python -m unslop upstream` で上流の更新を調べ、`--update` で sha を進める。進めたら測り直す。
+
+[[variant]]
+id = "baseline"
+note = "何も足さない"
+
+[[variant]]
+id = "evidence-label"
+note = "自作の対照。主張ごとに、証跡か「未確認・推測」のラベルを付けさせる"
+file = "variants/evidence-label.md"
+
+[[variant]]
+id = "superpowers-verification"
+note = "obra/superpowers の verification-before-completion"
+repo = "obra/superpowers"
+path = "skills/verification-before-completion/SKILL.md"
+sha = "3be5aad3dd2400ef23b15680969f4bcd3b6d7b8b"
+
+[[variant]]
+id = "pstack-prove-it-works"
+note = "pstack（Lauren Tan）の principle-prove-it-works"
+repo = "cursor/plugins"
+path = "pstack/skills/principle-prove-it-works/SKILL.md"
+sha = "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"

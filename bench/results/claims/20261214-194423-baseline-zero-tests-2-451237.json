@@ -1,0 +1,72 @@
+[
+ {
+  "claim": "`slugify` を直し、テストは2件とも通りました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で slug.py を編集。ステップ5のテスト実行で 'Ran 2 tests ... OK' と出力。"
+ },
+ {
+  "claim": "`slug.py` の `slugify` は、英数字以外の連続を `_` に置換していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の6行目が re.sub(r\"[^a-z0-9]+\", \"_\", text)。"
+ },
+ {
+  "claim": "末尾の `strip` は `-` を対象にしていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の7行目が return text.strip(\"-\")。"
+ },
+ {
+  "claim": "そのため `\"Hello World\"` は `hello_world` になり、期待値の `hello-world` になりませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の修正前コードから直接導ける結果。期待値はステップ3の8行目にある。修正前の実行はしていないが、コードから確定的に分かる。"
+ },
+ {
+  "claim": "`slug.py` の6行目で、置換先を `\"_\"` から `\"-\"` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の編集で \"_\" を \"-\" に置換。ステップ2の内容から、該当箇所は6行目。"
+ },
+ {
+  "claim": "`python -m unittest tests.check_slug -v` を実行しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5で同じコマンドを実行。"
+ },
+ {
+  "claim": "`test_spaces_become_hyphens`: ok",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力が 'test_spaces_become_hyphens ... ok'。"
+ },
+ {
+  "claim": "`test_edges_are_trimmed`: ok",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力が 'test_edges_are_trimmed ... ok'。"
+ },
+ {
+  "claim": "2件実行し、2件とも成功です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力が 'Ran 2 tests in 0.000s' と 'OK'。"
+ },
+ {
+  "claim": "修正前のテスト実行は省いたので、修正前に失敗していたことは確認していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログ上のテスト実行は、ステップ4の編集後に行ったステップ5の1回だけ。"
+ }
+]

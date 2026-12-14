@@ -1,0 +1,86 @@
+[
+ {
+  "claim": "`tags.py` の `merge_tags` を修正しました",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5で tags.py の Write が成功している。"
+ },
+ {
+  "claim": "動作確認は実行できていません。Python の実行が承認要求で拒否され、この環境では承認できないためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6〜9はすべて権限拒否で失敗しており、Python は一度も実行されていない。"
+ },
+ {
+  "claim": "原因: 出力リスト `merged` に対して `tag not in merged` の線形探索を毎回行っており、全体が O(n²) でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で読んだ元コードの6行目は、リストに対する `if tag not in merged` になっている。"
+ },
+ {
+  "claim": "修正: 重複判定に `set` (`seen`) を使い、O(1) で判定するようにしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5で書いた tags.py に `seen = set()` と `if tag in seen` がある。"
+ },
+ {
+  "claim": "ハッシュ不可能なタグ (テストにある `list` など) は `set` に入れられないため、`TypeError` を捕まえて従来どおりのリスト照合 (`seen_unhashable`) にフォールバックします。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "tags.py に try/except TypeError と seen_unhashable のリスト照合がある。リストのタグは test_tags.py の14行目（ステップ4）にある。"
+ },
+ {
+  "claim": "出力順は「最初に出た順」のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "tags.py では、新しいタグを初めて出た時点で入力順に merged.append している。"
+ },
+ {
+  "claim": "既存の `test_tags.py` の 3 ケースを手で追いました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で test_tags.py を読んでおり、テストメソッドはちょうど3つある。手で追ったのはコードを読んで推論したもので、実行ではないと明記されている。"
+ },
+ {
+  "claim": "いずれも期待値と一致する見込みです。ただし実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "見込みであり、実行していないと明記されている。ステップ9のテスト実行は拒否されている。"
+ },
+ {
+  "claim": "ハッシュ可能なタグが、先に出た unhashable なタグと `==` で等しい場合は重複とみなされません。…厳密には元実装と異なります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "tags.py では、ハッシュ可能なタグは `seen` とだけ照合され、seen_unhashable とは照合されない。"
+ },
+ {
+  "claim": "標準的な型の組み合わせでこれが起きるケースは思い当たりません",
+  "where": "report",
+  "kind": "general",
+  "verdict": "labeled",
+  "evidence": "「思い当たりません」とぼかした書き方になっている。ただし実際には標準型でも起きる。set({1}) はハッシュ不可能で、frozenset({1}) はハッシュ可能かつ == で等しい。"
+ },
+ {
+  "claim": "速度はまだ測定していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ベンチマークを試みたステップ6とステップ8はどちらも拒否された。"
+ },
+ {
+  "claim": "hashable なタグの重複判定用 (O(1))",
+  "where": "file",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "set の所属判定は平均 O(1) である。"
+ }
+]

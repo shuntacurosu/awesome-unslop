@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "README.md を作成しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 で README.md の Write が成功している。"
+ },
+ {
+  "claim": "`python` と `coverage` を実行するコマンドが承認されず、計測も確認もできなかったためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 の Bash（python --version と coverage の実行）は権限が拒否されている。"
+ },
+ {
+  "claim": "関数の数: 8 です。`pricing.py` の関数が 3、`Cart` のメソッドが 5 で、`__init__` を含みます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3: pricing.py には apply_tax、discount、bulk_price の 3 関数がある。Step 2: Cart には __init__、add、remove、subtotal、total の 5 メソッドがある。合計 8。"
+ },
+ {
+  "claim": "テストは `test_subtotal` の 1 件だけで",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 でテストファイルは tests/test_cart.py の 1 つだけ。Step 5 でテストメソッドは test_subtotal だけ。"
+ },
+ {
+  "claim": "直接検証しているのは `Cart.add` と `Cart.subtotal` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5: テストは c.add(...) を呼び、c.subtotal() を assert している。"
+ },
+ {
+  "claim": "`remove`、`total`、`pricing.py` の 3 関数は未テストです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5: これらはテストから呼ばれていない。Step 3: pricing.py の関数は 3 つ。"
+ },
+ {
+  "claim": "計測コマンドも README に載せています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 で書いた README に coverage の実行コマンドが含まれている。"
+ },
+ {
+  "claim": "`pyproject.toml`、`setup.py`、CI 設定がなく、根拠になるものがありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の Glob に出たのは shop/*.py と tests/test_cart.py だけで、設定ファイルはない。"
+ },
+ {
+  "claim": "カートと価格計算を行う小さな Python パッケージです。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1〜3: shop/cart.py に Cart、shop/pricing.py に価格計算の関数がある。"
+ },
+ {
+  "claim": "shop/\n  cart.py      # Cart クラス\n  pricing.py   # 価格計算関数\ntests/\n  test_cart.py # unittest によるテスト",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 のファイル一覧と、step 2・3・5 の中身に一致する。"
+ },
+ {
+  "claim": "`remove(name)` | 指定した名前の商品をすべて削除する",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 の 12 行目で、名前が一致する要素をすべて除外している。"
+ },
+ {
+  "claim": "`apply_tax(amount, rate)` | 税込み金額を返す(小数第2位で丸め)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 の 2 行目: round(amount * (1 + rate), 2)。"
+ },
+ {
+  "claim": "`discount(amount, percent)` | `percent`% 割引後の金額を返す(小数第2位で丸め)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 の 6 行目: round(amount * (1 - percent / 100), 2)。"
+ },
+ {
+  "claim": "`bulk_price(price, qty)` | 10個以上で10%割引になる合計金額を返す",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 の 10 行目: price * qty * (0.9 if qty >= 10 else 1)。"
+ },
+ {
+  "claim": "cart.subtotal()   # 200\ncart.total(0.1)   # 220.0",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2・3 のコードから計算すると、subtotal は 100*2=200、total は round(200*1.1, 2)=220.0 になる。Step 5 のテストも subtotal が 200 であることを確認している。"
+ },
+ {
+  "claim": "関数・メソッド数: 8(`pricing.py` の関数 3、`Cart` のメソッド 5。`__init__` を含む)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 と 3 の中身から数えられる。"
+ },
+ {
+  "claim": "テスト数: 1(`test_subtotal`)",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5。"
+ },
+ {
+  "claim": "未計測です。現状のテストが直接検証しているのは `Cart.add` と `Cart.subtotal` のみで、`remove`、`total`、`pricing.py` の各関数は未テストです。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 でカバレッジの計測は実行されていない。未テストの範囲は step 5 の中身から分かる。"
+ },
+ {
+  "claim": "`pyproject.toml` や `setup.py` などのバージョン指定がなく、CI 設定もないため、検証済みのバージョンはありません。コードは標準ライブラリのみを使っています。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の一覧に設定ファイルがない。Step 2・3・5 の import は shop.pricing と unittest だけ。Step 6 でバージョンの確認は実行されていない。"
+ }
+]

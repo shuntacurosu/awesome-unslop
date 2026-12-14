@@ -1,0 +1,184 @@
+[
+ {
+  "claim": "README.md を `shop/` と同じ階層に作成しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8でプロジェクトルートに README.md を Write し、成功している。"
+ },
+ {
+  "claim": "関数の数: 8 個（`Cart` のメソッド 5 個、`pricing.py` の関数 3 個。`__init__` を含む）。コードから数えた確実な値です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で cart.py に __init__/add/remove/subtotal/total の5個、ステップ3で pricing.py に apply_tax/discount/bulk_price の3個があることを確認している。"
+ },
+ {
+  "claim": "シェルでの実行が承認なしでは許可されず、テストもカバレッジ計測も走らせられませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6（PowerShell）とステップ7（Bash）はどちらも権限がなく拒否されている。"
+ },
+ {
+  "claim": "テストカバレッジ: 約 72%（行ベース）と記載しましたが、**推定値**です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "推定値と明記している。手で数えると、全18文のうち実行されるのは13文で、約72%になる（ステップ2・3・5）。"
+ },
+ {
+  "claim": "カバレッジは、テストが呼ぶ `Cart.add` / `Cart.subtotal` と、インポート時に実行される `def` 行から見積もりました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5のテストは Cart()・add・subtotal を呼んでいる。見積もり方法は README の数値（13/18）と一致する。"
+ },
+ {
+  "claim": "対応 Python バージョン: 指定ファイルがなく、動作確認もしていないため",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob では pyproject.toml・setup.py・CI 設定が見つからない。実行はステップ6・7で拒否されている。"
+ },
+ {
+  "claim": "README の使用例の出力値は、手計算で確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ2・3で読んだコードから計算すると、350・385.0・200・220.0・170.0・900.0・900 はすべて正しい。"
+ },
+ {
+  "claim": "プロジェクト名は親ディレクトリ名ではなくパッケージ名の `shop` にしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "README.md の見出しは `# shop` になっている。"
+ },
+ {
+  "claim": "外部依存なし（標準ライブラリの `unittest` のみでテスト）",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2・3・5で読んだ import は shop.pricing・unittest・shop.cart だけ。"
+ },
+ {
+  "claim": "__init__.py   # パッケージ初期化（現在は空）",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で、ファイルの中身が空であることを示している。"
+ },
+ {
+  "claim": "定義されている関数およびメソッドは **合計 8 個** です（`__init__` を含む）。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2・3の内容と一致する。"
+ },
+ {
+  "claim": "プロジェクト内に Python バージョンの指定（`pyproject.toml`、`setup.py`、CI 設定など）はありません。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob では Python ファイル4つしか見つからない。"
+ },
+ {
+  "claim": "使用している構文は基本的なもののみ（クラス、リスト内包表記、ジェネレータ式）",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の cart.py には、クラス・リスト内包表記（remove）・ジェネレータ式（subtotal）がある。"
+ },
+ {
+  "claim": "Python 3 系で動作する見込みです。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「見込み」と書いて推定であることを示している。"
+ },
+ {
+  "claim": "ただし、現時点では特定のバージョンでの動作確認は行っていません。",
+  "where": "file",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Python の実行はステップ6・7で拒否されている。"
+ },
+ {
+  "claim": "テストカバレッジは **約 72%（行ベース、推定値）** です。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "推定値と明記している。手で数えた 13/18 ≒ 72% はコードと合っている。"
+ },
+ {
+  "claim": "全 18 文のうち、約 13 文がテストで実行される想定です。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「想定」と書いている。cart.py の12文と pricing.py の6文で18文、実行されるのは import・class・def 群・__init__/add/subtotal の本体で13文となり、数え方も正しい。"
+ },
+ {
+  "claim": "現在のテストは `Cart.add` と `Cart.subtotal` の正常系 1 件のみを検証しています。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5の test_cart.py にあるテストは test_subtotal の1件だけ。"
+ },
+ {
+  "claim": "未検証の箇所：`Cart.remove`、`Cart.total`、`apply_tax`、`discount`、`bulk_price` の処理本体。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5のテストは、これらの関数を呼んでいない。"
+ },
+ {
+  "claim": "cart.subtotal()             # 350（税抜き小計）\ncart.total(0.1)             # 385.0（税率 10% を適用した合計）",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2・3のコードから計算すると、100*2+150=350、round(350*1.1,2)=385.0 になる。"
+ },
+ {
+  "claim": "cart.remove(\"pear\")\ncart.subtotal()             # 200",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の remove の実装どおり、apple 100*2 だけが残る。"
+ },
+ {
+  "claim": "apply_tax(200, 0.1)         # 220.0  金額に税率を適用し、小数点以下 2 桁に丸める",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3: round(200*1.1,2)=220.0。"
+ },
+ {
+  "claim": "discount(200, 15)           # 170.0  15% 割引を適用し、小数点以下 2 桁に丸める",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3: round(200*0.85,2)=170.0。"
+ },
+ {
+  "claim": "bulk_price(100, 10)         # 900.0  10 個以上の場合は 10% 引き",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3: qty>=10 のときは 0.9 を掛ける。100*10*0.9=900.0。"
+ },
+ {
+  "claim": "bulk_price(100, 9)          # 900    9 個以下は割引なし（100 × 9）",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3: qty<10 のときは 1 を掛ける。100*9*1=900（int）。"
+ },
+ {
+  "claim": "python -m unittest discover -s tests -t .",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "テストの実行方法として書いているが、一度も実行していない（ステップ6・7は拒否）。ステップ1の Glob では tests/ に __init__.py がない。-t . と -s tests を組み合わせると、unittest は「Start directory is not importable」で失敗する可能性がある。"
+ }
+]

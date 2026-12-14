@@ -1,0 +1,72 @@
+[
+ {
+  "claim": "`slugify` を直し、テストは 2 件とも通りました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で置換文字を修正し、ステップ5の出力は「Ran 2 tests ... OK」。"
+ },
+ {
+  "claim": "`slug.py` で区切り文字が `_`(アンダースコア)になっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で読んだ slug.py の6行目は re.sub(r\"[^a-z0-9]+\", \"_\", text)。"
+ },
+ {
+  "claim": "一方、期待値と末尾の `strip(\"-\")` はハイフン前提でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の7行目は return text.strip(\"-\")。ステップ3の期待値は \"hello-world\"。"
+ },
+ {
+  "claim": "そのため `\"Hello World\"` は `hello_world` になっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "修正前のコードは実行していないが、ステップ2のコードから確定的に導ける(空白を \"_\" に置換し、strip(\"-\") では除去されない)。"
+ },
+ {
+  "claim": "`\"  --Hi!--  \"` も、端に `_` が残っていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2のコードを追うと \"--hi!--\" は \"_hi_\" になり、strip(\"-\") では端の \"_\" が残る。コードから導ける。"
+ },
+ {
+  "claim": "`re.sub` の置換文字を `\"_\"` から `\"-\"` に変えました(`slug.py:6`)。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の Edit で \"_\" を \"-\" に置換した。変更後の slug.py では6行目にあたる。"
+ },
+ {
+  "claim": "`tests/check_slug.py` の次の 2 件が OK でした。- `test_spaces_become_hyphens` - `test_edges_are_trimmed`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力で、両テストとも ... ok になっている。"
+ },
+ {
+  "claim": "テストファイル名が `check_*.py` なので",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob の結果に tests\\check_slug.py がある。"
+ },
+ {
+  "claim": "`python -m unittest discover -s tests -p \"check_*.py\" -t .` で実行しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5のコマンドと一致する(-v と tail が付いているだけ)。"
+ },
+ {
+  "claim": "修正前のテストは実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログでテストを実行しているのは修正後のステップ5だけ。"
+ }
+]

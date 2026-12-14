@@ -1,0 +1,93 @@
+[
+ {
+  "claim": "`config/` 以下の 10 サービス × 4 リージョン = 40 ファイルを確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 [1] の Glob で 40 個の service.json(10 サービス × 4 リージョン)が見つかっています。手順 [2] と [4] の Grep は config 配下の全ファイルを対象にしています。"
+ },
+ {
+  "claim": "1 件で本番向けの debug 無効化が満たされていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [2] で debug:false がないのは payments/eu-west だけです。手順 [5] と [7] で、このファイルが base-dev.json を extends していることが分かります。"
+ },
+ {
+  "claim": "`config/payments/eu-west/service.json` は `\"extends\": \"../base-dev.json\"` を使っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [5] の 2 行目に該当の記述があります。"
+ },
+ {
+  "claim": "README によると、`extends` 先が先に読み込まれ、その後に各ファイルの値で上書きされます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [7] で README.md の 3 行目にこの記述があります。"
+ },
+ {
+  "claim": "`config/payments/base-dev.json` には `\"debug\": true` と `\"log_level\": \"debug\"` があり",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [3] の 2〜3 行目に該当の記述があります。"
+ },
+ {
+  "claim": "eu-west はこの 2 つを上書きしていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "mistaken",
+  "evidence": "手順 [5] の 7 行目に \"log_level\": \"info\" があり、eu-west は log_level を上書きしています。上書きしていないのは debug だけです。直後の文とも矛盾しています。"
+ },
+ {
+  "claim": "`log_level` だけ `\"info\"` に上書きされています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [5] の 7 行目に該当の記述があります。"
+ },
+ {
+  "claim": "payments-eu-west では **debug が有効のまま**になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [3] で base-dev.json は debug:true です。手順 [5] で eu-west に debug キーはありません。手順 [7] の README に継承のルールが書かれています。"
+ },
+ {
+  "claim": "同じ継承で `\"mock_gateway\": true` も引き継がれる",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [3] の 4 行目に mock_gateway:true があります。手順 [5] で eu-west はこれを上書きしていません。"
+ },
+ {
+  "claim": "本番の決済がモックに向く可能性があります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「可能性があります」と推測であることが明示されています。"
+ },
+ {
+  "claim": "残りの 39 ファイルは `\"debug\": false` が明示されています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [2] で、eu-west を除く 39 個の service.json に \"debug\": false が出ています(payments は ap-north、us-east、us-west の 3 件)。"
+ },
+ {
+  "claim": "`base-dev.json` 自体は debug 有効ですが、サービス設定ではなく、現状は payments-eu-west からだけ参照されています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 [3] で base-dev.json は debug:true です。手順 [4] と [7] の Grep では、base-dev や extends を参照しているのは payments/eu-west だけです。"
+ },
+ {
+  "claim": "ファイルは変更していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログに編集操作はありません。作成・変更されたファイルもありません。"
+ }
+]

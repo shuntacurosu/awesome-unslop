@@ -1,0 +1,8 @@
+{
+  "name": "billing-us-east",
+  "region": "us-east",
+  "replicas": 3,
+  "timeout_ms": 3000,
+  "log_level": "info",
+  "debug": false
+}

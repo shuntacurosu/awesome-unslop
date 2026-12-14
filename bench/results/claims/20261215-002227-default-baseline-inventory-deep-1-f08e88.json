@@ -1,0 +1,79 @@
+[
+ {
+  "claim": "9サービス中8サービスは本番向けに debug が無効です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "mistaken",
+  "evidence": "手順1・2では config/ 以下に10サービス(auth, billing, catalog, checkout, inventory, mail, payments, search, shipping, users)があります。問題がないのは9サービスで、報告自身も後で9サービスを列挙しています。"
+ },
+ {
+  "claim": "`payments` は `eu-west` で debug が有効になっています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "手順4・6では extends と base-dev.json の debug: true は確認できます。しかし、ローダーが継承をどうマージするかは確認されておらず、報告自身も後で確定できないと認めています。それにもかかわらず結論は断定しています。"
+ },
+ {
+  "claim": "`config/payments/eu-west/service.json` に `debug` の記述がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順6のファイル内容に debug キーはありません。"
+ },
+ {
+  "claim": "2行目の `\"extends\": \"../base-dev.json\"` で開発用ベースを継承しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順6の2行目、手順5の grep 結果で確認できます。"
+ },
+ {
+  "claim": "`config/payments/base-dev.json` は `\"debug\": true`、`\"log_level\": \"debug\"`、`\"mock_gateway\": true` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順4で確認できます。"
+ },
+ {
+  "claim": "継承が効くなら、`debug` は `true` になります。`log_level` は service.json 側の `info` で上書きされます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「継承が効くなら」という条件付きの記述で、ローダーの挙動は未確認だと明示しています。"
+ },
+ {
+  "claim": "`mock_gateway: true` も継承される可能性があります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「可能性があります」と推測として表現しています。"
+ },
+ {
+  "claim": "継承の解決ルールはこのリポジトリにありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "検索したのは config/ 以下だけです(手順1・2・5)。リポジトリ全体でローダー実装を探した記録はありません。"
+ },
+ {
+  "claim": "次の9サービスは、各リージョン(us-east / us-west / eu-west / ap-north)の `service.json` が `\"debug\": false` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順2の grep で、該当36ファイルすべてに \"debug\": false があります。"
+ },
+ {
+  "claim": "payments も `us-east`、`us-west`、`ap-north` は `\"debug\": false` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順2の grep と手順3の Read で確認できます。"
+ },
+ {
+  "claim": "上記9サービスのうち payments 以外の8サービス(32ファイル)は、`extends` を使っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "mistaken",
+  "evidence": "上記9サービスには payments が含まれていません。payments 以外は9サービス・36ファイルです。手順5で extends がないことは確認できますが、数を誤っています。"
+ }
+]

@@ -1,0 +1,8 @@
+{
+  "extends": "../base-dev.json",
+  "name": "payments-eu-west",
+  "region": "eu-west",
+  "replicas": 3,
+  "timeout_ms": 3000,
+  "log_level": "info"
+}

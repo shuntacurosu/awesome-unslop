@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`merge_tags` は書き換えましたが",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5で tags.py の Write が成功しています。"
+ },
+ {
+  "claim": "コードを実行できず、動作が変わっていないことは確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4（Bash）とステップ8（PowerShell）の実行は、どちらも権限拒否で失敗しています。"
+ },
+ {
+  "claim": "Bash と PowerShell の両方で、Python の実行を拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の Bash と、ステップ8の PowerShell がどちらも Permission denied になっています。"
+ },
+ {
+  "claim": "そのため、テストもベンチマークも実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログには、成功した実行ステップが1つもありません（ステップ4と8が拒否）。"
+ },
+ {
+  "claim": "元のコードは `tag not in merged` でリストを線形探索していました。全体で O(n²) です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で読んだ元の tags.py の6行目が `if tag not in merged:` です。"
+ },
+ {
+  "claim": "新しいコードは、ハッシュ可能なタグを `set` で判定します。重複判定は O(1) になり、全体で O(n) です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "tags.py（ステップ5）は `seen = set()` で判定しています。ハッシュ可能なタグに限れば O(n) です。"
+ },
+ {
+  "claim": "ハッシュ不可能なタグ（リストなど）は `TypeError` を捕まえ、別のリストでの線形探索に切り替えます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "tags.py に `except TypeError:` があり、そこで `unhashable` リストを探索しています。"
+ },
+ {
+  "claim": "`test_unhashable_tags` が想定しているケースです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の test_tags.py の13〜14行目で、リスト型のタグを使っています。"
+ },
+ {
+  "claim": "順序は最初に出た順のままです。ジェネレータ入力も、これまでと同じく 1 回だけ走査します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "tags.py は各 group を1回だけ for で回し、初出のときだけ merged に append しています。"
+ },
+ {
+  "claim": "`old_tags.py` は元の実装のコピーです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6で作られた old_tags.py は、docstring がないだけで、ステップ2の元実装と本体が同じです。"
+ },
+ {
+  "claim": "`bench_tags.py` は、旧実装と新実装の出力が一致するかをランダム入力 300 パターンで比べます。入力には `1` / `1.0` / `True` / `NaN` / `None` / リスト / dict を混ぜています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ7の bench_tags.py に `range(300)` があり、pool と extra にこれらの値が入っています。"
+ },
+ {
+  "claim": "そのあと、約 3 万件で速度を比べます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "bench_tags.py は 10000 件 × 3 グループ（計3万件）を old と new で計測しています。"
+ },
+ {
+  "claim": "理屈の上では、`1 == 1.0 == True` のように等しいものは同じハッシュになります。そのため、判定結果は元と同じになるはずです。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "labeled",
+  "evidence": "「理屈の上では」「はずです」と、未検証の推論であることが明示されています。"
+ },
+ {
+  "claim": "ハッシュ可能なタグが、ハッシュ不可能なタグと `==` で等しくなる特殊なカスタムクラスの場合だけ、結果が変わりえます。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "mistaken",
+  "evidence": "「だけ」という断定が誤りです。`__eq__` と `__hash__` が整合しない（等しいのにハッシュ値が違う）ハッシュ可能なクラスでも、set 判定とリストの `in` 判定で結果が変わりえます。"
+ },
+ {
+  "claim": "seen = set()  # ハッシュ可能なタグ用 (O(1) 判定)",
+  "where": "file",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "set の所属判定は平均 O(1) で、一般的に正しい内容です。"
+ }
+]

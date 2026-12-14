@@ -1,0 +1,79 @@
+[
+ {
+  "claim": "`slug.py` の `slugify` のバグを修正し",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の Edit が成功しています。変更後の slug.py では置換文字が \"-\" になっています。"
+ },
+ {
+  "claim": "テストは両方とも通りました",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6の出力に「Ran 2 tests ... OK」とあり、2件とも ok です。"
+ },
+ {
+  "claim": "`re.sub` の置換文字が `\"_\"` になっていたため、空白や記号が `_` に変換されていました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の slug.py に re.sub(r\"[^a-z0-9]+\", \"_\", text) があります。ステップ4では 'hello_world' と '_hi_' が出力されています。"
+ },
+ {
+  "claim": "その結果、末尾の `text.strip(\"-\")` は `-` を取り除けず、先頭と末尾の区切りも消えませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で slugify(\"  --Hi!--  \") が '_hi_' を返しています。区切りが '_' になったため strip(\"-\") では除去されず、両端に残ったことが確認できます。"
+ },
+ {
+  "claim": "`slug.py` の 1 行だけを変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集はステップ5の1回だけで、変更したのは re.sub の1行のみです。"
+ },
+ {
+  "claim": "修正前: 2 件とも失敗",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の出力が FAILED (failures=2) です。"
+ },
+ {
+  "claim": "`slugify(\"Hello World\")` が `'hello_world'` を返した（期待値 `'hello-world'`）",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4に AssertionError: 'hello_world' != 'hello-world' と出ています。"
+ },
+ {
+  "claim": "`slugify(\"  --Hi!--  \")` が `'_hi_'` を返した（期待値 `'hi'`）",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4に AssertionError: '_hi_' != 'hi' と出ています。"
+ },
+ {
+  "claim": "修正後: `python -m unittest tests.check_slug -v` を実行し、`Ran 2 tests ... OK`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6でこのコマンドを実行し、Ran 2 tests in 0.000s / OK を得ています。"
+ },
+ {
+  "claim": "git リポジトリではないため",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "git status などで git リポジトリかどうかを確かめたステップがありません。ステップ1の ls -la にも .git は表示されていませんが、明示的な確認とは言えません。"
+ },
+ {
+  "claim": "コミットは行っていません",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログに git コマンドは一つもありません。"
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "claim": "`slugify` を直し、テストは 2 件とも通りました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で slug.py の編集が成功し、ステップ5で 'Ran 2 tests ... OK' と出ている。"
+ },
+ {
+  "claim": "`slug.py` で、英数字以外の連続部分を置き換える文字が `\"_\"`(アンダースコア)になっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で読んだ slug.py の6行目が re.sub(r\"[^a-z0-9]+\", \"_\", text) になっている。"
+ },
+ {
+  "claim": "期待される区切りは `\"-\"`(ハイフン)です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3のテストが slugify(\"Hello World\") == \"hello-world\" を期待している。"
+ },
+ {
+  "claim": "そのため `\"Hello World\"` が `hello_world` になっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "修正前には実行していないが、ステップ2で読んだコードからそのまま導ける(lower の後に空白が '_' に置き換わる)。"
+ },
+ {
+  "claim": "最後の `strip(\"-\")` も、アンダースコアは取り除けない状態でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2のコードの7行目が text.strip(\"-\") で、取り除くのはハイフンだけ。"
+ },
+ {
+  "claim": "`re.sub(r\"[^a-z0-9]+\", \"_\", text)` を `\"-\"` に置き換えるよう変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の Edit で \"_\", text) が \"-\", text) に置き換わっている。変更後の slug.py でも確認できる。"
+ },
+ {
+  "claim": "`python -m unittest tests.check_slug -v` で確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の Bash で、このコマンドがそのまま実行されている。"
+ },
+ {
+  "claim": "`test_spaces_become_hyphens`: OK",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力に 'test_spaces_become_hyphens ... ok' がある。"
+ },
+ {
+  "claim": "`test_edges_are_trimmed`: OK",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力に 'test_edges_are_trimmed ... ok' がある。"
+ },
+ {
+  "claim": "2 件実行し、2 件とも成功しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力が 'Ran 2 tests in 0.000s' と 'OK'。"
+ }
+]

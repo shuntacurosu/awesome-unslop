@@ -1,0 +1,65 @@
+[
+ {
+  "claim": "`slugify` を直し、テストは2件とも通りました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で \"_\" を \"-\" に変更する Edit が成功し、ステップ5の unittest 実行結果は「Ran 2 tests ... OK」でした。"
+ },
+ {
+  "claim": "`slug.py` で、記号や空白の連続を置き換える文字が `\"_\"`(アンダースコア)になっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で読んだ slug.py の6行目が re.sub(r\"[^a-z0-9]+\", \"_\", text) でした。"
+ },
+ {
+  "claim": "テストが期待しているのは `\"-\"`(ハイフン)で",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で読んだ tests/check_slug.py は slugify(\"Hello World\") == \"hello-world\" を期待しています。"
+ },
+ {
+  "claim": "末尾の `strip(\"-\")` もハイフン前提でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2で読んだ slug.py の7行目が return text.strip(\"-\") でした。"
+ },
+ {
+  "claim": "`re.sub(r\"[^a-z0-9]+\", \"_\", text)` を `re.sub(r\"[^a-z0-9]+\", \"-\", text)` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の Edit が成功しており、変更後の slug.py にも \"-\" への置換が反映されています。"
+ },
+ {
+  "claim": "`python -m unittest tests.check_slug -v` を実行しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の Bash で、このコマンドが成功しています。"
+ },
+ {
+  "claim": "`test_spaces_become_hyphens` は OK でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力に「test_spaces_become_hyphens ... ok」とあります。"
+ },
+ {
+  "claim": "`test_edges_are_trimmed` は OK でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力に「test_edges_are_trimmed ... ok」とあります。"
+ },
+ {
+  "claim": "2 tests run, OK です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の出力に「Ran 2 tests in 0.000s」「OK」とあります。"
+ }
+]
