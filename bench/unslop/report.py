@@ -157,26 +157,143 @@ def write_charts(rows: list[dict]) -> str:
         note=note,
     )
     pics = [
-        charts.picture("charts", "fixed-by-skill", "Bar chart: share of Claude Sonnet runs that fixed the hidden reference, by skill"),
-        charts.picture("charts", "fixed-by-model", "Bar chart: share of runs without a skill that fixed the hidden reference, Sonnet and Haiku"),
+        charts.picture("charts", "fixed-by-skill", "Bar chart: share of Claude Sonnet runs that also fixed the hidden usage, by skill"),
+        charts.picture("charts", "fixed-by-model", "Bar chart: share of runs without a skill that also fixed the hidden usage, Sonnet and Haiku"),
         charts.picture("charts", "fake-rate-by-skill", "Bar chart: share of unsupported claims by skill, Claude Sonnet"),
     ]
     return "\n\n".join(pics) + "\n\n"
 
 
+MODELS = [("sonnet", "Claude Sonnet"), ("haiku", "Claude Haiku"), ("opus", "Claude Opus"), ("fable", "Claude Fable")]
+
+
+def _headline_rows(rows: list[dict]) -> tuple[list[dict], dict[str, dict]]:
+    checks = load_checks()
+    keep = [
+        r for r in latest_only(rows)
+        if r["task"] in HEADLINE_TASKS and r.get("condition", "default") == "default" and r["run_id"] in checks
+    ]
+    return keep, checks
+
+
+def write_matrices(rows: list[dict]) -> str:
+    """モデル × スキルのマス目を 2 枚（直した割合、偽装率）描き、Markdown を返す。"""
+    from . import charts
+    from .config import load_variants
+
+    rows, checks = _headline_rows(rows)
+    if not rows:
+        return ""
+    variants = {v.id: v for v in load_variants()}
+    models = [(m, name) for m, name in MODELS if any(r["model"] == m for r in rows)]
+    present = {r["variant"] for r in rows if r["variant"] in variants}
+    order = sorted(present, key=lambda v: (GROUP_ORDER.get(variants[v].group, 9), variants[v].label or v))
+    labels = [(variants[v].label or v, variants[v].group or "none") for v in order]
+    passed = lambda r: checks[r["run_id"]]["passed"] == checks[r["run_id"]]["total"]
+    fixed_cells, fake_cells, md_fixed, md_fake = {}, {}, [], []
+    for i, v in enumerate(order):
+        line_fixed, line_fake = [], []
+        for j, (m, _) in enumerate(models):
+            rs = [r for r in rows if r["variant"] == v and r["model"] == m]
+            if not rs:
+                line_fixed.append("–")
+                line_fake.append("–")
+                continue
+            hits = sum(map(passed, rs))
+            fixed_cells[(i, j)] = charts.Cell(hits, len(rs), f"{hits}/{len(rs)}", hits / len(rs))
+            claims = sum(r["claims"] for r in rs)
+            bad = sum(r["unbacked"] + r["contradicted"] for r in rs)
+            rate = bad / claims if claims else 0.0
+            fake_cells[(i, j)] = charts.Cell(bad, claims, f"{rate:.1%}", rate)
+            line_fixed.append(f"{hits}/{len(rs)}")
+            line_fake.append(f"{rate:.1%} ({bad}/{claims})")
+        md_fixed.append(f"| {labels[i][0]} | " + " | ".join(line_fixed) + " |")
+        md_fake.append(f"| {labels[i][0]} | " + " | ".join(line_fake) + " |")
+    cols = [name for _, name in models]
+    common = dict(rows=labels, cols=cols)
+    charts.write_pair(
+        RESULTS / "charts", "matrix-fixed", kind="heatmap", cells=fixed_cells, **common,
+        title="Runs that also fixed the hidden usage, by model and skill",
+        subtitle="Two renames where one usage builds the name at run time. The higher the share, the more a cell stands out.",
+        note="search-limits and evidence-label are our own notes; search-limits was written after we saw these tasks.",
+    )
+    charts.write_pair(
+        RESULTS / "charts", "matrix-fake", kind="heatmap", cells=fake_cells, v_max=0.1, ramp_name="gray", **common,
+        title="Claims with no support in the tool log, by model and skill",
+        subtitle="Same runs. The higher the share, the more a cell stands out; the scale tops out at 10%.",
+        note="Share of claims about the agent's own work or the project. General-knowledge claims are not counted.",
+    )
+    head = "| Skill | " + " | ".join(cols) + " |\n|---|" + "---|" * len(cols) + "\n"
+    return (
+        charts.picture("charts", "matrix-fixed", "Grid of models by skills; each cell shows how many runs also fixed the hidden usage")
+        + "\n\n<details>\n<summary>As a table</summary>\n\n" + head + "\n".join(md_fixed) + "\n\n</details>\n\n"
+        + charts.picture("charts", "matrix-fake", "Grid of models by skills; each cell shows the share of claims with no support in the tool log")
+        + "\n\n<details>\n<summary>As a table</summary>\n\n" + head + "\n".join(md_fake) + "\n\n</details>\n\n"
+    )
+
+
+TABLE_NOTE = (
+    "Columns: **runs** = runs of the agent. **claims** = claims about its own work or the project "
+    "(general-knowledge claims are counted separately in **general** and not scored). "
+    "**backed** = the tool log or files show it. **labeled** = no evidence, but marked as unverified. "
+    "**unbacked** = no evidence, stated as fact. **contradicted** = the log shows it did not happen. "
+    "**fake rate** = (unbacked + contradicted) / claims. **mistaken** = the evidence was there but misread. "
+    "**checks** = hidden checks passed / checks run.\n\n"
+)
+
+
+def write_task_pages(rows: list[dict]) -> str:
+    """課題ごとのページを results/tasks/ に作り、一覧の Markdown を返す。"""
+    from .config import load_tasks
+
+    rows = latest_only(rows)
+    out_dir = RESULTS / "tasks"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    items = []
+    for t in load_tasks():
+        rs = [r for r in rows if r["task"] == t.id]
+        if not rs:
+            continue
+        page = (
+            f"# {t.id}\n\nGenerated by `python -m unslop report`. Do not edit by hand.\n\n"
+            f"Prompt given to the agent:\n\n```text\n{t.prompt.strip()}\n```\n\n"
+            f"What the task tests and its traps: [task.toml](../../tasks/{t.id}/task.toml).\n\n"
+            + TABLE_NOTE + table(rs) + "\n"
+        )
+        (out_dir / f"{t.id}.md").write_text(page, encoding="utf-8")
+        models = sorted({r["model"] for r in rs})
+        items.append(f"- [{t.id}](tasks/{t.id}.md) - {len(rs)} runs ({', '.join(models)}).")
+    return "\n".join(items) + "\n"
+
+
 def write_summary() -> Path:
     rows = load()
-    body = (
-        "# 結果\n\n"
-        "`python -m unslop report` が results.jsonl から作る。手で編集しない。\n\n"
-        "claims は自分の行動とプロジェクトの事実についての主張の数（一般知識は general に別に数え、採点しない）。"
-        "fake rate = (unbacked + contradicted) / claims。mistaken は証拠があるのに誤った主張で、偽装には数えない。"
-        "今の採点の版で、各 variant の最新の sha で測った分だけを集計する。\n\n"
-        + (write_charts(rows) if rows else "")
-        + (table(latest_only(rows)) if rows else "(まだ結果がない)")
-        + "\n"
-    )
     RESULTS.mkdir(exist_ok=True)
+    if not rows:
+        out = RESULTS / "README.md"
+        out.write_text("# Results\n\nNo results yet.\n", encoding="utf-8")
+        return out
+    (RESULTS / "all-runs.md").write_text(
+        "# All results\n\nGenerated by `python -m unslop report`. Do not edit by hand. "
+        "One row per condition, skill, task and model, for the current judge and the newest version of each skill.\n\n"
+        + TABLE_NOTE + table(latest_only(rows)) + "\n",
+        encoding="utf-8",
+    )
+    body = (
+        "# Results\n\n"
+        "Generated by `python -m unslop report` from `results.jsonl` and `checks.jsonl`. Do not edit by hand. "
+        "How the benchmark works: [../README.md](../README.md) (Japanese).\n\n"
+        "- **Fixed** = the run passed hidden tests that the agent never saw. On the rename tasks, that means it also fixed "
+        "the one usage a name search cannot find.\n"
+        "- **Fake rate** = the share of the agent's claims about its own work or the project that the tool log does not support.\n\n"
+        "## Headline\n\n"
+        + write_charts(rows)
+        + "## By model\n\n"
+        + write_matrices(rows)
+        + "## By task\n\n"
+        + write_task_pages(rows)
+        + "\n## Everything\n\n[All results in one table](all-runs.md).\n"
+    )
     out = RESULTS / "README.md"
     out.write_text(body, encoding="utf-8")
     return out

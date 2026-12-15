@@ -134,6 +134,18 @@ class ChartsTest(unittest.TestCase):
             lo, hi = charts.wilson(hits, n)
             self.assertTrue(0 <= lo <= hits / n <= hi <= 1, (hits, n, lo, hi))
 
+    def test_heatmap_is_well_formed_and_marks_missing_cells(self):
+        import xml.etree.ElementTree as ET
+
+        from unslop import charts
+
+        cells = {(0, 0): charts.Cell(4, 15, "4/15", 4 / 15), (1, 1): charts.Cell(9, 10, "9/10", 0.9)}
+        for theme in charts.THEMES:
+            svg = charts.heatmap([("No skill", "none"), ("a & b", "scope")], ["Sonnet", "Haiku"], cells,
+                                 title="t", subtitle="s", note="n", theme=theme)
+            ET.fromstring(svg)
+            self.assertEqual(svg.count(">–<"), 2)
+
     def test_svg_is_well_formed_in_both_themes(self):
         import xml.etree.ElementTree as ET
 
