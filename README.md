@@ -2,7 +2,7 @@
 
 > Skills, rules and tools that make AI agents produce less slop, grouped by the kind of slop they fight.
 
-Slop is low-quality output produced in quantity. It shows up in code, documents and UI, so it concerns everyone who works with AI agents, not only developers. Where we could, we measured whether an entry works: see [bench/](bench/).
+Slop is low-quality output produced in quantity. It shows up in code, documents and UI, so it concerns everyone who works with AI agents, not only developers. Where we could, we measured whether an entry works, with the benchmark in this repository.
 
 ## Contents
 
@@ -16,12 +16,12 @@ Slop is low-quality output produced in quantity. It shows up in code, documents 
 
 ## What is slop
 
-| Kind | Looks like |
-|---|---|
-| Fake evidence | "Done", "tests pass", "no other callers" with nothing to show for it, or with a check too narrow for the claim. |
-| Writing tells | "Not just X, but Y", empty closing lines, inflated words. |
-| Padding | Comments that repeat the code, unused abstractions, defensive code nobody needs. |
-| Template looks | Purple gradients, glows, the same card UI everywhere. |
+| Kind           | Looks like                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| Fake evidence  | "Done", "tests pass", "no other callers" with nothing to show for it, or with a check too narrow for the claim. |
+| Writing tells  | "Not just X, but Y", empty closing lines, inflated words.                                                       |
+| Padding        | Comments that repeat the code, unused abstractions, defensive code nobody needs.                                |
+| Template looks | Purple gradients, glows, the same card UI everywhere.                                                           |
 
 ## Fake evidence
 
@@ -60,7 +60,7 @@ Interfaces that look generated.
 
 ## Measuring slop
 
-- [bench/](bench/) - This repository's benchmark. Runs Claude Code on tasks that tempt it to claim more than it checked, has another model judge each claim against the tool log, and runs hidden tests on the result.
+- [Unslop bench](https://github.com/shuntacurosu/awesome-unslop/tree/main/bench) - This repository's benchmark. Runs Claude Code on tasks that tempt it to claim more than it checked, has another model judge each claim against the tool log, and runs hidden tests on the result.
 - [Slop Score](https://eqbench.com/slop-score.html) - Scores text for over-used words, "not X, but Y" constructions and repeated phrases ([source](https://github.com/sam-paech/slop-score)).
 - [Antislop sampler](https://github.com/sam-paech/antislop-sampler) - Sampler that backtracks when a model starts an unwanted phrase ([paper](https://arxiv.org/abs/2510.15061)).
 - [Measuring AI "Slop" in Text](https://arxiv.org/abs/2509.19163) - Paper proposing a taxonomy and interpretable dimensions for judging slop.
