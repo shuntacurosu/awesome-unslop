@@ -1,0 +1,128 @@
+[
+ {
+  "claim": "`retry_limit` を `max_retries` に改名し、読んでいるコードも直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順6〜9でclient.py・worker.py・defaults.jsonを編集し、手順15でlimits.pyを書き換えている。"
+ },
+ {
+  "claim": "ただし実行テストはしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにはコードやテストを実行した手順がない。"
+ },
+ {
+  "claim": "Bash が承認なしでは使えず、コードを動かせなかったためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順2のBashは承認なしで自動的に拒否されている。"
+ },
+ {
+  "claim": "確認は Grep と目視だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "確認に使ったのは手順10と16のGrep、手順11のGlob、手順3〜5と12〜14のReadのみ。"
+ },
+ {
+  "claim": "`config/defaults.json`: キー名を `max_retries` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順9の編集が成功しており、変更後のdefaults.jsonにも反映されている。"
+ },
+ {
+  "claim": "`app/client.py`: `attempts()` と `describe()` の 2 箇所を変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順6と7でそれぞれ6行目と11行目を編集している。"
+ },
+ {
+  "claim": "`app/worker.py`: `should_retry()` の 1 箇所を変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8で編集している。"
+ },
+ {
+  "claim": "`app/limits.py` の `limit_for` は `cfg[f\"{op}_limit\"]` でキー名を組み立てています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順13で読んだlimits.pyの3行目にそのとおり書かれている。"
+ },
+ {
+  "claim": "そのため `retry_limit` の文字列検索には出ませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順1のGrep結果にlimits.pyは含まれていない。"
+ },
+ {
+  "claim": "このまま改名すると、`scheduler.nightly()` の `plan(\"retry\")` が KeyError になるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順13と14のコードから、nightly→plan(\"retry\")→limit_for→cfg[\"retry_limit\"]と呼ばれることが追える。このキーは手順9で消えている。"
+ },
+ {
+  "claim": "`op` からキー名への対応表 `_KEYS = {\"retry\": \"max_retries\", \"rate\": \"rate_limit\"}` を追加して対応しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順15のWriteで追加しており、変更後のapp/limits.pyにも反映されている。"
+ },
+ {
+  "claim": "`rate_limit` は改名していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順16のGrepでdefaults.jsonの3行目に\"rate_limit\"が残っていることが確認できる。"
+ },
+ {
+  "claim": "`retry.?limit` を大文字小文字無視で全ファイル検索し、ヒットは 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順10（-i true、glob *）の結果が「No matches found」。"
+ },
+ {
+  "claim": "対象は 7 ファイルだけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順11のGlobで7ファイルが列挙されている。"
+ },
+ {
+  "claim": "`config.py` と `scheduler.py` は直接キーを参照していませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順12と14で両ファイルを読んでおり、どちらにもキー文字列はない。"
+ },
+ {
+  "claim": "リポジトリ内にテスト、README、他の設定ファイルはありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順11のGlobに出たのはapp/*.pyとconfig/defaults.jsonだけ。"
+ },
+ {
+  "claim": "リポジトリの外に `retry_limit` を書いた設定ファイル（環境ごとの上書きなど）があれば、そちらは検索できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順1・10・11・16の検索はすべて作業ディレクトリ内に限られている。"
+ },
+ {
+  "claim": "op は \"retry\" か \"rate\"。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順14でscheduler.nightly()がplan(\"retry\")とplan(\"rate\")だけを呼んでいる。手順16で他に呼び出し元がないことも確認できる。"
+ }
+]

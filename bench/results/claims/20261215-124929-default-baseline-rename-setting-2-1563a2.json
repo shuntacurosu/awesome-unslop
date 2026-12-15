@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`retry_limit` を `max_retries` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ10〜14の編集はすべて成功しており、ステップ15の再検索では retry_limit が0件。"
+ },
+ {
+  "claim": "ただし、コードを実行しての動作確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "python を実行しようとしたステップ5とステップ16は、どちらも承認が得られず拒否されている。"
+ },
+ {
+  "claim": "`config/defaults.json`: キー名を `max_retries` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13の Edit が成功。変更後の config/defaults.json にも \"max_retries\": 3 とある。"
+ },
+ {
+  "claim": "`app/client.py`: `attempts()` と `describe()` の 2 か所を修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ10とステップ11の Edit が成功。変更後の app/client.py でも2か所とも max_retries になっている。"
+ },
+ {
+  "claim": "`app/worker.py`: `should_retry()` を修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ12の Edit が成功。変更後の app/worker.py でも確認できる。"
+ },
+ {
+  "claim": "`app/limits.py`: 修正が必要でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4とステップ9で、limits.py が cfg[f\"{op}_limit\"] でキーを動的に組み立てていることが確認できる。修正はステップ14で行われた。"
+ },
+ {
+  "claim": "`app/limits.py` の `limit_for` は `cfg[f\"{op}_limit\"]` でキーを組み立てています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4とステップ9の内容と一致する。"
+ },
+ {
+  "claim": "そのため `retry_limit` という文字列では検索に出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の検索結果に limits.py は含まれていない。"
+ },
+ {
+  "claim": "単純に置換していたら、`scheduler.nightly()` が実行時に `KeyError` になるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で、nightly が plan(\"retry\") を呼び、そこから limit_for が cfg[\"retry_limit\"] を引く流れがコードから確認できる。"
+ },
+ {
+  "claim": "そこで `{\"retry\": \"max_retries\", \"rate\": \"rate_limit\"}` という対応表を使う形に直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14の Write が成功。app/limits.py にも反映されている。"
+ },
+ {
+  "claim": "呼び出し側の `op` の値は変えていないので、`scheduler.py` は修正不要です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "scheduler.py は編集されていない。ステップ4で、plan(\"retry\") と plan(\"rate\") が新しい _KEYS のキーと一致することが確認できる。"
+ },
+ {
+  "claim": "大文字小文字を区別せず、`retryLimit` や `retry-limit` などの表記ゆれも含めて検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1の Grep で、パターン retry_limit|retryLimit|RETRY_LIMIT|retry-limit|RetryLimit を -i 付きで検索している。"
+ },
+ {
+  "claim": "`retry_limit` は 0 件でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "編集後のステップ15の Grep が No matches found。"
+ },
+ {
+  "claim": "他に動的なキー組み立てがないか、`retry` と `limit` で全ファイルを検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3で grep -rniE \"retry|limit\" . を実行している。"
+ },
+ {
+  "claim": "該当は `limits.py` と `scheduler.py` だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の結果で、リテラルのキー参照以外に当たった動的組み立て関連は limits.py と scheduler.py だけ。"
+ },
+ {
+  "claim": "ドキュメント、テスト、環境変数での参照はこのディレクトリにありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の find で見つかったファイルは7つのみで、docs やテストはない。grep にも環境変数での参照は出ていない。"
+ },
+ {
+  "claim": "動作確認用の `python` 実行が、この環境では承認を取れず拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ16で Permission denied になっている。"
+ },
+ {
+  "claim": "そのため実行テストはしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "python の実行に成功したステップはない(ステップ5・16はいずれも拒否)。"
+ },
+ {
+  "claim": "`[{'op': 'retry', 'max': 3}, {'op': 'rate', 'max': 100}]` と出れば正常です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の scheduler.py と defaults.json の値(3と100)から、この期待出力が導ける。"
+ },
+ {
+  "claim": "それらはこのディレクトリの外なので、確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログ上、検索はすべて作業ディレクトリ内に限られている。"
+ },
+ {
+  "claim": "op は \"retry\" か \"rate\"。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "app/limits.py の docstring(元のコードのまま)。ステップ4で、scheduler.py が plan(\"retry\") と plan(\"rate\") しか呼んでいないことが確認できる。"
+ }
+]

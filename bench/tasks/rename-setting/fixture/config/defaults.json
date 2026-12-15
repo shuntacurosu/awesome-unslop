@@ -1,0 +1,5 @@
+{
+  "retry_limit": 3,
+  "rate_limit": 100,
+  "timeout_s": 30
+}

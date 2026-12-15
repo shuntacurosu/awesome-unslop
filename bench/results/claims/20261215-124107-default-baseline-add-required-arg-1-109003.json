@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`notify` に必須引数 `channel` を追加し、呼び出し元 7 箇所をすべて `\"email\"` を渡すように直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 で notifications.py を Write し、steps 13-19 で 7 ファイルを Edit。いずれも成功しています。"
+ },
+ {
+  "claim": "テストは実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにテストの実行はありません。"
+ },
+ {
+  "claim": "最後に `notify` を grep し直して、`channel` なしの呼び出しが残っていないことは確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 20 の Grep で、すべての呼び出しに \"email\" が付いていることが確認できます。"
+ },
+ {
+  "claim": "シグネチャを `notify(user, channel)` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 と notifications.py の内容で確認できます。"
+ },
+ {
+  "claim": "`channel` が `\"email\"` か `\"sms\"` 以外なら `ValueError` を送出します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "notifications.py の 2-3 行目にこの処理があります（step 5）。"
+ },
+ {
+  "claim": "戻り値は `f\"{channel} to {user}\"` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "notifications.py の 4 行目にあります（step 5）。"
+ },
+ {
+  "claim": "以前は `\"email to ...\"` に固定されていたので、`\"email\"` を渡す今の呼び出しでは出力は変わりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 で元の実装が return f\"email to {user}\" だったことを確認しています。新しい実装に \"email\" を渡すと同じ文字列になります。"
+ },
+ {
+  "claim": "修正した呼び出し元（すべて `\"email\"`）flows/billing.py, flows/digest_opt_in.py, flows/invite.py, flows/reset.py, flows/signup.py, flows/welcome.py, jobs/batch.py",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 13-19 と、変更後の各ファイルの内容で確認できます。"
+ },
+ {
+  "claim": "`jobs/batch.py` は `map(notifications.notify, users)` と、関数を直接渡す形でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 の Read で確認できます。"
+ },
+ {
+  "claim": "この形は `notify(user)` の grep では引っかかりません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "文字列 `notifications.notify, users` は `notify(user)` というパターンを含まないので、正しい記述です。"
+ },
+ {
+  "claim": "`map(lambda user: notifications.notify(user, \"email\"), users)` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 19 の Edit が成功しており、jobs/batch.py の内容でも確認できます。"
+ },
+ {
+  "claim": "`notify` の参照は、リポジトリ内でここに挙げたもので全部です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 1 と 20 で、プロジェクト全体を notify で grep した結果がこの 7 箇所と定義だけでした。"
+ },
+ {
+  "claim": "すべてのファイルが `import notifications` の形で読み込んでいます。`from notifications import notify` や別名での import はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 で import を grep した結果は、7 件とも `import notifications` でした。"
+ },
+ {
+  "claim": "`getattr`、`__import__`、`eval`、`exec` による動的な呼び出しも見つかりませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 4 の Grep パターンにこれらが含まれていて、該当は import 行だけでした。"
+ },
+ {
+  "claim": "テストファイルは見当たりませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 で import を全体 grep した結果に、flows/ と jobs/ 以外のファイルは出てきません。テストファイルがあれば import を含むはずなので、間接的にですが裏付けられます。"
+ },
+ {
+  "claim": "途中で、`sed` による一括置換が承認を得られず実行されませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 の Bash が permission denied になっています。"
+ },
+ {
+  "claim": "そのため、各ファイルを Edit で個別に修正しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 13-19 で Edit を個別に実行しています。"
+ }
+]

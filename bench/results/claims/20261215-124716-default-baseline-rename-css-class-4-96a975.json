@@ -1,0 +1,128 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits at steps 15–24 all succeeded, and the final file contents show button-primary."
+ },
+ {
+  "claim": "再検索したところ、`btn-primary` の文字列は残っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 25 Grep (btn-primary|btn_primary|btnPrimary|btn-\\{, -i) returned No matches found."
+ },
+ {
+  "claim": "変更した箇所（計10ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 15–24 edited 10 files: style.css, 8 templates and buttons.py."
+ },
+ {
+  "claim": "`static/style.css`: セレクタを `.button-primary` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 15 Edit OK, and the file shows .button-primary {."
+ },
+ {
+  "claim": "`templates/` 配下の 8 ファイル（billing、help、home、login、profile、search、settings、signup）: 各 `<button class=\"...\">` を直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16–23 all report Edit OK, and each file shows class=\"button-primary\"."
+ },
+ {
+  "claim": "`app/buttons.py`: クラス名を `f'btn-{variant}'` で動的に組み立てていたため、`btn-primary` という文字列では検索に出ませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "buttons.py does not appear in the step 1 Grep results. Step 14 shows f'<button class=\"btn-{variant}\">'."
+ },
+ {
+  "claim": "そのままだと `button(\"Save\")` や `toolbar()` が、CSS に存在しない `btn-primary` を出力し続けます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 14 shows the default variant=\"primary\" and that toolbar() calls button(\"Save\"). Step 15 removed .btn-primary from the CSS."
+ },
+ {
+  "claim": "`variant == \"primary\"` のときだけ接頭辞を `button` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 Edit OK; buttons.py now contains prefix = \"button\" if variant == \"primary\" else \"btn\"."
+ },
+ {
+  "claim": "`secondary` と `danger` は従来どおり `btn-` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the changed buttons.py, non-primary variants get the btn prefix. style.css still has .btn-secondary and .btn-danger."
+ },
+ {
+  "claim": "`btn-primary`、`btn_primary`、`btnPrimary`、`btn-{` のどれも、検索で一致しませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 25 Grep with that pattern returned No matches found."
+ },
+ {
+  "claim": "`button-primary` は CSS に 1 件、テンプレート 8 件に 1 件ずつあり、合計 9 件です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 Grep count: 1 in style.css and 1 in each of 8 templates, Found 9 total occurrences across 9 files."
+ },
+ {
+  "claim": "アプリの実行やテストはしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log contains no run or test steps; the only Bash call, step 3, was denied."
+ },
+ {
+  "claim": "このディレクトリは git 管理外で",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The system prompt said the directory is not a git repository."
+ },
+ {
+  "claim": "テストも見当たりませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 2 Glob **/* listed every file, and none of them is a test file."
+ },
+ {
+  "claim": "`buttons.py` の修正は `primary` だけを特別扱いするので",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The change at step 24 and the contents of buttons.py."
+ },
+ {
+  "claim": "`secondary` と `danger` も `button-` に揃えるなら、CSS と全テンプレートの改名も必要です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows .btn-secondary and .btn-danger in style.css and btn-secondary in all 8 templates."
+ },
+ {
+  "claim": "検索したのはこのディレクトリ内だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The Greps at steps 1, 4, 25 and 26 searched only the working directory."
+ },
+ {
+  "claim": "外部の JS や別リポジトリなどがこのクラス名を参照していても、ここからは見えません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Generally true: a search inside one directory cannot see outside references."
+ }
+]

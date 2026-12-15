@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "`notify` に必須の引数 `channel` を足し、呼び出し元はすべて `\"email\"` を渡すように直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 5 で定義を変更、手順 6〜12 で 7 か所の呼び出しを変更、手順 13 の検索で全呼び出しが \"email\" を渡していることを確認。"
+ },
+ {
+  "claim": "テストやスクリプトは実行していません。確認は検索だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにあるのは Grep、Read、Glob、Write、Edit だけで、実行系の呼び出しはない（手順 1〜13）。"
+ },
+ {
+  "claim": "シグネチャを `notify(user, channel)` にしました。`channel` に `\"email\"` と `\"sms\"` 以外を渡すと `ValueError` を出します。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 5 で書き込んだ notifications.py の内容。"
+ },
+ {
+  "claim": "戻り値は `f\"{channel} to {user}\"` です。email の出力は従来と同じ `\"email to {user}\"` のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 2 に元の return f\"email to {user}\"、手順 5 に新しい return f\"{channel} to {user}\"。"
+ },
+ {
+  "claim": "呼び出し元（7 か所）",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 1 と 13 で、flows の 6 ファイルと jobs/batch.py が見つかっている。"
+ },
+ {
+  "claim": "`flows/` の 6 ファイル（`billing`、`digest_opt_in`、`invite`、`reset`、`signup`、`welcome`）は、`notify(user)` を `notify(user, \"email\")` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 7〜12 の Edit がすべて成功。"
+ },
+ {
+  "claim": "`jobs/batch.py` は `map(notifications.notify, users)` で関数をそのまま渡していて、引数を足せない形でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 3 で読んだ jobs/batch.py の 6 行目。"
+ },
+ {
+  "claim": "`[notifications.notify(user, \"email\") for user in users]` に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 6 の Edit が成功、手順 13 でも確認。"
+ },
+ {
+  "claim": "これは `notify(user)` という文字列検索では見つからない呼び出しです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 3 の batch.py に `notify(user)` という文字列は含まれていない。"
+ },
+ {
+  "claim": "プロジェクト内の全ファイル（10 個）を `notif` と `notify` で大文字小文字を区別せず検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 4 の Glob で 10 ファイル、手順 13 でパス指定なし・-i 付きの Grep（パターンは notif|\\bnotify\\b）。"
+ },
+ {
+  "claim": "`notify` の参照は上の 7 か所と定義だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 13 の結果に出るのは import 行と 7 か所の呼び出し、それに notifications.py:1 の定義だけ。"
+ },
+ {
+  "claim": "`from notifications import notify` の形や、`getattr` や文字列での間接参照はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 13 の大文字小文字を区別しない notif 検索で、`import notifications` の行しか出ていない。"
+ },
+ {
+  "claim": "現在の呼び出しはすべて `channel` を渡しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 13 の結果で、7 か所すべてに \"email\" が渡されている。"
+ },
+ {
+  "claim": "`flows/` の 6 ファイルで `channel` を `\"email\"` に固定しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の flows/*.py の 6 ファイルすべてに notify(user, \"email\") がある（手順 7〜12、13）。"
+ }
+]

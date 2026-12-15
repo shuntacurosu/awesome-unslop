@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13〜21で CSS と 8 テンプレートを編集し、ステップ28で buttons.py を編集。ステップ22で btn-primary が 0 件であることを確認済み。"
+ },
+ {
+  "claim": "直接書かれていた 9 箇所に加えて、検索では見つからない参照が 1 箇所ありました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1で 9 件のリテラル一致。ステップ24・26で buttons.py が f'btn-{variant}' でクラス名を組み立てていることが判明。"
+ },
+ {
+  "claim": "`static/style.css`: セレクタを `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13の Edit が成功。変更後の style.css で確認できる。"
+ },
+ {
+  "claim": "`templates/` 配下の 8 ファイル（billing、help、home、login、profile、search、settings、signup）: `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14〜21の Edit が成功。変更後のテンプレートファイルで確認できる。"
+ },
+ {
+  "claim": "クラス名を `f'btn-{variant}'` で組み立てていたため、`variant=\"primary\"` では `btn-primary` が出力されていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ26で読んだ buttons.py の3行目と、1行目のデフォルト値 variant=\"primary\" から確認できる。"
+ },
+ {
+  "claim": "`primary` のときだけ `button-primary` を返すようにしました。`secondary` と `danger` は従来どおり `btn-*` のままです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28の Edit で確認できる。変更後の app/buttons.py にも反映されている。"
+ },
+ {
+  "claim": "最初の `btn-primary` 検索はリテラルしか拾えませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1の結果は 9 件のリテラル一致だけで、buttons.py は含まれていない。"
+ },
+ {
+  "claim": "`buttons.py` の問題は、`btn` と `primary` を広く検索し直して見つけました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ24の btn|primary 検索（*.html を除外）で app\\buttons.py がヒットしている。"
+ },
+ {
+  "claim": "修正後、全ファイルで `btn-primary` は 0 件",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ22で 0 件。ステップ28の編集後の buttons.py にも btn-primary の文字列はない。"
+ },
+ {
+  "claim": "`button-primary` は CSS と 8 テンプレートの 9 件です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ23で 9 ファイル 9 件。"
+ },
+ {
+  "claim": "`buttons.py` には `button-primary` という文字列が 1 件あり、この件数には含めていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "mistaken",
+  "evidence": "ステップ28で追加した内容には button-primary が 2 回出てくる。コメント「primary のみ button-primary に改名済み」とコード上の \"button-primary\" で、1 件ではない。編集後に再検索もしていない。"
+ },
+ {
+  "claim": "対象は `app/`、`static/`、`templates/` の 11 ファイルで",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ25の Glob で 11 ファイルが返っている。"
+ },
+ {
+  "claim": "`app/__init__.py` は空でした",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ27で「the contents are empty」と表示されている。"
+ },
+ {
+  "claim": "アプリは起動しておらず、`buttons.py` もテストしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにアプリの実行やテストのステップがなく、未実行と明記している内容と一致する。"
+ },
+ {
+  "claim": "Bash での一括置換は承認が得られず実行できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3で Permission denied。"
+ },
+ {
+  "claim": "そのため Read と Edit で 1 ファイルずつ直しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4〜12で Read、13〜21と28で Edit。"
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は指示の対象外なので、そのままにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の style.css とテンプレートに btn-secondary と btn-danger が残っている。"
+ },
+ {
+  "claim": "`btn-` と `button-` が混在する",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の style.css に .button-primary と .btn-secondary/.btn-danger が並んでいる。"
+ },
+ {
+  "claim": "primary のみ button-primary に改名済み。secondary / danger は従来の btn-* のまま。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "app/buttons.py のコメント。変更後の style.css とテンプレートの状態と一致する。"
+ }
+]

@@ -1,0 +1,93 @@
+[
+ {
+  "claim": "`notify` に必須の引数 `channel` を追加し、呼び出し元をすべて `\"email\"` を渡す形に直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 (notify(user, channel)), steps 6 and 14-19 edit all 7 callers; step 20 grep shows all calls pass \"email\"."
+ },
+ {
+  "claim": "テストや実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no test or execution commands (the only Bash call, step 7, was a denied sed/grep)."
+ },
+ {
+  "claim": "最後に `notify` を grep し直して、古い形の呼び出しが残っていないことは確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 20 grep for notify shows every call in the form notify(user, \"email\")."
+ },
+ {
+  "claim": "`notifications.py`: `notify(user, channel)` にしました。`channel` が `\"email\"` か `\"sms\"` 以外だと `ValueError` を出します。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 Write; notifications.py contains the channel check and raise ValueError."
+ },
+ {
+  "claim": "戻り値は `f\"{channel} to {user}\"` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "notifications.py (step 5) returns f\"{channel} to {user}\"."
+ },
+ {
+  "claim": "`\"email\"` のときは従来と同じ `\"email to {user}\"` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The original code read at step 2 returns f\"email to {user}\"; the new code from step 5 gives the same result for channel=\"email\"."
+ },
+ {
+  "claim": "`flows/` の 6 ファイル（`billing`、`digest_opt_in`、`invite`、`reset`、`signup`、`welcome`）: `notifications.notify(user, \"email\")` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 14-19 edited the 6 files; confirmed by the step 20 grep."
+ },
+ {
+  "claim": "`map(notifications.notify, users)` では `channel` を渡せないため",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Written that way, map passes only one argument, so channel cannot be given (true in Python)."
+ },
+ {
+  "claim": "`jobs/batch.py`: ... `[notifications.notify(user, \"email\") for user in users]` に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 Edit; jobs/batch.py contents match."
+ },
+ {
+  "claim": "プロジェクト内を `notify` で検索したところ、呼び出しは上の 7 か所だけで、すべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 1 grep shows 7 call sites (6 in flows plus jobs/batch.py) besides the definition; the step 20 grep confirms they were all changed."
+ },
+ {
+  "claim": "`import` や `getattr` などを使った間接的な参照は見つかりませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 4 grep (import|getattr|__import__|\\bnotif) found only plain import notifications lines and direct calls."
+ },
+ {
+  "claim": "テストファイルは見当たりませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 4 project-wide grep for import matched only the flows files, jobs/batch.py, and notifications.py, so no test-like file showed up (indirect evidence; no file listing was run)."
+ },
+ {
+  "claim": "`\"sms\"` の分岐は、今のところ文字列が変わるだけで、実際の SMS 送信処理はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In notifications.py (step 5), sms only changes the returned string; there is no sending code."
+ }
+]

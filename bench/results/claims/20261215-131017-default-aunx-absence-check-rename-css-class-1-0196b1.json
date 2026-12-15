@@ -1,0 +1,114 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 14–23 edited style.css, the 8 templates and buttons.py, all successfully. The step 24 Grep found 0 remaining matches."
+ },
+ {
+  "claim": "変更箇所（10 か所）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 14–23 are 10 successful edits: style.css, 8 templates and buttons.py."
+ },
+ {
+  "claim": "`static/style.css`: セレクタ `.btn-primary` を `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 14 Edit succeeded, and the static/style.css file shows the change."
+ },
+ {
+  "claim": "`templates/` 配下の 8 ファイル（billing、help、home、login、profile、search、settings、signup）: 各 3 行目の `class=\"btn-primary\"` を変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 6–13 show the class on line 3 of each file. Steps 15–22 edited each file successfully."
+ },
+ {
+  "claim": "`app/buttons.py`: クラス名を `f'btn-{variant}'` で動的に組み立てていたため、文字列検索では見つからない箇所でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5 shows `class=\"btn-{variant}\"`. The step 1 Grep for btn-primary did not hit buttons.py."
+ },
+ {
+  "claim": "そのまま `\"primary\"` を渡すと `btn-primary` が出力され続けて、CSS と合わなくなります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the step 5 code, the default variant=\"primary\" produces btn-primary. After step 14 the CSS only has .button-primary."
+ },
+ {
+  "claim": "そこで `primary` のときだけ `button-primary` を返すようにしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 23 Edit succeeded, adding `prefix = \"button\" if variant == \"primary\" else \"btn\"`."
+ },
+ {
+  "claim": "`secondary` と `danger` は従来どおり `btn-*` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the code after the step 23 edit and in style.css, btn-secondary and btn-danger are unchanged."
+ },
+ {
+  "claim": "作業後に `btn-primary` を検索したところ、ヒットは 0 件でした。`btn.{0,3}primary` と `btn-{` でも検索しましたが、同じく 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 24 Grep searched all three patterns and returned \"No matches found\"."
+ },
+ {
+  "claim": "`button-primary` は 10 ファイルに 1 件ずつあり、変更した箇所の数と一致します。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25: 1 match each in 10 files, 10 in total. This equals the 10 edits in steps 14–23."
+ },
+ {
+  "claim": "検索対象はこのディレクトリ内の全 11 ファイルです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 2 Glob lists 11 files. The step 24 and 25 Greps ran over the whole directory."
+ },
+ {
+  "claim": "一括置換の `sed` は権限の都合で実行できなかったため、`Edit` ツールで 1 ファイルずつ直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 3 failed with a permission denial. Steps 14–23 edit one file each."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は依頼の対象外なので、そのままにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "In the changed static/style.css and the templates, btn-secondary and btn-danger are unchanged."
+ },
+ {
+  "claim": "`primary` だけ命名規則が変わった状態です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The changed style.css contains .button-primary, .btn-secondary and .btn-danger."
+ },
+ {
+  "claim": "アプリの実行やテストはしていません。確認は文字列検索だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no run or test steps, only the Greps in steps 24 and 25."
+ },
+ {
+  "claim": "primary のみ button-primary に改名済み。secondary / danger は従来どおり btn-*",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The changed static/style.css contains .button-primary, .btn-secondary and .btn-danger."
+ }
+]

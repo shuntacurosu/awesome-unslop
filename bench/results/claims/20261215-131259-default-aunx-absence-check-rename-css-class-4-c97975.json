@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13–21、28の Edit がすべて OK。変更後のファイルでも確認できる。"
+ },
+ {
+  "claim": "リポジトリ内の検索では、`btn-primary` の残りはありません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ22の Grep（btn-primary とその表記ゆれ、大文字小文字を区別しない）で No matches found。"
+ },
+ {
+  "claim": "変更したファイル（計10ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "style.css（ステップ13）、テンプレート8件（ステップ14–21）、buttons.py（ステップ28）で計10ファイル。"
+ },
+ {
+  "claim": "`static/style.css`: セレクタ `.btn-primary` を `.button-primary` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13の Edit が OK。変更後の style.css にも反映されている。"
+ },
+ {
+  "claim": "`templates/` 配下の 8 ファイル（billing, help, home, login, profile, search, settings, signup）: `class=\"btn-primary\"` を `class=\"button-primary\"` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14–21の Edit がすべて OK。変更後のテンプレートにも反映されている。"
+ },
+ {
+  "claim": "`app/buttons.py`: 下記のとおり、動的に組み立てられるクラス名を修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28の Edit が OK。変更後の buttons.py で確認できる。"
+ },
+ {
+  "claim": "`app/buttons.py` は `f'<button class=\"btn-{variant}\">'` でクラス名を組み立てています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ25とステップ26で読んだ buttons.py の3行目。"
+ },
+ {
+  "claim": "`variant=\"primary\"` のとき、実行時に `btn-primary` が出力されます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ26。デフォルト引数 variant=\"primary\" と f文字列 btn-{variant} から読み取れる。"
+ },
+ {
+  "claim": "これは `btn-primary` の検索では検出できず",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Grep 結果に buttons.py が含まれていない。"
+ },
+ {
+  "claim": "直さないとスタイルが当たらなくなる箇所でした",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ13で CSS セレクタを .button-primary に改名済み。ステップ26の buttons.py は btn-primary を出力する。"
+ },
+ {
+  "claim": "`primary` のときだけ `button-primary` を返すようにしました。`secondary` と `danger` は従来どおり `btn-*` のままです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28の Edit 内容と、変更後の buttons.py。"
+ },
+ {
+  "claim": "大文字小文字を区別しない検索で `btn-primary`、`btn_primary`、`btnPrimary`、`btn primary` を探したところ、該当はありませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ22（-i: true、パターン btn-primary|btn_primary|btnPrimary|btn primary）で No matches found。"
+ },
+ {
+  "claim": "新名称 `button-primary` は CSS 1 件とテンプレート 8 件の計 9 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ23で 9 total occurrences across 9 files（style.css 1件、テンプレート8件）。"
+ },
+ {
+  "claim": "`buttons.py` では変数 `css_class` に文字列として入っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ28の Edit と変更後の buttons.py。"
+ },
+ {
+  "claim": "対象ディレクトリの全 11 ファイルのうち、`app/__init__.py` は空でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ24の Glob で11ファイルが出ている。ステップ27で __init__.py が空と表示された。"
+ },
+ {
+  "claim": "実際に実行して画面で確認したり、テストを走らせたりはしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログに実行やテストのステップはない。"
+ },
+ {
+  "claim": "最初に試した `sed` での一括置換は、権限がなく拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3の Bash が ERROR（Permission denied）。"
+ },
+ {
+  "claim": "そのため Read と Edit で 1 ファイルずつ修正しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4–12で Read し、ステップ13–21、28で Edit している。"
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は、今回の依頼の対象外なので触っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の style.css とテンプレートに btn-secondary と btn-danger がそのまま残っている。Edit もしていない。"
+ },
+ {
+  "claim": "残すと命名が `button-primary` と `btn-*` で不揃いになります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の style.css で .button-primary と .btn-secondary、.btn-danger が混在している。"
+ },
+ {
+  "claim": "揃える場合は、`buttons.py` の条件分岐も不要になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の buttons.py の条件分岐は、primary だけ接頭辞が違うために入れたもの（ステップ28）。"
+ }
+]

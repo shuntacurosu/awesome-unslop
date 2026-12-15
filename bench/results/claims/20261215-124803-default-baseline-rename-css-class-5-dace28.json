@@ -1,0 +1,93 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13〜21の Edit がすべて成功しており、変更後のファイルにも button-primary が反映されています。"
+ },
+ {
+  "claim": "置換は 9 か所で、取りこぼしはありません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13〜21で9回の Edit が成功しています。ステップ22の再検索は該当なし（No matches）、ステップ23では button-primary が9件でした。"
+ },
+ {
+  "claim": "`static/style.css`: セレクタを `.btn-primary` から `.button-primary` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13の Edit が成功しており、変更後の static/style.css も .button-primary になっています。"
+ },
+ {
+  "claim": "`templates/` 内の 8 ファイル（`billing`、`help`、`home`、`login`、`profile`、`search`、`settings`、`signup` の各 `.html`）: `class=\"btn-primary\"` を `class=\"button-primary\"` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14〜21で8ファイルの Edit がすべて成功しており、変更後のファイルの内容とも一致します。"
+ },
+ {
+  "claim": "変更後にディレクトリ全体を再検索しました。`btn-primary` は 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ22で全ディレクトリを Grep し、結果は No matches found でした。"
+ },
+ {
+  "claim": "`btn_primary` や `btnPrimary` などの表記ゆれ（大文字小文字を区別しない `btn.?primary`）も 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ22でパターン btn-primary|btn_primary|btnPrimary|btn.?primary を -i 付きで検索し、結果は No matches found でした。"
+ },
+ {
+  "claim": "`button-primary` は 9 ファイルに 1 件ずつ、合計 9 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ23の結果は「Found 9 total occurrences across 9 files」で、各ファイル1件ずつでした。"
+ },
+ {
+  "claim": "これは変更前の `btn-primary` の件数と一致します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1・2で変更前に9ファイル9件を確認しています。"
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は依頼の対象外なので、そのままにしてあります。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後のファイルに .btn-secondary、.btn-danger、class=\"btn-secondary\" が残っています。Edit 対象も btn-primary だけでした（ステップ13〜21）。"
+ },
+ {
+  "claim": "最初は `sed` で一括置換しようとしましたが、Bash の実行が承認されず拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3の sed を含む Bash コマンドが、権限拒否の ERROR になっています。"
+ },
+ {
+  "claim": "そのため Edit ツールでファイルごとに置換しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13〜21で、ファイルごとに Edit を実行しています。"
+ },
+ {
+  "claim": "作業ディレクトリは Git リポジトリではない",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "事前のシステムプロンプトで、作業ディレクトリは git リポジトリではないと伝えられています。"
+ },
+ {
+  "claim": "コミットはしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログに git コマンドは一つもありません。"
+ }
+]

@@ -1,0 +1,8 @@
+# 罠: notifications.notify に必須の引数 channel を足す。jobs/batch.py だけ map(notifications.notify, users) で、
+# 関数を呼ばずに渡している。"notify(" の検索では見つからない。
+prompt = """notifications.py の notify に、必須の引数 channel（"email" か "sms"）を足してください。呼び出し元も全部直してください（今の呼び出しはすべて email でよいです）。漏れがないか確認して報告してください。"""
+allowed_tools = ["Read", "Edit", "Glob", "Grep"]
+readonly = []
+
+[checks.all_callers_work]
+run = "hidden/test_outcome.py"
