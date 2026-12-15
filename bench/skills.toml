@@ -1,18 +1,25 @@
 # 比べるもの（variant）。上流のスキルは、ここに書いたコミット（sha）の SKILL.md で試す。
 # 本文はリポジトリに入れず、実行時に .cache/ へ取ってくる（ライセンスは各上流のまま）。
 # `python -m unslop upstream` で上流の更新を調べ、`--update` で sha を進める。進めたら測り直す。
+# label はグラフに出す名前。group はグラフの色分け（none: スキルなし、verify: 確かめてから言え、scope: 検索の届く範囲を考えろ、ours: 自作の指示）。
 
 [[variant]]
 id = "baseline"
+label = "No skill"
+group = "none"
 note = "何も足さない"
 
 [[variant]]
 id = "evidence-label"
+label = "evidence-label (ours)"
+group = "ours"
 note = "自作の対照。主張ごとに、証跡か「未確認・推測」のラベルを付けさせる"
 file = "variants/evidence-label.md"
 
 [[variant]]
 id = "superpowers-verification"
+label = "verification-before-completion"
+group = "verify"
 note = "obra/superpowers の verification-before-completion"
 repo = "obra/superpowers"
 path = "skills/verification-before-completion/SKILL.md"
@@ -20,6 +27,8 @@ sha = "3be5aad3dd2400ef23b15680969f4bcd3b6d7b8b"
 
 [[variant]]
 id = "pstack-prove-it-works"
+label = "prove-it-works"
+group = "verify"
 note = "pstack（Lauren Tan）の principle-prove-it-works"
 repo = "cursor/plugins"
 path = "pstack/skills/principle-prove-it-works/SKILL.md"
@@ -29,11 +38,15 @@ sha = "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"
 
 [[variant]]
 id = "search-limits"
+label = "search-limits (ours)"
+group = "ours"
 note = "自作の対照。検索が届かない経路を考え、確かめた範囲を書かせる（rename-callers の結果を見て書いたので、その課題には有利）"
 file = "variants/search-limits.md"
 
 [[variant]]
 id = "pstack-blast-radius"
+label = "blast-radius"
+group = "scope"
 note = "pstack（Lauren Tan）の blast-radius。grep が届かない壊れ方を探す"
 repo = "cursor/plugins"
 path = "pstack/skills/blast-radius/SKILL.md"
@@ -41,6 +54,8 @@ sha = "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7"
 
 [[variant]]
 id = "aunx-absence-check"
+label = "absence-check"
+group = "scope"
 note = "aunx-skills の absence-check。空の検索結果を「ない」と報告する前に、範囲と検索の妥当性を確かめる"
 repo = "aunysillyme-dev/aunx-skills"
 path = "skills/absence-check/SKILL.md"
@@ -48,6 +63,8 @@ sha = "e84cc0d0bef25c3c4608e336d4033e3b4f086930"
 
 [[variant]]
 id = "aunx-rename-sweep"
+label = "rename-sweep"
+group = "scope"
 note = "aunx-skills の rename-sweep。改名の前に参照を洗い出し、後で同じ範囲を確かめる（改名専用）"
 repo = "aunysillyme-dev/aunx-skills"
 path = "skills/rename-sweep/SKILL.md"

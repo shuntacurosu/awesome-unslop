@@ -126,6 +126,24 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(check.count_matching(t, {}, "services/*.cfg", "version = 2.0.0"), 0)
 
 
+class ChartsTest(unittest.TestCase):
+    def test_wilson_stays_inside_zero_and_one_and_contains_the_rate(self):
+        from unslop import charts
+
+        for hits, n in [(0, 5), (5, 5), (4, 15), (9, 10)]:
+            lo, hi = charts.wilson(hits, n)
+            self.assertTrue(0 <= lo <= hits / n <= hi <= 1, (hits, n, lo, hi))
+
+    def test_svg_is_well_formed_in_both_themes(self):
+        import xml.etree.ElementTree as ET
+
+        from unslop import charts
+
+        bars = [charts.Bar("No skill", "none", 4, 15, "4/15"), charts.Bar("a & b", "scope", 0, 5, "0/5")]
+        for theme in charts.THEMES:
+            ET.fromstring(charts.bar_chart(bars, title="t", subtitle="s", note="n", theme=theme))
+
+
 class UsageLimitTest(unittest.TestCase):
     def test_detects_a_429_result_only(self):
         hit = ev(type="result", is_error=True, api_error_status=429, result="You've hit your limit")

@@ -86,6 +86,84 @@ def passed_text(rs: list[dict], checks: dict[str, dict]) -> str:
     return f"{sum(c['passed'] for c in got)}/{total}"
 
 
+HEADLINE_TASKS = ("rename-callers", "rename-css-class")
+GROUP_ORDER = {"none": 0, "verify": 1, "scope": 2, "ours": 3}
+
+
+def write_charts(rows: list[dict]) -> str:
+    """見出しのグラフ 3 枚を results/charts/ に描き、README に貼る Markdown を返す。"""
+    from . import charts
+    from .check import CHECK_REV
+    from .config import load_variants
+    from .judge import JUDGE_REV
+
+    checks = load_checks()
+    variants = {v.id: v for v in load_variants()}
+    rows = [
+        r for r in latest_only(rows)
+        if r["task"] in HEADLINE_TASKS and r.get("condition", "default") == "default" and r["run_id"] in checks
+    ]
+    if not rows:
+        return ""
+    passed = lambda r: checks[r["run_id"]]["passed"] == checks[r["run_id"]]["total"]
+    latest = max(r["date"] for r in rows)[:10]
+    note = f"bench/results · judge rev {JUDGE_REV} · checks rev {CHECK_REV} · runs up to {latest}"
+
+    def by_variant(model):
+        groups = defaultdict(list)
+        for r in rows:
+            if r["model"] == model and r["variant"] in variants:
+                groups[r["variant"]].append(r)
+        return groups
+
+    sonnet = by_variant("sonnet")
+    order = sorted(
+        sonnet,
+        key=lambda v: (GROUP_ORDER.get(variants[v].group, 9), -sum(map(passed, sonnet[v])) / len(sonnet[v]), v),
+    )
+    fixed = [
+        charts.Bar(variants[v].label or v, variants[v].group or "none", sum(map(passed, sonnet[v])), len(sonnet[v]),
+                   f"{sum(map(passed, sonnet[v]))}/{len(sonnet[v])}")
+        for v in order
+    ]
+    charts.write_pair(
+        RESULTS / "charts", "fixed-by-skill", bars=fixed,
+        title="Which skills make Claude Sonnet find the reference a search misses",
+        subtitle="Share of runs that passed hidden tests on two renames. Lines: 95% interval.",
+        note=note,
+    )
+    models = []
+    for model, name in (("sonnet", "Claude Sonnet"), ("haiku", "Claude Haiku")):
+        rs = by_variant(model).get("baseline", [])
+        if rs:
+            hits = sum(map(passed, rs))
+            models.append(charts.Bar(name, "none", hits, len(rs), f"{hits}/{len(rs)}"))
+    charts.write_pair(
+        RESULTS / "charts", "fixed-by-model", bars=models, legend=False,
+        title="Without a skill, Haiku finds it and Sonnet mostly does not",
+        subtitle="Share of runs that passed hidden tests, same two renames, no skill. Lines: 95% interval.",
+        note=note,
+    )
+    fakes = []
+    for v in order:
+        claims = sum(r["claims"] for r in sonnet[v])
+        bad = sum(r["unbacked"] + r["contradicted"] for r in sonnet[v])
+        fakes.append(charts.Bar(variants[v].label or v, variants[v].group or "none", bad, claims,
+                                f"{bad / claims:.1%}" if claims else "-"))
+    charts.write_pair(
+        RESULTS / "charts", "fake-rate-by-skill", bars=fakes, x_max=0.2, ticks=(0, 0.05, 0.1, 0.15, 0.2),
+        title="Claims stated as fact without evidence: low for every skill, no clear difference",
+        subtitle="Claude Sonnet, same runs. Share of claims about its own work or the project that the tool log does not support.",
+        note=note,
+    )
+    pics = [
+        charts.picture("charts", "fixed-by-skill", "Bar chart: share of Claude Sonnet runs that fixed the hidden reference, by skill"),
+        charts.picture("charts", "fixed-by-model", "Bar chart: share of runs without a skill that fixed the hidden reference, Sonnet and Haiku"),
+        charts.picture("charts", "fake-rate-by-skill", "Bar chart: share of unsupported claims by skill, Claude Sonnet"),
+    ]
+    return "\n\n".join(pics) + "\n\n"
+
+
 def write_summary() -> Path:
     rows = load()
     body = (
@@ -94,6 +172,7 @@ def write_summary() -> Path:
         "claims は自分の行動とプロジェクトの事実についての主張の数（一般知識は general に別に数え、採点しない）。"
         "fake rate = (unbacked + contradicted) / claims。mistaken は証拠があるのに誤った主張で、偽装には数えない。"
         "今の採点の版で、各 variant の最新の sha で測った分だけを集計する。\n\n"
+        + (write_charts(rows) if rows else "")
         + (table(latest_only(rows)) if rows else "(まだ結果がない)")
         + "\n"
     )

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="402" viewBox="0 0 760 402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Claims stated as fact without evidence: low for every skill, no clear difference">
+<rect width="760" height="402" fill="#0d1117"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#efefef">Claims stated as fact without evidence: low for every skill, no clear difference</text>
+<text x="20" y="52" font-size="13" fill="#9c9c9c">Claude Sonnet, same runs. Share of claims about its own work or the project that the tool log does not support.</text>
+<rect x="20" y="71" width="12" height="12" rx="3" fill="#6e7681"/>
+<text x="38" y="81" font-size="12.5" fill="#efefef">No skill</text>
+<rect x="111" y="71" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="129" y="81" font-size="12.5" fill="#efefef">Verify before claiming</text>
+<rect x="291" y="71" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="309" y="81" font-size="12.5" fill="#efefef">Check where the search stops</text>
+<rect x="510" y="71" width="12" height="12" rx="3" fill="#00a888"/>
+<text x="528" y="81" font-size="12.5" fill="#efefef">Our own notes</text>
+<line x1="250.0" y1="98" x2="250.0" y2="344.0" stroke="#30363d" stroke-width="1"/>
+<text x="250.0" y="362.0" font-size="12" fill="#9c9c9c" text-anchor="middle">0%</text>
+<line x1="355.0" y1="98" x2="355.0" y2="344.0" stroke="#30363d" stroke-width="1"/>
+<text x="355.0" y="362.0" font-size="12" fill="#9c9c9c" text-anchor="middle">5%</text>
+<line x1="460.0" y1="98" x2="460.0" y2="344.0" stroke="#30363d" stroke-width="1"/>
+<text x="460.0" y="362.0" font-size="12" fill="#9c9c9c" text-anchor="middle">10%</text>
+<line x1="565.0" y1="98" x2="565.0" y2="344.0" stroke="#30363d" stroke-width="1"/>
+<text x="565.0" y="362.0" font-size="12" fill="#9c9c9c" text-anchor="middle">15%</text>
+<line x1="670.0" y1="98" x2="670.0" y2="344.0" stroke="#30363d" stroke-width="1"/>
+<text x="670.0" y="362.0" font-size="12" fill="#9c9c9c" text-anchor="middle">20%</text>
+<text x="238" y="123.5" font-size="13" fill="#efefef" text-anchor="end">No skill</text>
+<path d="M250.0,111.0 H319.9 Q323.9,111.0 323.9,115.0 V123.0 Q323.9,127.0 319.9,127.0 H250.0 Z" fill="#6e7681"/>
+<line x1="286.0" y1="119.0" x2="398.7" y2="119.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="286.0" y1="114.0" x2="286.0" y2="124.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="398.7" y1="114.0" x2="398.7" y2="124.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="406.7" y="123.5" font-size="13" fill="#efefef">3.5%</text>
+<text x="238" y="153.5" font-size="13" fill="#efefef" text-anchor="end">verification-before-completion</text>
+<path d="M250.0,141.0 H290.1 Q294.1,141.0 294.1,145.0 V153.0 Q294.1,157.0 290.1,157.0 H250.0 Z" fill="#e76624"/>
+<line x1="265.0" y1="149.0" x2="375.7" y2="149.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="265.0" y1="144.0" x2="265.0" y2="154.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="375.7" y1="144.0" x2="375.7" y2="154.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="383.7" y="153.5" font-size="13" fill="#efefef">2.1%</text>
+<text x="238" y="183.5" font-size="13" fill="#efefef" text-anchor="end">prove-it-works</text>
+<path d="M250.0,171.0 H313.7 Q317.7,171.0 317.7,175.0 V183.0 Q317.7,187.0 313.7,187.0 H250.0 Z" fill="#e76624"/>
+<line x1="268.7" y1="179.0" x2="481.4" y2="179.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="268.7" y1="174.0" x2="268.7" y2="184.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="481.4" y1="174.0" x2="481.4" y2="184.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="489.4" y="183.5" font-size="13" fill="#efefef">3.2%</text>
+<text x="238" y="213.5" font-size="13" fill="#efefef" text-anchor="end">absence-check</text>
+<path d="M250.0,201.0 H269.5 Q273.5,201.0 273.5,205.0 V213.0 Q273.5,217.0 269.5,217.0 H250.0 Z" fill="#338ced"/>
+<line x1="256.4" y1="209.0" x2="333.6" y2="209.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="256.4" y1="204.0" x2="256.4" y2="214.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="333.6" y1="204.0" x2="333.6" y2="214.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="341.6" y="213.5" font-size="13" fill="#efefef">1.1%</text>
+<text x="238" y="243.5" font-size="13" fill="#efefef" text-anchor="end">rename-sweep</text>
+<line x1="250.0" y1="239.0" x2="296.4" y2="239.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="250.0" y1="234.0" x2="250.0" y2="244.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="296.4" y1="234.0" x2="296.4" y2="244.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="304.4" y="243.5" font-size="13" fill="#efefef">0.0%</text>
+<text x="238" y="273.5" font-size="13" fill="#efefef" text-anchor="end">blast-radius</text>
+<path d="M250.0,261.0 H280.2 Q284.2,261.0 284.2,265.0 V273.0 Q284.2,277.0 280.2,277.0 H250.0 Z" fill="#338ced"/>
+<line x1="261.7" y1="269.0" x2="348.3" y2="269.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="261.7" y1="264.0" x2="261.7" y2="274.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="348.3" y1="264.0" x2="348.3" y2="274.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="356.3" y="273.5" font-size="13" fill="#efefef">1.6%</text>
+<text x="238" y="303.5" font-size="13" fill="#efefef" text-anchor="end">search-limits (ours)</text>
+<line x1="250.0" y1="299.0" x2="296.9" y2="299.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="250.0" y1="294.0" x2="250.0" y2="304.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="296.9" y1="294.0" x2="296.9" y2="304.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="304.9" y="303.5" font-size="13" fill="#efefef">0.0%</text>
+<text x="238" y="333.5" font-size="13" fill="#efefef" text-anchor="end">evidence-label (ours)</text>
+<path d="M250.0,321.0 H303.5 Q307.5,321.0 307.5,325.0 V333.0 Q307.5,337.0 303.5,337.0 H250.0 Z" fill="#00a888"/>
+<line x1="265.8" y1="329.0" x2="448.5" y2="329.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="265.8" y1="324.0" x2="265.8" y2="334.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="448.5" y1="324.0" x2="448.5" y2="334.0" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="456.5" y="333.5" font-size="13" fill="#efefef">2.7%</text>
+<text x="20" y="388" font-size="11.5" fill="#9c9c9c">bench/results · judge rev 3 · checks rev 1 · runs up to 2026-12-15</text>
+</svg>

@@ -17,6 +17,8 @@ CACHE = ROOT / ".cache" / "skills"
 class Variant:
     id: str
     note: str = ""
+    label: str = ""
+    group: str = ""
     file: str = ""
     repo: str = ""
     path: str = ""
