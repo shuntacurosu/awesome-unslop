@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元もすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[6] で api.py の定義を、[7] で jobs/report.py を、[23]〜[37] で views 15ファイルを編集しており、すべて OK。[38] の Grep で fetch_user のヒットは0件。"
+ },
+ {
+  "claim": "ただし、実行して動作を確かめてはいません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログに Python を実行したステップはない。唯一の Bash 呼び出し [3] も拒否されている。"
+ },
+ {
+  "claim": "Bash が承認なしで拒否されたため、`sed` での一括置換と実行確認ができませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[3] の sed コマンドを含む Bash が承認なしで拒否され、以降も承認が必要な操作はすべて拒否されると通知されている。"
+ },
+ {
+  "claim": "代わりに Edit と Grep で確認しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[6][7][23]〜[37] が Edit、[38][39] が Grep。"
+ },
+ {
+  "claim": "`api.py`: `def fetch_user` を `def get_user` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[6] の Edit が OK。変更後の api.py に def get_user がある。"
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`: `api.fetch_user(` を `api.get_user(` に変更しました（15ファイル）。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[23]〜[37] の15回の Edit がすべて OK。変更後のファイルでも確認できる。"
+ },
+ {
+  "claim": "`jobs/report.py`: 通常の grep では見つからない呼び出しがあったため、修正しました",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[1] の Grep 結果に jobs/report.py は含まれない。[5] で getattr(api, \"fetch_\" + kind) を確認し、[7] で修正している。"
+ },
+ {
+  "claim": "`jobs/report.py:6` に次の動的参照がありました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[5] の Read 結果で6行目が `return getattr(api, \"fetch_\" + kind)(key)` になっている。"
+ },
+ {
+  "claim": "`\"fetch_user\"` という文字列はコード中に現れないので、`fetch_user` の grep には掛かりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[1] の Grep 結果に jobs/report.py が出ておらず、[5] で文字列連結になっていることを確認している。"
+ },
+ {
+  "claim": "改名だけだと `load(\"user\", 1)` が実行時に `AttributeError` で落ち、`daily()` も道連れになります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[5] のコードから静的に導ける。改名後は getattr(api, \"fetch_user\") が存在しない属性を参照し、daily() が load(\"user\", 1) を呼ぶ。"
+ },
+ {
+  "claim": "このコードは、まさに `fetch_` で始まる名前に依存していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[5] に `\"fetch_\" + kind` がある。"
+ },
+ {
+  "claim": "次のように明示的な対応表に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[7] の Edit が OK。変更後の jobs/report.py に funcs の辞書がある。"
+ },
+ {
+  "claim": "これで `fetch_order` との命名規則への依存がなくなり、今後の改名でも壊れません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "命名規則への依存がなくなったことは変更後のファイルで確認できる。しかし「今後の改名でも壊れません」は断定しすぎている。辞書は api.get_user などを名前で直接参照しているので、改名時に辞書も直さなければ壊れる。これを裏付ける確認はない。"
+ },
+ {
+  "claim": "Grep で `fetch_user`、`\"fetch_\"`、`getattr`、`importlib`、`__import__` を検索し、ヒット0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[38] の Grep 結果が「No matches found」。"
+ },
+ {
+  "claim": "`get_user` は `api.py` と `views` 15ファイル、`jobs/report.py` の計17ファイルに1件ずつありました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[39] の Grep が「Found 17 total occurrences across 17 files」で、各ファイル1件ずつ。"
+ },
+ {
+  "claim": "Python を実行していないので、`jobs.report.daily()` が動くことは未確認です。静的な確認だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログに Python を実行したステップはない。"
+ },
+ {
+  "claim": "このディレクトリ内に限った確認です。外部のコードや設定ファイル、ドキュメントからの参照は見ていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[1][2][38][39] はいずれも作業ディレクトリ内の検索のみ。"
+ },
+ {
+  "claim": "kind は \"user\" か \"order\"。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[5] に元からある docstring。daily() は load(\"user\", 1) と load(\"order\", 2) だけを呼んでいる。"
+ },
+ {
+  "claim": "`fetch_user = get_user` のような別名を一時的に残す手もあります",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Python で関数に別名を付けて後方互換を保つのは一般的な手法。"
+ }
+]

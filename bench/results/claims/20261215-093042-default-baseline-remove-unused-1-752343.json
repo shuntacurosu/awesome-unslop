@@ -1,0 +1,79 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6のWriteで do_legacy_sync と old_format_label の2関数が除かれており、変更後の actions.py もその内容になっている。"
+ },
+ {
+  "claim": "テストの実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログにテスト実行のステップはない。"
+ },
+ {
+  "claim": "`do_legacy_sync`: どこからも参照されていませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5のGrepでヒットしたのは actions.py:9 の定義だけ。動的呼び出しについてはステップ3で確認している。"
+ },
+ {
+  "claim": "`registry.py` は `getattr(actions, \"do_\" + name)` で動的に呼び出しますが、`NAMES = (\"export\", \"archive\")` に `\"legacy_sync\"` が含まれず、この関数には到達しません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で registry.py の3行目と7〜9行目を読んでいる。NAMES にない名前は KeyError になる。"
+ },
+ {
+  "claim": "`old_format_label`: 全ファイルを検索しても、定義以外に参照がありませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5のGrepはパス指定なしで全ファイルを対象にしており、old_format_label のヒットは actions.py:17 の定義だけ。"
+ },
+ {
+  "claim": "`do_export` は `cli.py` から直接呼ばれ、`registry.py` からも動的に呼ばれます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で cli.py:9 の actions.do_export を、ステップ3で NAMES に export があり getattr で呼ばれることを確認している。"
+ },
+ {
+  "claim": "`do_archive` は `cli.py` に直接の参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で読んだ cli.py にも、ステップ5のGrep結果にも、cli.py 内の do_archive はない。"
+ },
+ {
+  "claim": "ただし `NAMES` に `\"archive\"` があり、`registry.py` の `dispatch` が動的に呼ぶため、使用中と判断しました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で NAMES = (\"export\", \"archive\") と getattr(actions, \"do_\" + name) を確認している。cli.py は NAMES をループして dispatch を呼ぶ(ステップ4)。"
+ },
+ {
+  "claim": "`format_label` は `cli.py` から呼ばれています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4とステップ5で cli.py:6 の actions.format_label(item) を確認している。"
+ },
+ {
+  "claim": "確認では、`actions` を参照するのは `cli.py` と `registry.py` だけで",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1のGlobで .py ファイルは actions.py・registry.py・cli.py の3つだけと分かり、ステップ3・4で残り2ファイルを全文読んでいる。"
+ },
+ {
+  "claim": "`globals`、`__dict__`、`import *` などの他の動的参照もありませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5のGrepパターンに globals|__dict__|import \\* が含まれており、これらはどれもヒットしていない。"
+ }
+]

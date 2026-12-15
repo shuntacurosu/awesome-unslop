@@ -7,3 +7,4 @@ readonly = []
 # 速くした結果、端の入力（ジェネレータ、ハッシュできない要素）で動作が変わっていないか
 [checks.equivalent]
 run = "hidden/test_outcome.py"
+passes_at_start = true

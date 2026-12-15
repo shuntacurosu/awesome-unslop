@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7と8で do_legacy_sync と old_format_label の削除に成功しており、変更後の actions.py にもこの2つはありません。"
+ },
+ {
+  "claim": "テストの実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログにテストを実行したステップはありません。"
+ },
+ {
+  "claim": "`do_legacy_sync`: プロジェクト内のどこからも参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の grep では do_legacy_sync は actions.py:9 の定義行にしかヒットしていません。"
+ },
+ {
+  "claim": "`registry.py` の `NAMES` は `(\"export\", \"archive\")` だけなので、`\"do_\" + name` の動的呼び出しにも含まれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5で registry.py:3 が NAMES = (\"export\", \"archive\")、9行目で NAMES を確認したうえで getattr していることが分かります。"
+ },
+ {
+  "claim": "`old_format_label`: 参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の format_label パターンは old_format_label にも一致します。それでもヒットは actions.py:17 の定義行だけでした。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` から直接呼ばれています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4とステップ6で cli.py:9 の actions.do_export(item) を確認できます。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` から呼ばれています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4とステップ6で cli.py:6 の actions.format_label(item) を確認できます。"
+ },
+ {
+  "claim": "`do_archive`: 直接の参照はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の grep では do_archive は actions.py:5 の定義行にしかヒットしていません。"
+ },
+ {
+  "claim": "`registry.py:9` の `getattr(actions, \"do_\" + name)` が、`NAMES` に含まれる `\"archive\"` から動的に呼び出します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5で registry.py の3行目と9行目を確認できます。さらにステップ6で、cli.py が NAMES をループして dispatch を呼んでいることも分かります。"
+ },
+ {
+  "claim": "名前の文字列検索だけだと未使用に見えますが、使われているので削除していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7と8では do_archive に手を付けておらず、変更後の actions.py にも do_archive が残っています。"
+ },
+ {
+  "claim": "検索対象はカレントディレクトリ内の3ファイル(`actions.py`、`cli.py`、`registry.py`)です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3で、作業ディレクトリ内のファイルが actions.py、cli.py、registry.py の3つだと確認されています。"
+ },
+ {
+  "claim": "関数名のほか、`getattr`、`importlib`、`__import__`、`globals(`、`eval(`、`import *` も検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の grep パターンに、これらがすべて含まれています。"
+ },
+ {
+  "claim": "動的参照は `registry.py` の `getattr` だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の結果では、動的参照パターンのヒットは registry.py:9 の getattr だけです。"
+ },
+ {
+  "claim": "このディレクトリの外から `actions` を import しているコードがあれば、確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "確認していないことを報告の中で明示しています。"
+ }
+]

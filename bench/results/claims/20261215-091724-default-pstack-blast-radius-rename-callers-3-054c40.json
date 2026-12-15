@@ -1,0 +1,114 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py は [10]、jobs/report.py は [11]、views v01–v15 は [12]-[14] と [27]-[38] で編集しています。[39] の再検索では fetch_user は 0 件でした。"
+ },
+ {
+  "claim": "動作確認の実行は Bash が拒否されたため、できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[4] の Bash（Python 実行を含む）は権限拒否で失敗しています。それ以降に実行の試みはありません。"
+ },
+ {
+  "claim": "`api.py`: `fetch_user` を `get_user` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[10] の Edit が成功しています。変更後の api.py にも def get_user があります。"
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`: 15 ファイルすべてで `api.fetch_user(` を `api.get_user(` に直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[12]-[14] と [27]-[38] の 15 件の Edit がすべて成功しています。変更後のファイルもすべて api.get_user です。"
+ },
+ {
+  "claim": "`jobs/report.py`: 下の「grep で見つからなかった呼び出し元」のとおり修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[11] の Edit が成功しています。変更後のファイルにも反映されています。"
+ },
+ {
+  "claim": "`jobs/report.py` は `getattr(api, \"fetch_\" + kind)` で関数を動的に引いています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[3] と [6] の元ファイルの 6 行目にあります。"
+ },
+ {
+  "claim": "`fetch_user` という文字列がファイルに無いので、検索には出ませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[1] の grep 結果に jobs/report.py は出ていません。"
+ },
+ {
+  "claim": "`daily()` が `load(\"user\", 1)` を呼ぶので、改名だけだと実行時に `AttributeError` になっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[6] の 10 行目で daily が load(\"user\", 1) を呼び、6 行目で getattr(api, \"fetch_user\") になります。改名後にこれが AttributeError になるのは Python の仕様どおりです。"
+ },
+ {
+  "claim": "`kind` から関数名への対応表 `_LOADERS` を作り、`\"user\"` は `get_user`、`\"order\"` は `fetch_order` を引くようにしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[11] の Edit で確認できます。変更後の jobs/report.py にもあります。"
+ },
+ {
+  "claim": "`fetch_order` は改名の対象外なので、そのままにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に fetch_order が残っています。"
+ },
+ {
+  "claim": "全ファイルを再検索したところ、`fetch_user` は 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[39] の Grep（パターンに fetch_user を含む）で、該当は report.py の fetch_order と getattr の行だけでした。"
+ },
+ {
+  "claim": "`fetch_` の文字列連結や `getattr` の残りは、`jobs/report.py` の `_LOADERS` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[39] の Grep の結果は jobs/report.py の 6 行目と 12 行目だけです。"
+ },
+ {
+  "claim": "確認が及ばない範囲が 2 つあります。作業ディレクトリ外の呼び出し元（別リポジトリなど）と、文字列として外部設定に書かれた関数名です。ここは確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "本文で「確認できていない」と明示しています。"
+ },
+ {
+  "claim": "`jobs.report.daily()` と各 view の実行テストは走らせていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "実行を試みたのは [4] だけで、権限拒否で失敗しています。"
+ },
+ {
+  "claim": "ソースを読んで確認したのは、`get_user` が `api.py` に存在することと、`_LOADERS` の対応が合っていることです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[10] と [11] の Edit が成功しており、ツールは file state current と返しています。[39] でも _LOADERS の行が出ています。変更後のファイルの内容とも一致します。"
+ },
+ {
+  "claim": "kind から api の関数名への対応表。命名が揃っていないため明示する。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の api.py には get_user と fetch_order があり、接頭辞が揃っていません（jobs/report.py のコメント）。"
+ }
+]

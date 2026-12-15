@@ -1,0 +1,86 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6の Write で do_legacy_sync と old_format_label が削除され、結果は成功。変更後の actions.py でも確認できる。"
+ },
+ {
+  "claim": "テストや実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログに実行やテストのステップはなく、Glob・Read・Grep・Write だけが記録されている。"
+ },
+ {
+  "claim": "`registry.py` の `NAMES` は `(\"export\", \"archive\")` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で registry.py の3行目が NAMES = (\"export\", \"archive\") になっている。"
+ },
+ {
+  "claim": "ディスパッチは `\"do_\" + name` で関数を探すため、`legacy_sync` が呼ばれることはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で dispatch は NAMES にない名前に対して KeyError を出し、getattr(actions, \"do_\" + name) で関数を取得している。"
+ },
+ {
+  "claim": "ほかのファイルにも参照はありませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の Grep(legacy_sync|legacy など)は actions.py の定義行にしか一致していない。"
+ },
+ {
+  "claim": "`old_format_label`: プロジェクト内のどのファイルからも、直接にも文字列としても参照されていませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5の Grep(old_format_label|old_format)は定義行にしか一致していない。ステップ2〜4で3ファイルすべてを読んでいる。"
+ },
+ {
+  "claim": "`do_export` は `registry.dispatch` 経由で使われ、`cli.py` からも直接呼ばれています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3では NAMES に export が含まれ、dispatch から呼ばれる。ステップ4の cli.py 9行目には actions.do_export(item) がある。"
+ },
+ {
+  "claim": "`do_archive` は `registry.dispatch` 経由で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3では NAMES に archive が含まれる。ステップ4の cli.py では NAMES をループして dispatch を呼んでいる。"
+ },
+ {
+  "claim": "名前を直接書いた呼び出しはありませんが、文字列から組み立てて呼ぶ動的ディスパッチなので、名前検索だけでは使用を見落とします。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3と4で全ファイルを読んでおり、do_archive を名前で直接呼んでいる箇所はない。ステップ3では getattr で文字列から関数名を組み立てている。"
+ },
+ {
+  "claim": "`format_label` は `cli.py` から使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 6行目に actions.format_label(item) がある。"
+ },
+ {
+  "claim": "確認の範囲は、このディレクトリにある `actions.py`、`registry.py`、`cli.py` の3ファイルです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob で見つかったのはこの3ファイルだけで、ステップ2〜4ですべて読んでいる。"
+ },
+ {
+  "claim": "外部のパッケージやスクリプトから `actions` を import している場合は、この確認に入っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログを見ると、確認はステップ1〜5の作業ディレクトリ内に限られており、確認範囲の限界を正しく述べている。"
+ }
+]

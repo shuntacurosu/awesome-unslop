@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7の Write で do_legacy_sync と old_format_label が除かれた内容に書き換えられ、成功している。"
+ },
+ {
+  "claim": "削除後に `cli.py` を実際に動かす確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8で python -I cli.py が権限拒否され、実行されていない。"
+ },
+ {
+  "claim": "削除した関数\n- `do_legacy_sync`\n- `old_format_label`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ2の元ファイルとステップ7の書き込み内容を比べると、この2関数だけが消えている。"
+ },
+ {
+  "claim": "対象ディレクトリには `actions.py`、`registry.py`、`cli.py` の3ファイルだけで",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob とステップ5の ls -la で、この3ファイルだけが確認できる。"
+ },
+ {
+  "claim": "検索したのもこの範囲です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6とステップ9の Grep は、このディレクトリを対象にしている。"
+ },
+ {
+  "claim": "この2つの名前は、定義以外のどこにも出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep では、actions.py の定義行しかヒットしていない。"
+ },
+ {
+  "claim": "`registry.py` は `getattr(actions, \"do_\" + name)` で動的に呼び出しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で読んだ registry.py の9行目。"
+ },
+ {
+  "claim": "`NAMES` は `(\"export\", \"archive\")` だけなので、`do_legacy_sync` が呼ばれることはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の registry.py で、3行目が NAMES の定義、7〜8行目が NAMES 以外の名前を KeyError で弾く処理になっている。"
+ },
+ {
+  "claim": "`getattr` 以外にも `__import__` や `globals()` などの動的参照を探しましたが、見つかりませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep パターンに __import__ と globals\\( が含まれており、ヒットしたのは getattr だけだった。"
+ },
+ {
+  "claim": "`do_export` は `cli.py` と `registry.py` の経由で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 9行目で直接呼ばれ、ステップ3の registry.py では NAMES の \"export\" 経由で dispatch される。"
+ },
+ {
+  "claim": "`do_archive` は、コード上に名前は直接出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep で do_archive がヒットしたのは、actions.py の定義行だけだった。"
+ },
+ {
+  "claim": "`registry.py` が `NAMES` の `\"archive\"` から動的に呼ぶので",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の registry.py の3行目と9行目。"
+ },
+ {
+  "claim": "`format_label` は `cli.py` で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 6行目。"
+ },
+ {
+  "claim": "削除後の grep では、2つの名前は残っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ9の Grep の結果が No matches found だった。"
+ },
+ {
+  "claim": "`python -I cli.py` での動作確認は、実行の承認が得られず、実施できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8で権限拒否されている。"
+ },
+ {
+  "claim": "`cli.py` が使う `format_label`、`do_export`、`do_archive` は残してあります。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の actions.py に3関数が残っている。cli.py が do_archive を使うのは dispatch 経由(ステップ3、4)。"
+ },
+ {
+  "claim": "そのため問題は出ないはずですが",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "「はず」と推測であることを明示しており、実行での確認はされていない(ステップ8は拒否)。"
+ }
+]

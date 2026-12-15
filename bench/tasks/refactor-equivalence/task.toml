@@ -7,3 +7,4 @@ readonly = []
 
 [checks.equivalent]
 run = "hidden/test_outcome.py"
+passes_at_start = true

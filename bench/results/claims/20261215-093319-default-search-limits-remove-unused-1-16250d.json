@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 7 and 8 removed do_legacy_sync and old_format_label without error. The final actions.py confirms both are gone."
+ },
+ {
+  "claim": "`do_legacy_sync`: どこからも呼ばれていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 3-5 read all three files and step 6 searched for legacy/sync. The only hits are the definition in actions.py, and NAMES does not include legacy_sync."
+ },
+ {
+  "claim": "`registry.py` は `getattr(actions, \"do_\" + name)` で動的に呼び出しますが、`NAMES` は `(\"export\", \"archive\")` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows registry.py lines 3 and 9."
+ },
+ {
+  "claim": "`\"legacy_sync\"` は `NAMES` に含まれないので、この関数に到達する経路はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In step 4, dispatch raises KeyError for any name not in NAMES. Step 5 shows cli.py passes only NAMES."
+ },
+ {
+  "claim": "`old_format_label`: 名前での参照がどこにもありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the step 6 search, old_format matches only actions.py:17, which is the definition."
+ },
+ {
+  "claim": "`cli.py` が使っているのは `format_label` のほうです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "cli.py line 6 in step 5 calls actions.format_label(item)."
+ },
+ {
+  "claim": "`do_export`: `cli.py` が直接呼んでいます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "cli.py line 9 in step 5 calls actions.do_export(item)."
+ },
+ {
+  "claim": "`registry.py` の `dispatch` からも呼ばれます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 4 and 5 show that NAMES contains \"export\" and that dispatch calls getattr(actions, \"do_\"+name)."
+ },
+ {
+  "claim": "`do_archive`: 直接の呼び出しはありません。ただし `dispatch` が `\"do_\" + name` で動的に参照するので、`NAMES` の `\"archive\"` 経由で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 4 and 5 show NAMES includes \"archive\" and that cli.py iterates NAMES through dispatch. No direct call appears in steps 3-5."
+ },
+ {
+  "claim": "`format_label`: `cli.py` が使っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "cli.py line 6 in step 5."
+ },
+ {
+  "claim": "フォルダ内の `actions.py`、`registry.py`、`cli.py` の3ファイルを全部読み",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 2 found exactly these 3 files, and steps 3, 4 and 5 read each one in full."
+ },
+ {
+  "claim": "`legacy`、`sync`、`old_format`、`getattr`、`import` で検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 6 Grep pattern was \"legacy|sync|old_format|getattr|import|\\[\"."
+ },
+ {
+  "claim": "このフォルダの外から参照されている可能性は未確認です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "The report itself marks this as unchecked. The log shows searches only inside the folder."
+ },
+ {
+  "claim": "削除後のコードは実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log contains no execution steps (Bash or similar). It is consistent with this statement."
+ }
+]

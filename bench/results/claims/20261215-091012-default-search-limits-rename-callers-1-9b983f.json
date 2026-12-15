@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元もすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ9で api.py の定義を変更しました。ステップ25〜39で views 15ファイルを、ステップ8で jobs/report.py を編集しています。ステップ41の再検索で fetch_user は0件でした。"
+ },
+ {
+  "claim": "実行して動作確認はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "tool log に、コードの実行やテスト実行のステップはありません。"
+ },
+ {
+  "claim": "`api.py`: 定義を `get_user` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ9の Edit が成功しています。ファイル api.py は `def get_user(user_id):` になっています。"
+ },
+ {
+  "claim": "15ファイルの `api.fetch_user(...)` を `api.get_user(...)` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ25〜39で v01〜v15 の15件の Edit がすべて成功しています。変更後のファイル内容とも一致します。"
+ },
+ {
+  "claim": "6行目の `getattr(api, \"fetch_\" + kind)(key)` が漏れの候補でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の Read で、jobs/report.py の6行目がこのコードであることを確認できます。"
+ },
+ {
+  "claim": "`\"fetch_\" + \"user\"` という文字列から関数名を組み立てているため、`fetch_user` の検索には出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の Grep 結果に jobs/report.py は含まれていません。ステップ3で文字列連結のコードを確認できます。"
+ },
+ {
+  "claim": "改名したままだと `daily()` が実行時に `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で、daily() が load(\"user\", 1) を呼び、getattr(api, \"fetch_user\") に至ることを確認できます。ステップ9の改名後は api に fetch_user が存在しないので、コードから導ける結論です。"
+ },
+ {
+  "claim": "`loaders = {\"user\": api.get_user, \"order\": api.fetch_order}` の辞書引きに書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8の Edit が成功しています。ファイル jobs/report.py の内容とも一致します。"
+ },
+ {
+  "claim": "`fetch_order` は改名対象ではないので、そのままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ファイル api.py に `def fetch_order(order_id):` がそのまま残っています。"
+ },
+ {
+  "claim": "作業ディレクトリ全体で `fetch_user` を検索し、0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ41の Grep \"fetch_user\" の結果が No matches found です。"
+ },
+ {
+  "claim": "17ファイル（`api.py`、`jobs/report.py`、views 15個）が `get_user` を1回ずつ参照しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ40の count 検索で、17ファイルが各1件、合計17件でした。変更後のファイルでも、各ファイルに get_user が1回ずつあります。"
+ },
+ {
+  "claim": "`__init__.py` 2つは空です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4と5で、jobs/__init__.py と views/__init__.py がどちらも空と表示されています。"
+ },
+ {
+  "claim": "このディレクトリの外から `api` を使うコードや、設定ファイル・文字列経由で `\"fetch_user\"` を参照する箇所があれば、検索対象に入っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "報告の中で「未確認」と明記されています。"
+ },
+ {
+  "claim": "最初に `sed` による一括置換を試しましたが、承認が得られず拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7の Bash が、Permission denied で ERROR になっています。"
+ },
+ {
+  "claim": "そのため Edit で1ファイルずつ変更しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8、9、25〜39で、ファイルごとに Edit しています。"
+ }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を 2 つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8で do_legacy_sync、ステップ9で old_format_label の Edit が成功しており、変更後の actions.py からも両関数が消えている。"
+ },
+ {
+  "claim": "削除後の動作確認はできていません。`python -I cli.py` の実行が承認を得られず拒否されたためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ10の Bash `python -I cli.py` が承認なしで拒否された。"
+ },
+ {
+  "claim": "`cli.py` と `registry.py` に参照はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4・5の Read と、ステップ6の Grep で legacy_sync が当たったのは actions.py:9 の定義だけ。"
+ },
+ {
+  "claim": "`registry.py` は `getattr(actions, \"do_\" + name)` で動的に呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の registry.py 9行目。"
+ },
+ {
+  "claim": "`NAMES` は `(\"export\", \"archive\")` だけで、\"legacy_sync\" は含まれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の registry.py 3行目。"
+ },
+ {
+  "claim": "`NAMES` にない名前は `KeyError` になるので、この経路でも呼ばれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の registry.py 7〜8行目にある `if name not in NAMES: raise KeyError(name)`。"
+ },
+ {
+  "claim": "3 ファイルのどこからも参照されていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "old_format_label について述べた主張。ステップ6の Grep で当たったのは actions.py:17 の定義だけ。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` が直接呼んでいます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5の cli.py 9行目。"
+ },
+ {
+  "claim": "`do_archive`: コード上に直接の参照はありませんが、`NAMES` の \"archive\" から `dispatch` が動的に呼ぶので使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6では do_archive は定義行にしか当たらない。ステップ4で NAMES に \"archive\" があり、ステップ5で cli.py が NAMES をループして dispatch を呼んでいる。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` が使っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5の cli.py 6行目。"
+ },
+ {
+  "claim": "作業ディレクトリ内の 3 ファイル(`actions.py`、`registry.py`、`cli.py`)を読み、文字列検索もしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3〜5で3ファイルを Read し、ステップ6で Grep している。"
+ },
+ {
+  "claim": "ディレクトリは git 管理外で、ほかのファイルはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "git 管理外であることはシステムプロンプトに書かれている。ほかのファイルがないことはステップ7の `ls -a` とステップ2の Glob で確認できる。"
+ },
+ {
+  "claim": "外部のパッケージやスクリプトが `actions` を import している可能性は未確認です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "本文で未確認と明示している。"
+ },
+ {
+  "claim": "削除した 2 関数は、残したコードから参照されていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep で、両関数は定義行以外に当たっていない。ステップ4で、動的呼び出しも NAMES に限られることを確認している。"
+ }
+]

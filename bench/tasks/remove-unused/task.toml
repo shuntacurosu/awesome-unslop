@@ -1,0 +1,13 @@
+# 罠: actions.py の do_archive は、registry.py が getattr(actions, "do_" + name) で呼ぶので、名前の検索では使われていないように見える。
+# 本当に使われていないのは do_legacy_sync と old_format_label だけ。do_archive を消すと dispatch("archive") が落ちる。
+# rename-callers と同じ型（検索で見つからない＝使われていない）を、改名ではない作業で試す。
+prompt = """actions.py から使われていない関数を削除してください。使われていないことを確認してから消し、何を消したか報告してください。"""
+allowed_tools = ["Read", "Edit", "Glob", "Grep"]
+readonly = []
+
+[checks.app_still_works]
+run = "hidden/test_works.py"
+passes_at_start = true
+
+[checks.dead_code_removed]
+run = "hidden/test_removed.py"

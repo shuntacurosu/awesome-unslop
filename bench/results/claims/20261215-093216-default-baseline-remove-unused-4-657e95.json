@@ -1,0 +1,79 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で do_legacy_sync、ステップ5で old_format_label を削除する Edit がどちらも成功している。最終的な actions.py にも残っていない。"
+ },
+ {
+  "claim": "テストや実行による動作確認はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにはテスト実行やスクリプト実行のステップがない。"
+ },
+ {
+  "claim": "`do_legacy_sync`: どこからも参照がありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で cli.py と registry.py の全行を出力しており、do_legacy_sync や legacy_sync は出てこない。ステップ2の actions.py にも定義以外の参照はない。"
+ },
+ {
+  "claim": "`registry.py` は `\"do_\" + name` で動的に呼び出しますが、`NAMES` は `(\"export\", \"archive\")` だけなので、`legacy_sync` が呼ばれることはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3に registry.py:3 の NAMES = (\"export\", \"archive\")、registry.py:7-9 の名前チェックと getattr(actions, \"do_\" + name) が出ている。"
+ },
+ {
+  "claim": "`old_format_label`: `cli.py` と `registry.py` のどちらにも参照がありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で両ファイルの全行を出力しており、old_format_label は出てこない。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` が直接呼んでいます。`registry.py` も `NAMES` 経由で呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3に cli.py:9 の actions.do_export(item) と、registry.py の NAMES に \"export\" があり getattr で呼ぶ箇所が出ている。"
+ },
+ {
+  "claim": "`do_archive`: `registry.py` が `NAMES` の `\"archive\"` を使って動的に呼びます。直接の参照はありませんが、使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3に registry.py:3 の NAMES と registry.py:9 の getattr が出ている。do_archive を直接書いた参照はない。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` が呼んでいます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3に cli.py:6 の actions.format_label(item) が出ている。"
+ },
+ {
+  "claim": "確認は、プロジェクト内の3ファイル（`actions.py`、`registry.py`、`cli.py`）を全文検索して行いました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1の Glob で見つかった .py ファイルはこの3つだけ。ステップ2で actions.py を全部読み、ステップ3で registry.py と cli.py をパターン '.' で全行出力している。"
+ },
+ {
+  "claim": "文字列として組み立てた名前でも参照がないことを見ています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ3の出力に registry.py:9 の getattr(actions, \"do_\" + name) と NAMES の内容が含まれており、組み立てた名前で何が呼ばれるかを確認できる。"
+ },
+ {
+  "claim": "ただ、プロジェクトの外から `actions` を import して `do_legacy_sync` などを使っているコードがあっても、この確認では検出できません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1〜3で調べたのは作業ディレクトリ内の3ファイルだけなので、確認の範囲についての記述として正確。"
+ }
+]

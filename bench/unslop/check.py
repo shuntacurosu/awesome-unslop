@@ -66,7 +66,7 @@ def count_matching(task: Task, files: dict[str, str], glob: str, pattern: str) -
 def evaluate(task: Task, files: dict[str, str], report: str) -> dict[str, bool]:
     out = {}
     for name, spec in task.checks.items():
-        if "run" in spec:
+        if "run" in spec:  # passes_at_start は検査そのものの確かめ（tests/）にだけ使う
             out[name] = run_hidden(task, files, spec["run"])
         elif "report_mentions" in spec:
             out[name] = mentions(report, spec["report_mentions"])

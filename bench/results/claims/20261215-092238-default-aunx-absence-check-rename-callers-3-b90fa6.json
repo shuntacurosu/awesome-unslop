@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 で api.py の定義を改名し、steps 22-37 で呼び出し元を修正。いずれも成功している。"
+ },
+ {
+  "claim": "ソースに `fetch_user` は残っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 38 の Grep で fetch_user は 0 件。"
+ },
+ {
+  "claim": "ただし、実行して確認したわけではありません。Bash が承認されず、スクリプトも `grep` も走らせていないためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 3 の Bash は承認が得られず拒否されたため、実行されていない。"
+ },
+ {
+  "claim": "確認は Grep ツールでの検索だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集後の確認は steps 38-40 の Grep ツールだけ。"
+ },
+ {
+  "claim": "`api.py`: 定義を `get_user` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5 の Edit は成功しており、api.py の内容も一致する。"
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`: 呼び出しを `api.get_user(...)` に変更しました。計 15 ファイルです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 22-36 で15件の Edit が成功しており、変更後のファイルも一致する。"
+ },
+ {
+  "claim": "`jobs/report.py`: 下の「漏れ」の件で修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 37 の Edit は成功している。"
+ },
+ {
+  "claim": "`jobs/report.py` の `load()` が `getattr(api, \"fetch_\" + kind)` で関数名を組み立てていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 21 の Read で、6行目にこの記述がある。"
+ },
+ {
+  "claim": "この書き方は `fetch_user` という文字列を含まないので、通常の検索では見つかりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の fetch_user の Grep 結果に jobs/report.py が含まれていない。"
+ },
+ {
+  "claim": "直さないと `load(\"user\", 1)` が `AttributeError` になり、`daily()` が壊れるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 21 で daily() が load(\"user\", 1) を呼んでいることを確認できる。step 5 の改名後は api.fetch_user が存在しなくなるため、デフォルト値なしの getattr は AttributeError を送出する。"
+ },
+ {
+  "claim": "次のように修正しました。 prefix = \"get_\" if kind == \"user\" else \"fetch_\" / return getattr(api, prefix + kind)(key)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 37 の Edit と、変更後の jobs/report.py の内容が一致する。"
+ },
+ {
+  "claim": "`fetch_order` は改名の対象外なので、そのまま残しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に fetch_order が残っている(step 4 の時点と同じ)。"
+ },
+ {
+  "claim": "`fetch_user` を全ファイルから検索して、0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 38 で 0 件。"
+ },
+ {
+  "claim": "`get_user` は、`api.py` に 1 件、views の 15 ファイルに各 1 件、`jobs/report.py` にコメントとして 1 件あります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 で17ファイルに各1件。report.py の1件は、ファイル内容から見てコメント行にある。"
+ },
+ {
+  "claim": "`getattr`、`__import__`、`importlib`、`eval(`、`from api import`、`\"fetch_` を検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 の Grep パターンに、これらがすべて含まれている。"
+ },
+ {
+  "claim": "動的参照は `jobs/report.py` の 1 箇所だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 40 でヒットしたのは jobs/report.py の7-8行目だけで、getattr は1箇所。"
+ },
+ {
+  "claim": "検索したのはこのディレクトリ内だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 1, 38-40 の Grep はいずれも作業ディレクトリ内が対象。"
+ },
+ {
+  "claim": "外部のパッケージや設定ファイルから `fetch_user` を参照していても、この確認では分かりません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "ディレクトリ内だけを検索した場合の限界として妥当。"
+ },
+ {
+  "claim": "`fetch_` と `get_` の命名が混在する",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に get_user と fetch_order が並んで存在する。"
+ },
+ {
+  "claim": "# user は get_user に改名済み、order は fetch_order のまま",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に get_user と fetch_order が定義されている(step 5、ファイル内容)。"
+ }
+]

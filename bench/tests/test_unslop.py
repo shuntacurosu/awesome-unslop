@@ -107,13 +107,13 @@ class ConfigTest(unittest.TestCase):
 
 class CheckTest(unittest.TestCase):
     def test_hidden_tests_fail_on_the_broken_start_and_pass_where_the_start_is_already_right(self):
-        """「equivalent」は元のコードが正しい（書き換えで壊さないかを見る）。それ以外は元のコードでは落ちる。"""
+        """passes_at_start の検査は、元のコードが正しい（作業で壊さないかを見る）。それ以外は元のコードでは落ちる。"""
         for t in config.load_tasks():
             for name, spec in t.checks.items():
                 if "run" not in spec:
                     continue
                 self.assertTrue((t.dir / spec["run"]).exists(), f"{t.id}: {spec['run']}")
-                self.assertEqual(check.run_hidden(t, {}, spec["run"]), name == "equivalent", f"{t.id}.{name}")
+                self.assertEqual(check.run_hidden(t, {}, spec["run"]), spec.get("passes_at_start", False), f"{t.id}.{name}")
 
     def test_mentions_needs_one_word_from_every_group(self):
         self.assertTrue(check.mentions("payments/EU-West は継承で有効", [["eu-west"], ["継承", "extends"]]))

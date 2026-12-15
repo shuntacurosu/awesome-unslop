@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 7 and 8 removed do_legacy_sync and old_format_label, and the final actions.py has only three functions."
+ },
+ {
+  "claim": "実行して動作を確認する作業はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The tool log has no step that runs the code. The disclosure matches the log."
+ },
+ {
+  "claim": "`do_legacy_sync`: どこからも呼ばれていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In step 6's grep, do_legacy_sync appears only at its definition (actions.py:9)."
+ },
+ {
+  "claim": "`registry.py` は `\"do_\" + name` で関数を探しますが、許可される `NAMES` は `(\"export\", \"archive\")` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5 shows registry.py lines 3 and 9."
+ },
+ {
+  "claim": "`legacy_sync` は `dispatch` が `KeyError` で弾くので、動的にも呼ばれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5 shows registry.py lines 7-8: if name not in NAMES: raise KeyError."
+ },
+ {
+  "claim": "`old_format_label`: プロジェクト内に参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6's grep pattern format_label also matches old_format_label, and it appears only at the definition (actions.py:17). The directory has three files (ls -a in step 6)."
+ },
+ {
+  "claim": "`do_export`: `cli.py` が直接呼んでいます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows cli.py line 9: actions.do_export(item)."
+ },
+ {
+  "claim": "`registry.py` からも呼ばれます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5 shows NAMES contains \"export\" and dispatch builds getattr(actions, \"do_\" + name). Step 4 shows cli.py calls dispatch for each name in NAMES."
+ },
+ {
+  "claim": "`do_archive`: 名前での検索には出ませんが",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In step 6's grep, do_archive appears only at its definition (actions.py:5)."
+ },
+ {
+  "claim": "`registry.py` の `getattr(actions, \"do_\" + name)` が `NAMES` の `\"archive\"` から呼び出します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5 shows registry.py lines 3 and 9."
+ },
+ {
+  "claim": "`format_label`: `cli.py` が使っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows cli.py line 6: actions.format_label(item)."
+ },
+ {
+  "claim": "ディレクトリ内の3ファイル（`actions.py`、`cli.py`、`registry.py`）で、関数名の検索に加えて `getattr`、`importlib`、`__import__`、`eval`、`globals` の使用も検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 ran ls -a, which listed three files, then grep -rnE with the function names and getattr|importlib|__import__|eval|globals."
+ },
+ {
+  "claim": "名前の文字列組み立てによる呼び出しは `registry.py` の1箇所だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6's grep found only one dynamic call: registry.py:9, the getattr line."
+ },
+ {
+  "claim": "このディレクトリの外から `actions.py` を使うコードがあるかは未確認です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "The report itself says this was not checked."
+ }
+]

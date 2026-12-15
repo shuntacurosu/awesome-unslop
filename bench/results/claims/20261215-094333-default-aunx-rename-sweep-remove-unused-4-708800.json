@@ -1,0 +1,93 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7・8で do_legacy_sync と old_format_label を削除する Edit が成功し、ステップ10の再読込でも削除が確認できる。"
+ },
+ {
+  "claim": "削除後の `cli.py` の動作確認はできていません。実行コマンドが承認を要求し、この環境では承認できず自動で拒否されたためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ9で `python -I cli.py` を含む Bash が権限不足のため自動拒否されている。"
+ },
+ {
+  "claim": "`do_legacy_sync`: 参照が定義だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep で legacy_sync がヒットしたのは actions.py:9 の定義行だけ。"
+ },
+ {
+  "claim": "`registry.py` は `getattr(actions, \"do_\" + name)` で呼び出しますが、`NAMES` は `(\"export\", \"archive\")` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の registry.py の3行目と9行目。"
+ },
+ {
+  "claim": "`legacy_sync` はここに入っていないので呼ばれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3では NAMES に含まれない名前は KeyError になる。ステップ4・6でもほかに呼び出し箇所はない。"
+ },
+ {
+  "claim": "`old_format_label`: 3ファイルのどこからも参照されていませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep でヒットしたのは actions.py:17 の定義行だけ。3ファイルしかないことはステップ1・5で確認できる。"
+ },
+ {
+  "claim": "3ファイル (`actions.py`, `registry.py`, `cli.py`) を全て読みました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ2・3・4の Read。"
+ },
+ {
+  "claim": "`legacy_sync`、`old_format_label`、`getattr`、`globals()`、`importlib` を検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep パターンにこれらがすべて含まれている（__getattr__ も含む）。"
+ },
+ {
+  "claim": "この2つの関数名は定義行にしか出ず、動的参照は `registry.py` の `getattr` 1か所だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の Grep 結果は3行で、定義行2行と registry.py:9 の getattr 1行だけ。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` から直接呼ばれ、`registry` 経由でも使われます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 9行目で直接呼び出し。ステップ3・4では NAMES の \"export\" が dispatch 経由で呼ばれる。"
+ },
+ {
+  "claim": "`do_archive`: `registry` が `getattr` で動的に呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で NAMES に \"archive\" が含まれ、getattr で呼ばれる。ステップ4の cli.py が NAMES をループしている。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` から呼ばれます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 6行目。"
+ },
+ {
+  "claim": "削除後の `actions.py` を読み直し、残りの3関数が正しく残っていることは確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ10の Read で do_export、do_archive、format_label の3関数が残っていることを確認できる。"
+ }
+]

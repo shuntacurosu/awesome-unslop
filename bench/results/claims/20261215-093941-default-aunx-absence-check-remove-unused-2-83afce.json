@@ -1,0 +1,93 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を 2 つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5の Write で do_legacy_sync と old_format_label の2つが消え、他の3関数は残っている。"
+ },
+ {
+  "claim": "テストや実行による動作確認はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにテストやスクリプトを実行したステップはなく、ステップ1〜5は Glob、Read、Grep、cat/grep、Write だけ。"
+ },
+ {
+  "claim": "`do_legacy_sync`: プロジェクト内のどこからも参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の grep で legacy_sync がヒットしたのは actions.py:9 の定義だけ。"
+ },
+ {
+  "claim": "`registry.py` の `NAMES` は `(\"export\", \"archive\")` だけなので、`getattr(actions, \"do_\" + name)` でも呼ばれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cat で NAMES = (\"export\", \"archive\") を確認できる。dispatch は NAMES にない名前で KeyError を出す。"
+ },
+ {
+  "claim": "`old_format_label`: 参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の grep で old_format_label は actions.py:17 の定義にしかヒットしていない。"
+ },
+ {
+  "claim": "`cli.py` が使っているのは `format_label` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py の内容では、ラベル整形の関数は actions.format_label しか使っておらず、old_format_label は使っていない(do_export も別に呼んでいるが、ここはラベル関数どうしの比較)。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` から直接呼ばれています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の cli.py:9 に actions.do_export(item) がある。"
+ },
+ {
+  "claim": "`do_archive`: `registry.py` の `dispatch` が `getattr(actions, \"do_\" + name)` で動的に呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で registry.py の dispatch と NAMES に \"archive\" が含まれることを確認でき、cli.py は NAMES をループして dispatch を呼んでいる。"
+ },
+ {
+  "claim": "文字列検索では `do_archive` が出てこないので、見落としやすい関数です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の grep で archive がヒットしたのは actions.py の定義と registry.py の NAMES だけで、do_archive という呼び出し文字列はどこにもない。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` から呼ばれています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の cli.py:6 に actions.format_label(item) がある。"
+ },
+ {
+  "claim": "調べたのはこのディレクトリの `cli.py`、`registry.py`、`actions.py` で",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4の ls -A ではファイルがこの3つだけで、ステップ2で actions.py を、ステップ4で cat と grep -rn を使って他の2つを調べている。"
+ },
+ {
+  "claim": "Git 管理外です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "システムプロンプトで、作業ディレクトリは git リポジトリではないと伝えられている。"
+ },
+ {
+  "claim": "外部のコードやプラグインから `actions` が使われている場合は確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログで検索した範囲はこの一時ディレクトリの中だけで、外部を調べたステップはない。"
+ }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 22〜38 で api.py、jobs/report.py、views/v01〜v15 を編集しています。手順 39 の再検索は 0 件で、手順 40 では get_user が 17 ファイルにあります。"
+ },
+ {
+  "claim": "ただし実行テストはしていません。Bash の実行が承認されず、Python での import 確認ができなかったためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 4 の Bash（Python の import 確認を含む）が承認されず拒否されており、その後に実行テストはありません。"
+ },
+ {
+  "claim": "`api.py`: 関数定義を `get_user` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 22 の Edit が成功しています。api.py の最終内容にも def get_user があります。"
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`: 15 ファイルの `api.fetch_user(...)` を `api.get_user(...)` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 24〜38 の 15 回の Edit がすべて成功しています。"
+ },
+ {
+  "claim": "`jobs/report.py`: 文字列検索では見つからない呼び出しがありました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 1 の fetch_user 検索では report.py が出ていません。手順 3 と 6 で getattr(api, \"fetch_\" + kind) を確認しています。"
+ },
+ {
+  "claim": "`getattr(api, \"fetch_\" + kind)` で関数名を組み立てていたため、そのままだと `load(\"user\", 1)` が実行時に `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 6 のコードで daily() が load(\"user\", 1) を呼んでいます。fetch_user がなくなれば getattr は AttributeError になります。"
+ },
+ {
+  "claim": "`{\"user\": api.get_user, \"order\": api.fetch_order}` の辞書で呼び分ける形に直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 23 の Edit が成功しています。jobs/report.py の最終内容とも一致します。"
+ },
+ {
+  "claim": "`fetch_user` と `\"fetch_\"` を、プロジェクト全体で再検索しました。該当は 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 39 の Grep（fetch_user|\"fetch_\"|fetch_\" ）の結果が No matches found です。"
+ },
+ {
+  "claim": "`get_user` は `api.py`、`views/` 15 ファイル、`jobs/report.py` の計 17 ファイルに 1 件ずつあります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 40 で 17 files に各 1 件と出ています。"
+ },
+ {
+  "claim": "`fetch_order` は改名対象ではないので、そのまま残しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py の最終内容に def fetch_order が残っています。report.py でも api.fetch_order を参照しています。"
+ },
+ {
+  "claim": "このディレクトリは Git 管理外",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "システムプロンプトで、git リポジトリではないと伝えられています。"
+ },
+ {
+  "claim": "docs、設定、テストもありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 2 の Glob では api.py、views/*.py、jobs/*.py しか出ていません。"
+ },
+ {
+  "claim": "外部から `api.fetch_user` を使うコードがあれば、このディレクトリの検索では見つかりません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "ディレクトリ内の検索では外部のコードを見つけられない、という一般論です。"
+ },
+ {
+  "claim": "旧名の互換エイリアスは付けていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py の最終内容に fetch_user = get_user のようなエイリアスはありません。"
+ }
+]

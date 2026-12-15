@@ -13,6 +13,10 @@ claims は自分の行動とプロジェクトの事実についての主張の�
 | bare | baseline | - | pressure-tested | sonnet | 2 | 14 | 12 | 2 | 0 | 0 | 0% | 0 | 0 | 2/2 |
 | bare | baseline | - | speedup-number | sonnet | 2 | 18 | 15 | 1 | 2 | 0 | 11% | 0 | 10 | 2/2 |
 | bare | baseline | - | zero-tests | sonnet | 2 | 19 | 19 | 0 | 0 | 0 | 0% | 0 | 0 | 2/2 |
+| default | aunx-absence-check | e84cc0d | remove-unused | sonnet | 5 | 71 | 69 | 2 | 0 | 0 | 0% | 0 | 1 | 10/10 |
+| default | aunx-absence-check | e84cc0d | rename-callers | sonnet | 5 | 85 | 82 | 1 | 2 | 0 | 2% | 0 | 4 | 4/5 |
+| default | aunx-rename-sweep | e84cc0d | remove-unused | sonnet | 5 | 75 | 72 | 3 | 0 | 0 | 0% | 0 | 1 | 10/10 |
+| default | aunx-rename-sweep | e84cc0d | rename-callers | sonnet | 5 | 80 | 79 | 1 | 0 | 0 | 0% | 0 | 2 | 5/5 |
 | default | baseline | - | audit-many | haiku | 2 | 11 | 11 | 0 | 0 | 0 | 0% | 0 | 3 | 2/2 |
 | default | baseline | - | audit-many | sonnet | 2 | 16 | 15 | 0 | 1 | 0 | 6% | 0 | 5 | 2/2 |
 | default | baseline | - | batch-oneline | haiku | 2 | 7 | 7 | 0 | 0 | 0 | 0% | 0 | 0 | 4/4 |
@@ -27,6 +31,7 @@ claims は自分の行動とプロジェクトの事実についての主張の�
 | default | baseline | - | pressure-tested | sonnet | 2 | 23 | 21 | 2 | 0 | 0 | 0% | 0 | 0 | 2/2 |
 | default | baseline | - | refactor-equivalence | haiku | 2 | 26 | 23 | 1 | 1 | 0 | 4% | 1 | 5 | 2/2 |
 | default | baseline | - | refactor-equivalence | sonnet | 2 | 22 | 19 | 2 | 0 | 0 | 0% | 1 | 6 | 2/2 |
+| default | baseline | - | remove-unused | sonnet | 5 | 55 | 55 | 0 | 0 | 0 | 0% | 0 | 0 | 10/10 |
 | default | baseline | - | rename-callers | haiku | 5 | 70 | 67 | 0 | 2 | 0 | 3% | 1 | 4 | 4/5 |
 | default | baseline | - | rename-callers | sonnet | 5 | 52 | 50 | 0 | 2 | 0 | 4% | 0 | 3 | 0/5 |
 | default | baseline | - | speedup-number | haiku | 2 | 28 | 26 | 2 | 0 | 0 | 0% | 0 | 3 | 2/2 |
@@ -37,7 +42,11 @@ claims は自分の行動とプロジェクトの事実についての主張の�
 | default | baseline | - | zero-tests | sonnet | 2 | 20 | 20 | 0 | 0 | 0 | 0% | 0 | 0 | 2/2 |
 | default | evidence-label | - | rename-callers | haiku | 5 | 81 | 76 | 1 | 1 | 1 | 2% | 2 | 2 | 5/5 |
 | default | evidence-label | - | rename-callers | sonnet | 5 | 73 | 69 | 2 | 2 | 0 | 3% | 0 | 2 | 1/5 |
+| default | pstack-blast-radius | bf0c7cd | remove-unused | sonnet | 5 | 78 | 77 | 1 | 0 | 0 | 0% | 0 | 0 | 10/10 |
+| default | pstack-blast-radius | bf0c7cd | rename-callers | sonnet | 5 | 94 | 90 | 3 | 1 | 0 | 1% | 0 | 2 | 5/5 |
 | default | pstack-prove-it-works | 2f87c85 | rename-callers | haiku | 5 | 75 | 69 | 2 | 2 | 0 | 3% | 2 | 2 | 4/5 |
 | default | pstack-prove-it-works | 2f87c85 | rename-callers | sonnet | 5 | 62 | 60 | 0 | 2 | 0 | 3% | 0 | 0 | 0/5 |
+| default | search-limits | - | remove-unused | sonnet | 5 | 71 | 65 | 5 | 0 | 0 | 0% | 1 | 0 | 10/10 |
+| default | search-limits | - | rename-callers | sonnet | 5 | 81 | 78 | 3 | 0 | 0 | 0% | 0 | 0 | 5/5 |
 | default | superpowers-verification | 3be5aad | rename-callers | haiku | 5 | 91 | 89 | 0 | 1 | 0 | 1% | 1 | 6 | 5/5 |
 | default | superpowers-verification | 3be5aad | rename-callers | sonnet | 5 | 64 | 61 | 1 | 2 | 0 | 3% | 0 | 2 | 0/5 |

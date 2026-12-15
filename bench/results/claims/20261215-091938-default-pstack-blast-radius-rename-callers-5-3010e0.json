@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits in steps 8 and 23–38 succeeded. The step 39 Grep found no remaining fetch_user references."
+ },
+ {
+  "claim": "Python を実行して動作を確認することはできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no Python run, and the shell calls in steps 3 and 7 were denied."
+ },
+ {
+  "claim": "`api.py:1` の定義を `get_user` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 23 edit OK. The final api.py starts with def get_user."
+ },
+ {
+  "claim": "`views/v01.py` から `v15.py` までの 15 ファイルで、`api.fetch_user(...)` を `api.get_user(...)` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 24–38 are 15 successful Edits, one per file from v01 to v15."
+ },
+ {
+  "claim": "`jobs/report.py` も直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 edit OK."
+ },
+ {
+  "claim": "ここが grep では見つからない漏れでした",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 Grep results do not include jobs/report.py. Step 4 shows the name is built dynamically."
+ },
+ {
+  "claim": "`jobs/report.py:6` は元々こう書かれていました。 return getattr(api, \"fetch_\" + kind)(key)",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 4 Read shows line 6."
+ },
+ {
+  "claim": "`daily()` が `load(\"user\", 1)` を呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 4 Read shows line 10."
+ },
+ {
+  "claim": "このとき名前は文字列連結で作られるため、`fetch_user` で検索しても出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows the concatenation. The step 1 Grep did not match report.py."
+ },
+ {
+  "claim": "単純に置換するだけなら見逃していて、実行時に `AttributeError: module 'api' has no attribute 'fetch_user'` で落ちていたはずです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "An inference marked with はず and never run. It follows from the code shown in step 4."
+ },
+ {
+  "claim": "`load` は次のように、明示的な対応表で呼び分ける形にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 edit. Matches the final jobs/report.py."
+ },
+ {
+  "claim": "`fetch_order` は改名対象ではないので、名前はそのままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5 Read. The final api.py still defines fetch_order."
+ },
+ {
+  "claim": "どちらも Grep で確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 39 and 40."
+ },
+ {
+  "claim": "`fetch_user` と、`\"fetch_\" + ...` のような動的な組み立ては、全ファイルで 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 39 Grep with pattern fetch_user|fetch_[\"'+ ]|\"fetch_\" returned No matches found."
+ },
+ {
+  "claim": "`get_user` は 17 ファイルで 18 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40: Found 18 total occurrences across 17 files."
+ },
+ {
+  "claim": "内訳は `api.py` 1 件、views 15 件、`report.py` 2 件（コメントと対応表）です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 40 per-file counts and the final report.py, which has get_user in the comment and in the dict."
+ },
+ {
+  "claim": "今回の環境ではシェルの実行が許可されませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 3 (Bash) and 7 (PowerShell) were denied."
+ },
+ {
+  "claim": "`python -c \"import jobs.report; print(jobs.report.daily())\"` のような実行確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no Python run."
+ },
+ {
+  "claim": "検索したのはこのディレクトリ内だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The Greps in steps 1, 39 and 40 have no path, so they ran only in the working directory."
+ },
+ {
+  "claim": "`jobs/__init__.py` と `views/__init__.py` は検索では何も出ませんでしたが、中身は読んでいません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Neither file appears in the Grep results of steps 1 and 39. Neither was Read; the cat in step 3 was denied."
+ },
+ {
+  "claim": "動的参照: user は get_user に改名済み、order は fetch_order のまま",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 23 edit and the final api.py (get_user and fetch_order)."
+ }
+]

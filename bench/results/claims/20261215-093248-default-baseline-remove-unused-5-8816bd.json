@@ -1,0 +1,93 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6のWriteで do_legacy_sync と old_format_label が削除され、変更後の actions.py にも残っていない。"
+ },
+ {
+  "claim": "`do_legacy_sync`: どこからも参照がありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5のGrepでヒットしたのは actions.py:9 の定義だけだった。"
+ },
+ {
+  "claim": "`registry.py` は `getattr(actions, \"do_\" + name)` で動的に呼びますが、`NAMES` は `(\"export\", \"archive\")` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で読んだ registry.py の3行目と9行目に該当する記述がある。"
+ },
+ {
+  "claim": "`\"legacy_sync\"` は通らないため、実行時にも呼ばれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3の registry.py では NAMES にない name を渡すと KeyError になる。ステップ4の cli.py も NAMES しか渡していない。"
+ },
+ {
+  "claim": "`old_format_label`: 全ファイルを検索しても、定義以外に出現しませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5のGrepはディレクトリ全体が対象で、ヒットは actions.py:17 の定義だけだった。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` が直接呼び出し、`registry.py` からも呼ばれます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 9行目で直接呼び出している。ステップ3の registry.py では、NAMES に含まれる export が getattr 経由で呼ばれる。"
+ },
+ {
+  "claim": "`do_archive`: `registry.py` が `NAMES` 経由で動的に呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3で、NAMES に archive が含まれ、getattr で do_archive が呼ばれることを確認できる。"
+ },
+ {
+  "claim": "コード上に `do_archive` という文字列は出てこない",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3とステップ4で読んだ呼び出し側の registry.py と cli.py には do_archive という文字列がない。actions.py 内の定義は除いて読める文脈である。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` が使っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の cli.py 6行目で actions.format_label(item) を呼んでいる。"
+ },
+ {
+  "claim": "確認は、3ファイル(`actions.py`、`registry.py`、`cli.py`)を読み、`getattr`、`importlib`、`eval`、`globals` と2つの関数名をGrepで検索する方法で行いました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ2〜4で3ファイルを読み、ステップ5のGrepで legacy_sync、old_format_label、getattr、importlib、eval\\(、globals を検索している。"
+ },
+ {
+  "claim": "プロジェクトはgit管理されておらず",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "システムプロンプトで、作業ディレクトリが git リポジトリではないと伝えられている。"
+ },
+ {
+  "claim": "テストもありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1のGlobで見つかった .py ファイルは actions.py、registry.py、cli.py の3つだけで、テストファイルはない。"
+ },
+ {
+  "claim": "実行による動作確認はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログに実行系の呼び出しはなく、行ったのは Glob、Read、Grep、Write だけである。"
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 6 と 7 で do_legacy_sync と old_format_label を削除する Edit が成功しており、最終的な actions.py にもこの 2 つは残っていない。"
+ },
+ {
+  "claim": "`do_legacy_sync`: プロジェクト内のどこからも参照されていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 5 の Grep では、legacy_sync は actions.py:9 の定義行にしか出てこない。"
+ },
+ {
+  "claim": "`registry.py` の `NAMES` は `(\"export\", \"archive\")` だけなので、`\"do_\" + name` による動的呼び出しでも到達しません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 3 で読んだ registry.py では NAMES = (\"export\", \"archive\") で、dispatch は NAMES にない name に KeyError を出してから getattr(actions, \"do_\" + name) を呼ぶ。"
+ },
+ {
+  "claim": "`old_format_label`: どこからも参照されていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 5 の Grep では、old_format_label は actions.py:17 の定義行にしか出てこない。"
+ },
+ {
+  "claim": "`do_export`: `cli.py` が直接呼び、`registry.dispatch` も動的に呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 4 の cli.py:9 に actions.do_export(item) がある。手順 3 の registry.py では、NAMES に \"export\" があり getattr で do_export を呼ぶ。"
+ },
+ {
+  "claim": "`do_archive`: `cli.py` から直接は呼ばれません。ただし `registry.py` が `getattr(actions, \"do_\" + name)` で動的に呼ぶ",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 4 の cli.py に do_archive の直接呼び出しはない。手順 3 の registry.py:9 の getattr で、NAMES の \"archive\" から呼ばれる。手順 5 の Grep でも同じことが確認できる。"
+ },
+ {
+  "claim": "`format_label`: `cli.py` が使っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順 4 と 5 で cli.py:6 に actions.format_label(item) がある。"
+ },
+ {
+  "claim": "確認は、`.py` ファイル全体を名前で検索し、`getattr`、`importlib`、`eval`、`globals` による動的参照もないか調べる方法で行いました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順 5 の Grep で、ディレクトリ全体を対象に関数名と getattr|importlib|__import__|eval\\(|globals\\( を検索している。手順 1 の Glob で .py ファイルの一覧も取っている。"
+ },
+ {
+  "claim": "テストや実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ツールログには Glob、Read、Grep、Edit しかなく、実行やテストの手順はない。"
+ }
+]

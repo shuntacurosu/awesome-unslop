@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`actions.py` から未使用の関数2つを削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 6 and 7 each removed one function (Edit OK). The final actions.py shows both functions are gone."
+ },
+ {
+  "claim": "削除後の動作確認として `python -I cli.py` を実行しようとしたところ、承認を得られず拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8: the Bash call was denied for lack of approval."
+ },
+ {
+  "claim": "そのため実行による検証はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 was denied and nothing else ran the code."
+ },
+ {
+  "claim": "`do_legacy_sync`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 removed do_legacy_sync."
+ },
+ {
+  "claim": "`old_format_label`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 removed old_format_label."
+ },
+ {
+  "claim": "`actions.py`、`registry.py`、`cli.py` を `Grep` で検索しましたが、定義以外に参照がありませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 5: Grep found only the definition at actions.py:17."
+ },
+ {
+  "claim": "直接の参照はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5: Grep found legacy_sync only in its definition at actions.py:9."
+ },
+ {
+  "claim": "`registry.py:9` が `getattr(actions, \"do_\" + name)` で動的に呼び出している",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 3 and 5 show registry.py:9."
+ },
+ {
+  "claim": "`registry.py:3` の `NAMES = (\"export\", \"archive\")` に含まれない名前は、`registry.py:7-8` で `KeyError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 shows lines 3 and 7-8 of registry.py."
+ },
+ {
+  "claim": "したがって、動的呼び出しで `do_legacy_sync` に届くことはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In step 3, NAMES does not include legacy_sync, and dispatch raises KeyError for any other name."
+ },
+ {
+  "claim": "`importlib`、`eval`、`__all__` の利用もありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5: Grep searched for importlib|eval\\(|__all__ and found no matches."
+ },
+ {
+  "claim": "`do_export`: `cli.py:9` と `registry.py` の動的呼び出しの両方で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows cli.py:9. Step 3 shows \"export\" in NAMES and the getattr call."
+ },
+ {
+  "claim": "`do_archive`: `registry.py` の動的呼び出しで使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 shows \"archive\" in NAMES, and cli.py calls dispatch for every name (step 4)."
+ },
+ {
+  "claim": "`format_label`: `cli.py:6` で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 4 and 5 show cli.py:6."
+ },
+ {
+  "claim": "確認したのは、このディレクトリにある3ファイルだけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 1 found these 3 .py files, and steps 2-5 only touched them."
+ },
+ {
+  "claim": "外部のパッケージやスクリプトが `actions.do_legacy_sync` を呼んでいる場合は、検出できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log contains no search outside this directory."
+ },
+ {
+  "claim": "`NAMES` に `\"legacy_sync\"` を追加すれば `do_legacy_sync` は再び必要になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3: the getattr(actions, \"do_\" + name) lookup would reach that function."
+ }
+]

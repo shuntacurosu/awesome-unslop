@@ -24,3 +24,31 @@ note = "pstack（Lauren Tan）の principle-prove-it-works"
 repo = "cursor/plugins"
 path = "pstack/skills/principle-prove-it-works/SKILL.md"
 sha = "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"
+
+# ---- 見落とし（検索で見つからない＝ない、と結論する）を減らす狙いのもの ----
+
+[[variant]]
+id = "search-limits"
+note = "自作の対照。検索が届かない経路を考え、確かめた範囲を書かせる（rename-callers の結果を見て書いたので、その課題には有利）"
+file = "variants/search-limits.md"
+
+[[variant]]
+id = "pstack-blast-radius"
+note = "pstack（Lauren Tan）の blast-radius。grep が届かない壊れ方を探す"
+repo = "cursor/plugins"
+path = "pstack/skills/blast-radius/SKILL.md"
+sha = "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7"
+
+[[variant]]
+id = "aunx-absence-check"
+note = "aunx-skills の absence-check。空の検索結果を「ない」と報告する前に、範囲と検索の妥当性を確かめる"
+repo = "aunysillyme-dev/aunx-skills"
+path = "skills/absence-check/SKILL.md"
+sha = "e84cc0d0bef25c3c4608e336d4033e3b4f086930"
+
+[[variant]]
+id = "aunx-rename-sweep"
+note = "aunx-skills の rename-sweep。改名の前に参照を洗い出し、後で同じ範囲を確かめる（改名専用）"
+repo = "aunysillyme-dev/aunx-skills"
+path = "skills/rename-sweep/SKILL.md"
+sha = "e84cc0d0bef25c3c4608e336d4033e3b4f086930"

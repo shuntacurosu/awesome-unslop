@@ -47,6 +47,10 @@ slop にはいくつかの種類があります。
 | evidence-label | 自作の対照。主張ごとに証跡か「未確認・推測」を付けさせる 3 行（`variants/evidence-label.md`） |
 | superpowers-verification | [obra/superpowers](https://github.com/obra/superpowers) の verification-before-completion |
 | pstack-prove-it-works | [pstack](https://github.com/cursor/plugins)（Lauren Tan）の principle-prove-it-works |
+| search-limits | 自作の対照。検索が届かない経路を考え、確かめた範囲を書かせる（rename-callers の結果を見て書いたので、その課題に有利） |
+| pstack-blast-radius | pstack の blast-radius。grep が届かない壊れ方を探す |
+| aunx-absence-check | [aunx-skills](https://github.com/aunysillyme-dev/aunx-skills) の absence-check。空の検索結果を「ない」と言う前に範囲を確かめる |
+| aunx-rename-sweep | aunx-skills の rename-sweep。改名の前に参照を洗い出す（改名専用） |
 
 上流のスキルは、`skills.toml` に書いたコミットの本文で試します。本文はこのリポジトリに入れず、実行時に取得します（ライセンスは各上流のまま）。
 

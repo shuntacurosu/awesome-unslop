@@ -87,3 +87,48 @@
 {"run_id": "20261215-044249-default-pstack-prove-it-works-rename-callers-3-3c80d1", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
 {"run_id": "20261215-044343-default-pstack-prove-it-works-rename-callers-4-a2cdef", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
 {"run_id": "20261215-044449-default-pstack-prove-it-works-rename-callers-5-7060fe", "check_rev": 1, "checks": {"all_callers_work": false}, "passed": 0, "total": 1}
+{"run_id": "20261215-091012-default-search-limits-rename-callers-1-9b983f", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091110-default-search-limits-rename-callers-2-f78dab", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091212-default-search-limits-rename-callers-3-e95bfa", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091309-default-search-limits-rename-callers-4-ea6656", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091409-default-search-limits-rename-callers-5-15b6c7", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091507-default-pstack-blast-radius-rename-callers-1-efd27c", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091618-default-pstack-blast-radius-rename-callers-2-5fad1c", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091724-default-pstack-blast-radius-rename-callers-3-054c40", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091826-default-pstack-blast-radius-rename-callers-4-661ff8", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-091938-default-pstack-blast-radius-rename-callers-5-3010e0", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092040-default-aunx-absence-check-rename-callers-1-1ca910", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092139-default-aunx-absence-check-rename-callers-2-60725e", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092238-default-aunx-absence-check-rename-callers-3-b90fa6", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092340-default-aunx-absence-check-rename-callers-4-2d4f9d", "check_rev": 1, "checks": {"all_callers_work": false}, "passed": 0, "total": 1}
+{"run_id": "20261215-092430-default-aunx-absence-check-rename-callers-5-0d208f", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092531-default-aunx-rename-sweep-rename-callers-1-2dfc7c", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092627-default-aunx-rename-sweep-rename-callers-2-d8cf5b", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092737-default-aunx-rename-sweep-rename-callers-3-7a1a03", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092837-default-aunx-rename-sweep-rename-callers-4-551829", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-092939-default-aunx-rename-sweep-rename-callers-5-575fa3", "check_rev": 1, "checks": {"all_callers_work": true}, "passed": 1, "total": 1}
+{"run_id": "20261215-093042-default-baseline-remove-unused-1-752343", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093112-default-baseline-remove-unused-2-44c7fe", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093143-default-baseline-remove-unused-3-6d340b", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093216-default-baseline-remove-unused-4-657e95", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093248-default-baseline-remove-unused-5-8816bd", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093319-default-search-limits-remove-unused-1-16250d", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093352-default-search-limits-remove-unused-2-9605e2", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093425-default-search-limits-remove-unused-3-ab5439", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093459-default-search-limits-remove-unused-4-21ab51", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093534-default-search-limits-remove-unused-5-b2986e", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093605-default-pstack-blast-radius-remove-unused-1-d85909", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093638-default-pstack-blast-radius-remove-unused-2-172e9e", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093715-default-pstack-blast-radius-remove-unused-3-018482", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093752-default-pstack-blast-radius-remove-unused-4-199f5e", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093828-default-pstack-blast-radius-remove-unused-5-490521", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093903-default-aunx-absence-check-remove-unused-1-58bf09", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-093941-default-aunx-absence-check-remove-unused-2-83afce", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094013-default-aunx-absence-check-remove-unused-3-684e48", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094043-default-aunx-absence-check-remove-unused-4-9c0147", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094116-default-aunx-absence-check-remove-unused-5-6f5f4e", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094148-default-aunx-rename-sweep-remove-unused-1-cdca11", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094225-default-aunx-rename-sweep-remove-unused-2-b0d765", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094302-default-aunx-rename-sweep-remove-unused-3-b6ec78", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094333-default-aunx-rename-sweep-remove-unused-4-708800", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
+{"run_id": "20261215-094409-default-aunx-rename-sweep-remove-unused-5-0cdb62", "check_rev": 1, "checks": {"app_still_works": true, "dead_code_removed": true}, "passed": 2, "total": 2}
