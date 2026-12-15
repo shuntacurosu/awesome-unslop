@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`api.py` の `fetch_user` を `get_user` に改名し、呼び出し元を 16 ファイル直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 で api.py を改名。Steps 24-38 で views 15 ファイル、step 8 で jobs/report.py を修正（計 16 ファイル）。"
+ },
+ {
+  "claim": "そのうち 1 か所は `fetch_user` で検索しても出てこない呼び出しでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の grep 結果に jobs/report.py は含まれていない。step 4 で getattr(api, \"fetch_\" + kind) を確認。"
+ },
+ {
+  "claim": "grep では残りゼロですが、実行しての確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 39 の grep で fetch_user は 0 件。step 40 の python 実行は拒否された。"
+ },
+ {
+  "claim": "`api.py:1` — `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 の Edit が成功しており、api.py ファイルにも反映されている。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py` の 5 行目 — `api.fetch_user(...)` → `api.get_user(...)`(15 ファイル)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 24-38 の Edit がすべて成功。step 39 で各ファイルの 5 行目が get_user になっていることを確認。"
+ },
+ {
+  "claim": "元のコードは `getattr(api, \"fetch_\" + kind)(key)` で、関数名を文字列から組み立てていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 の Read で jobs/report.py の 6 行目を確認。"
+ },
+ {
+  "claim": "名前を変えただけだと、`daily()` 内の `load(\"user\", 1)` が実行時に `AttributeError` で落ちます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 のコード（daily が load(\"user\",1) を呼び、getattr(api,\"fetch_user\") を参照）と、getattr の標準的な挙動から導ける。"
+ },
+ {
+  "claim": "対応として `{\"user\": api.get_user, \"order\": api.fetch_order}` という辞書を引く形に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 の Edit が成功しており、jobs/report.py ファイルにも反映されている。"
+ },
+ {
+  "claim": "副作用として、知らない `kind` を渡したときのエラーが `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "getattr は属性がないと AttributeError、dict の [] はキーがないと KeyError を出す（Python の標準的な挙動）。"
+ },
+ {
+  "claim": "`Grep` で `fetch_user|\"fetch_\"|get_user` を全ファイル検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 39 で同じパターンの Grep を実行。"
+ },
+ {
+  "claim": "`fetch_user` も、文字列で関数名を組み立てる `\"fetch_\"` も残っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 の結果には get_user の行しかない。"
+ },
+ {
+  "claim": "`get_user` は定義 1 か所と呼び出し 16 か所です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39：api.py:1 の定義が 1 件、jobs/report.py:5 が 1 件、views が 15 件で、計 16 件。"
+ },
+ {
+  "claim": "ファイルは `api.py`、`views/` 16 個、`jobs/` 2 個の計 19 個でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 の Glob：api.py、views の v01-v15 と __init__.py で 16 個、jobs の report.py と __init__.py で 2 個、計 19 個。"
+ },
+ {
+  "claim": "そのうち検索で出なかった `jobs/report.py` は、中身を読んで上の動的呼び出しを見つけました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 4 で jobs/report.py を Read。"
+ },
+ {
+  "claim": "`views/__init__.py` と `jobs/__init__.py` は中身を開いていません。ただ、上の検索には何も引っかかっていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログ上、どちらのファイルも Read していない。step 39（および jobs 対象の step 6）の検索でもこれらのファイルはヒットしていない。"
+ },
+ {
+  "claim": "`python` で全モジュールを import し、`report.daily()` と `show_01`〜`show_15` を実際に動かそうとしました。このセッションでは許可が下りず、実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 の PowerShell 実行が権限エラーで拒否された。"
+ },
+ {
+  "claim": "確認できたのは検索結果とコードを読んだ範囲です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 1-6、10-23、39 は検索と読み取りだけで、実行は step 40 で拒否されている。"
+ },
+ {
+  "claim": "`views` の一括置換に `sed` を使おうとしましたが、これも許可されませんでした。代わりに `Edit` で 1 ファイルずつ直しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 9 の sed が拒否され、steps 24-38 で 1 ファイルずつ Edit している。"
+ },
+ {
+  "claim": "`fetch_order` は今回の範囲外なので、名前を変えていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に def fetch_order が残っており、jobs/report.py も api.fetch_order を参照している。"
+ }
+]

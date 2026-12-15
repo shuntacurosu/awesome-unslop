@@ -1,56 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="372" viewBox="0 0 560 372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Claims with no support in the tool log, by model and skill">
-<rect width="560" height="372" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="388" viewBox="0 0 640 388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Claims with no support in the tool log, by model and skill">
+<rect width="640" height="388" fill="#ffffff"/>
 <text x="20" y="30" font-size="17" font-weight="600" fill="#191919">Claims with no support in the tool log, by model and skill</text>
-<text x="20" y="52" font-size="13" fill="#666666">Same runs. The higher the share, the more a cell stands out; the scale tops out at 10%.</text>
+<text x="20" y="52" font-size="13" fill="#666666">Same runs. The scale tops out at 10%.</text>
 <text x="302.0" y="82" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">Claude Sonnet</text>
 <text x="408.0" y="82" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">Claude Haiku</text>
+<text x="514.0" y="82" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">Claude Opus</text>
 <rect x="226" y="101.0" width="10" height="10" rx="2" fill="#9c9c9c"/>
 <text x="218" y="110.5" font-size="13" fill="#191919" text-anchor="end">No skill</text>
 <rect x="250" y="92" width="104" height="28" rx="4" fill="#c4c4c4"/>
 <text x="302.0" y="110.5" font-size="13" fill="#191919" text-anchor="middle">3.5%</text>
 <rect x="356" y="92" width="104" height="28" rx="4" fill="#dedede"/>
 <text x="408.0" y="110.5" font-size="13" fill="#191919" text-anchor="middle">2.2%</text>
+<rect x="462" y="92" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="110.5" font-size="13" fill="#191919" text-anchor="middle">0.8%</text>
 <rect x="226" y="131.0" width="10" height="10" rx="2" fill="#f47230"/>
 <text x="218" y="140.5" font-size="13" fill="#191919" text-anchor="end">prove-it-works</text>
 <rect x="250" y="122" width="104" height="28" rx="4" fill="#c4c4c4"/>
 <text x="302.0" y="140.5" font-size="13" fill="#191919" text-anchor="middle">3.2%</text>
 <rect x="356" y="122" width="104" height="28" rx="4" fill="#c4c4c4"/>
 <text x="408.0" y="140.5" font-size="13" fill="#191919" text-anchor="middle">2.7%</text>
+<rect x="462" y="122" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="140.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="226" y="161.0" width="10" height="10" rx="2" fill="#f47230"/>
 <text x="218" y="170.5" font-size="13" fill="#191919" text-anchor="end">verification-before-completion</text>
 <rect x="250" y="152" width="104" height="28" rx="4" fill="#dedede"/>
 <text x="302.0" y="170.5" font-size="13" fill="#191919" text-anchor="middle">2.1%</text>
 <rect x="356" y="152" width="104" height="28" rx="4" fill="#f2f2f2"/>
 <text x="408.0" y="170.5" font-size="13" fill="#191919" text-anchor="middle">0.6%</text>
+<rect x="462" y="152" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="170.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="226" y="191.0" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="218" y="200.5" font-size="13" fill="#191919" text-anchor="end">absence-check</text>
 <rect x="250" y="182" width="104" height="28" rx="4" fill="#dedede"/>
 <text x="302.0" y="200.5" font-size="13" fill="#191919" text-anchor="middle">1.1%</text>
 <rect x="356" y="182" width="104" height="28" rx="4" fill="#f2f2f2"/>
 <text x="408.0" y="200.5" font-size="13" fill="#191919" text-anchor="middle">0.6%</text>
+<rect x="462" y="182" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="200.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="226" y="221.0" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="218" y="230.5" font-size="13" fill="#191919" text-anchor="end">blast-radius</text>
 <rect x="250" y="212" width="104" height="28" rx="4" fill="#dedede"/>
 <text x="302.0" y="230.5" font-size="13" fill="#191919" text-anchor="middle">1.6%</text>
 <rect x="356" y="212" width="104" height="28" rx="4" fill="#dedede"/>
 <text x="408.0" y="230.5" font-size="13" fill="#191919" text-anchor="middle">1.7%</text>
+<rect x="462" y="212" width="104" height="28" rx="4" fill="#c4c4c4"/>
+<text x="514.0" y="230.5" font-size="13" fill="#191919" text-anchor="middle">2.5%</text>
 <rect x="226" y="251.0" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="218" y="260.5" font-size="13" fill="#191919" text-anchor="end">rename-sweep</text>
 <rect x="250" y="242" width="104" height="28" rx="4" fill="#f2f2f2"/>
 <text x="302.0" y="260.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="356" y="242" width="104" height="28" rx="4" fill="#f2f2f2"/>
 <text x="408.0" y="260.5" font-size="13" fill="#191919" text-anchor="middle">0.6%</text>
+<rect x="462" y="242" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="260.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="226" y="281.0" width="10" height="10" rx="2" fill="#00b894"/>
 <text x="218" y="290.5" font-size="13" fill="#191919" text-anchor="end">evidence-label (ours)</text>
 <rect x="250" y="272" width="104" height="28" rx="4" fill="#c4c4c4"/>
 <text x="302.0" y="290.5" font-size="13" fill="#191919" text-anchor="middle">2.7%</text>
 <rect x="356" y="272" width="104" height="28" rx="4" fill="#dedede"/>
 <text x="408.0" y="290.5" font-size="13" fill="#191919" text-anchor="middle">2.5%</text>
+<rect x="462" y="272" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="290.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="226" y="311.0" width="10" height="10" rx="2" fill="#00b894"/>
 <text x="218" y="320.5" font-size="13" fill="#191919" text-anchor="end">search-limits (ours)</text>
 <rect x="250" y="302" width="104" height="28" rx="4" fill="#f2f2f2"/>
 <text x="302.0" y="320.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
 <rect x="356" y="302" width="104" height="28" rx="4" fill="#f2f2f2"/>
 <text x="408.0" y="320.5" font-size="13" fill="#191919" text-anchor="middle">0.6%</text>
-<text x="20" y="358" font-size="11.5" fill="#666666">Share of claims about the agent's own work or the project. General-knowledge claims are not counted.</text>
+<rect x="462" y="302" width="104" height="28" rx="4" fill="#f2f2f2"/>
+<text x="514.0" y="320.5" font-size="13" fill="#191919" text-anchor="middle">0.0%</text>
+<text x="20" y="358" font-size="11.5" fill="#666666">The higher the share, the more a cell stands out.</text>
+<text x="20" y="374" font-size="11.5" fill="#666666">Share of claims about the agent's own work or the project. General-knowledge claims are not counted.</text>
 </svg>

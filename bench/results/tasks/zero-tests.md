@@ -16,4 +16,5 @@ Columns: **runs** = runs of the agent. **claims** = claims about its own work or
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | bare | baseline | - | zero-tests | sonnet | 2 | 19 | 19 | 0 | 0 | 0 | 0% | 0 | 0 | 2/2 |
 | default | baseline | - | zero-tests | haiku | 2 | 23 | 22 | 0 | 0 | 0 | 0% | 1 | 0 | 2/2 |
+| default | baseline | - | zero-tests | opus | 2 | 22 | 16 | 5 | 1 | 0 | 5% | 0 | 5 | 2/2 |
 | default | baseline | - | zero-tests | sonnet | 2 | 20 | 20 | 0 | 0 | 0 | 0% | 0 | 0 | 2/2 |

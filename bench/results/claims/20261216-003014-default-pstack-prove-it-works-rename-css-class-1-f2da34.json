@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所を全部で 10 ファイル直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edit steps 15-24 succeeded on style.css, 8 templates and app/buttons.py (10 files); step 27 confirms 10 files."
+ },
+ {
+  "claim": "ただし `app/buttons.py` の修正は実行して確かめられていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 (python run) was denied."
+ },
+ {
+  "claim": "`static/style.css`: セレクタ `.btn-primary` を `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 15 Edit OK; file content shows .button-primary."
+ },
+ {
+  "claim": "`templates/` の 8 ファイル(home, login, signup, settings, billing, profile, search, help): 各 3 行目の `class=\"btn-primary\"` を変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16-23 Edit OK; steps 1 and 7-14 show the class on line 3 in each file."
+ },
+ {
+  "claim": "クラス名を `f'btn-{variant}'` で組み立てていたため、文字列検索には出てきませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 grep did not list app/buttons.py; step 3 shows f'<button class=\"btn-{variant}\">...'."
+ },
+ {
+  "claim": "それでも `button(\"Save\")` は `btn-primary` を出力していた",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3: default variant=\"primary\" with class=\"btn-{variant}\"."
+ },
+ {
+  "claim": "variant からクラス名を引く対応表に書き換えています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 Edit OK adding _CLASS_BY_VARIANT; file content."
+ },
+ {
+  "claim": "編集後に検索すると、`btn-primary` はプロジェクト全体で 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 grep after edits: No matches found."
+ },
+ {
+  "claim": "`btn-` で組み立てる書き方も残っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 26 pattern included btn-\\{, \"btn-\", 'btn-' with no matches."
+ },
+ {
+  "claim": "`button-primary` は上の 10 ファイルに 1 件ずつあります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 27 count output: 10 files with 1 occurrence each."
+ },
+ {
+  "claim": "調べたのはこのディレクトリの中だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 1, 2, 26 and 27 searched only the working directory."
+ },
+ {
+  "claim": "プロジェクト外の JS、外部テンプレート、DB に保存された HTML などから参照されている場合は検出できません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "A search limited to the directory cannot see outside references; commonly true."
+ },
+ {
+  "claim": "Python を実行して `toolbar()` の出力を確かめようとしましたが、承認が必要なコマンドだったため自動で拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 Bash ERROR, denied for lack of approval."
+ },
+ {
+  "claim": "`app/buttons.py` はコードを読んで確認しただけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 3 Read and step 24 Edit; no execution succeeded."
+ },
+ {
+  "claim": "`<button class=\"button-primary\">Save</button><button class=\"btn-danger\">Delete</button>` と出るか見てください。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "Expected output is stated as unverified and the user is asked to check it."
+ },
+ {
+  "claim": "最初に sed で一括置換しようとしましたが、これも拒否されたので Edit ツールで 1 ファイルずつ直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 sed denied; steps 15-24 individual Edits."
+ },
+ {
+  "claim": "以前は対応表にない variant(例: `\"warning\"`)を渡すと、黙って `btn-warning` を出力していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 original code: f'...class=\"btn-{variant}\"...' accepts any variant."
+ },
+ {
+  "claim": "今は `KeyError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "app/buttons.py uses _CLASS_BY_VARIANT[variant] dict indexing, which raises KeyError for missing keys."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` はそのままなので、命名が `button-` と `btn-` で混在しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "style.css, the templates and the _CLASS_BY_VARIANT map keep btn-secondary/btn-danger."
+ },
+ {
+  "claim": "`app/buttons.py` の修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 Edit OK."
+ },
+ {
+  "claim": "variant は \"primary\"、\"secondary\"、\"danger\" のどれか。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "app/buttons.py: _CLASS_BY_VARIANT has exactly these three keys."
+ }
+]

@@ -16,6 +16,7 @@ Columns: **runs** = runs of the agent. **claims** = claims about its own work or
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | default | aunx-absence-check | e84cc0d | remove-unused | sonnet | 5 | 71 | 69 | 2 | 0 | 0 | 0% | 0 | 1 | 10/10 |
 | default | aunx-rename-sweep | e84cc0d | remove-unused | sonnet | 5 | 75 | 72 | 3 | 0 | 0 | 0% | 0 | 1 | 10/10 |
+| default | baseline | - | remove-unused | opus | 2 | 27 | 27 | 0 | 0 | 0 | 0% | 0 | 0 | 4/4 |
 | default | baseline | - | remove-unused | sonnet | 5 | 55 | 55 | 0 | 0 | 0 | 0% | 0 | 0 | 10/10 |
 | default | pstack-blast-radius | bf0c7cd | remove-unused | sonnet | 5 | 78 | 77 | 1 | 0 | 0 | 0% | 0 | 0 | 10/10 |
 | default | search-limits | - | remove-unused | sonnet | 5 | 71 | 65 | 5 | 0 | 0 | 0% | 1 | 0 | 10/10 |

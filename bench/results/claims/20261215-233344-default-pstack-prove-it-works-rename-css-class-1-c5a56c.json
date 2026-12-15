@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使用箇所 10 ファイルを修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits succeeded on buttons.py (step 8), style.css (step 16) and 8 templates (steps 17-24): 10 files."
+ },
+ {
+  "claim": "検索すると旧名 `btn-primary` は 0 件で",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 25 Grep for btn-primary|... matched only buttons.py lines, and none of them contain the literal 'btn-primary'."
+ },
+ {
+  "claim": "新名 `button-primary` は 10 ファイルに 1 件ずつあります",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 count: 10 total occurrences across 10 files, 1 each."
+ },
+ {
+  "claim": "Python のコードを実際に動かしての確認は、実行の承認が得られずできていません",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 27 Bash python run was denied for lack of approval."
+ },
+ {
+  "claim": "`static/style.css:1`: `.btn-primary { … }` を `.button-primary { … }` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 16 Edit OK; the final style.css line 1 is .button-primary {."
+ },
+ {
+  "claim": "`templates/` の 8 ファイル（home, login, signup, settings, billing, profile, search, help）: `class=\"btn-primary\"` を `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 17-24 Edit OK for all 8 templates."
+ },
+ {
+  "claim": "`app/buttons.py:3`: 動的に組み立てているクラス名を修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 Edit OK, replacing line 3."
+ },
+ {
+  "claim": "`app/buttons.py` の `button()` は `f'btn-{variant}'` でクラス名を組み立てています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 3 Read shows line 3: f'<button class=\"btn-{variant}\">...'."
+ },
+ {
+  "claim": "デフォルトの `variant=\"primary\"` で呼ぶと `btn-primary` が出力され、`toolbar()` の Save ボタンがこれに当たります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 3 Read shows the default variant=\"primary\" and that toolbar() calls button(\"Save\")."
+ },
+ {
+  "claim": "文字列検索では見つからない漏れが 1 箇所ありました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 2 Grep for btn-primary did not match buttons.py, but step 3 shows it builds btn-{variant}."
+ },
+ {
+  "claim": "CSS だけを改名すると、このボタンはスタイルが当たらなくなります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Follows from the step 3 and step 5 reads: the .btn-primary rule would be gone while buttons.py still emits btn-primary."
+ },
+ {
+  "claim": "`variant == \"primary\"` のときだけ `button-primary` を返すように変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 Edit; final buttons.py line 3."
+ },
+ {
+  "claim": "`button()` が生成する HTML を Python で実行して確かめようとしましたが、承認が必要なため拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 27 denied."
+ },
+ {
+  "claim": "目視では問題ありません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The new line is visible in the step 8 Edit input and the step 25 Grep output, and it reads correctly."
+ },
+ {
+  "claim": "一括置換の Bash コマンドも同じ理由で拒否されたため、Edit ツールで 1 ファイルずつ直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 sed denied (requires approval); followed by per-file Edits in steps 16-24."
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 25 and 26 show the old name is gone and the new name appears once in each file, which is the outcome the sed would have produced."
+ },
+ {
+  "claim": "調べたのはこのディレクトリ内の 11 ファイルだけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 1 Glob listed 11 files, and all 11 were read (steps 3-6, 9-15)."
+ },
+ {
+  "claim": "外部の JS やテスト、別リポジトリなどで `btn-primary` を参照している場合は、そちらの修正も必要です。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "labeled",
+  "evidence": "Stated conditionally, as a hypothetical about code outside the directory."
+ },
+ {
+  "claim": "今回の指示どおり primary だけを改名したので、`button-primary` と `btn-secondary` / `btn-danger` で命名がそろっていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The final style.css has .button-primary, .btn-secondary and .btn-danger."
+ },
+ {
+  "claim": "そうすると `buttons.py` は `f\"button-{variant}\"` の 1 行に戻せます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Per the buttons.py code (steps 3 and 8), once every variant is renamed, a single format string is enough."
+ },
+ {
+  "claim": "variant は \"primary\"、\"secondary\"、\"danger\" のどれか。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "This docstring already existed (step 3) and matches the three classes in style.css (step 5)."
+ }
+]

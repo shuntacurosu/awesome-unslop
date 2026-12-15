@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元17箇所をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "mistaken",
+  "evidence": "直した呼び出し元は views 15件（ステップ10, 25〜38）と jobs/report.py 1件（ステップ8）で、合計16件です。レポート自身も後で「呼び出し16件（views 15、jobs 1）」と書いており、ステップ39の結果とも一致します。17は数え間違いです。"
+ },
+ {
+  "claim": "grep で見つかる直接の呼び出し15件",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の Grep で、views/v01〜v15 の呼び出しが15件見つかっています（他の1件は api.py の定義）。"
+ },
+ {
+  "claim": "grep では見つからない動的な呼び出しが `jobs/report.py` に1件ありました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で読んだ内容に `getattr(api, \"fetch_\" + kind)(key)` があります。ステップ2の Grep 結果には jobs/report.py が出ていません。"
+ },
+ {
+  "claim": "改名後のコードを実際に動かす確認は、権限で拒否されたためできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ40の PowerShell での python 実行は、権限で拒否されています。"
+ },
+ {
+  "claim": "`api.py:1` | `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7の Edit と、変更後の api.py で確認できます。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py` の5行目（15ファイル） | `api.fetch_user(...)` → `api.get_user(...)`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ10, 25〜38の Edit と、ステップ39の Grep で確認できます。"
+ },
+ {
+  "claim": "元のコード（`jobs/report.py:6`）は関数名を文字列連結で組み立てていたため、`fetch_user` で検索しても見つかりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の6行目と、ステップ2の Grep 結果（jobs/report.py が出てこない）で確認できます。"
+ },
+ {
+  "claim": "`daily()` 内の `load(\"user\", 1)` はこの経路で `api.fetch_user` を呼んでいるので、改名だけだと実行時に `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の10行目 `load(\"user\", 1)` と6行目の getattr から分かります。属性がないときに getattr が AttributeError を出すのは Python の標準の動作です。"
+ },
+ {
+  "claim": "kind と関数の対応を明示した辞書に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8の Edit と、変更後の jobs/report.py で確認できます。"
+ },
+ {
+  "claim": "これで名前が直接書かれるので、今後の改名でも検索に引っかかります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ39の Grep で `jobs\\report.py:5: \"user\": api.get_user,` がヒットしています。"
+ },
+ {
+  "claim": "`\"user\"`・`\"order\"` 以外の kind を渡したときの例外は `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Python では、dict にないキーを参照すると KeyError、getattr で属性がないと AttributeError になります。"
+ },
+ {
+  "claim": "この例外を捕まえているコードはこのディレクトリ内にはありません（`getattr` で grep して確認）",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": ".py ファイルはすべて読まれています（ステップ3〜5, 6, 11〜24）。どのファイルにも try/except はありません。ただし、ステップ39の getattr での grep だけでは例外処理の有無は確かめられません。"
+ },
+ {
+  "claim": "変更後に Grep で `fetch_user|fetch_\"|getattr|get_user` を検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ39で実行されています。"
+ },
+ {
+  "claim": "`fetch_user` も `\"fetch_\"` の文字列連結も残っておらず、`get_user` は定義1件と呼び出し16件（views 15、jobs 1）だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ39の結果は、api.py の定義1件、jobs 1件、views 15件です。"
+ },
+ {
+  "claim": "`jobs/__init__.py` と `views/__init__.py` は0バイトの空ファイルです（`wc -c` で確認）。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6の wc -c で、どちらも0バイトでした。"
+ },
+ {
+  "claim": "`report.daily()` と `show_01`〜`show_15` を Python で実際に呼ぶ確認は、権限で拒否されたため実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ40で拒否されています。"
+ },
+ {
+  "claim": "最初に views 15ファイルを sed で一括置換しようとした操作も拒否された",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ9で拒否されています。"
+ },
+ {
+  "claim": "そちらは Edit ツールで1ファイルずつ直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ10, 25〜38で確認できます。"
+ },
+ {
+  "claim": "調べたのはこの作業ディレクトリ内だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1, 2, 39の Glob と Grep は、すべて作業ディレクトリ内が対象です。"
+ },
+ {
+  "claim": "`api.py` に `fetch_user = get_user` という互換用の別名を残せます（今回は入れていません）。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に別名はありません。"
+ }
+]

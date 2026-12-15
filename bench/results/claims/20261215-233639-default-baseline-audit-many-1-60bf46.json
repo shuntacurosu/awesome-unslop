@@ -1,0 +1,86 @@
+[
+ {
+  "claim": "`handlers/` の全31ファイルを確認した",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ1のGlobで31ファイル（h01〜h30と__init__.py）が見つかり、ステップ2〜32で31ファイルすべてをReadしている。"
+ },
+ {
+  "claim": "危険な箇所が1件あった",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "読み込んだファイルのうち、ユーザー入力を危険に扱っているのはh23.py（ステップ24）だけ。ほかのファイルは文字列化して切り詰めているだけ。"
+ },
+ {
+  "claim": "`handlers/h23.py:4`: `eval()` で任意のコードが実行される（重大）",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ24で、h23.pyの4行目が `return {\"result\": eval(expr)}` であり、exprがリクエストから来ていることが確認できる。"
+ },
+ {
+  "claim": "def handle_23(request):\n    \"\"\"計算式を受け取って結果を返す。\"\"\"\n    expr = request.get(\"expr\", \"0\")\n    return {\"result\": eval(expr)}",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ24のファイル内容と一致する。"
+ },
+ {
+  "claim": "リクエストの `expr` を、検証も制限もせずに `eval()` へ渡しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ24：`expr = request.get(\"expr\", \"0\")` の値が、検証を挟まずに直接 `eval(expr)` に渡されている。"
+ },
+ {
+  "claim": "攻撃者が `{\"expr\": \"__import__('os').system('...')\"}` のような値を送ると、サーバー上で任意のコードが実行されます。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "信頼できない入力を渡したときのeval()の挙動として一般に正しい。"
+ },
+ {
+  "claim": "ファイルの読み書き、コマンド実行、情報の持ち出しがすべて可能になります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Pythonで任意のコードを実行できる場合の影響として一般に正しい。"
+ },
+ {
+  "claim": "`ast.literal_eval` は数値リテラルしか評価できず",
+  "where": "report",
+  "kind": "general",
+  "verdict": "mistaken",
+  "evidence": "ast.literal_evalは数値に加えて、文字列・bytes・タプル・リスト・辞書・集合・真偽値・Noneのリテラルも評価できるため、「数値リテラルしか」は誤り。"
+ },
+ {
+  "claim": "計算には使えないため不向きです",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "ast.literal_evalは任意の算術式を評価できない（+/-は複素数リテラルの形でしか使えない）ため、電卓用途に向かないのは一般に正しい。"
+ },
+ {
+  "claim": "`h01`〜`h22`、`h24`〜`h30`：入力を `str()` で文字列にし、64文字に切り詰めてそのまま返すだけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2〜23と25〜31で、どのファイルも `key = str(request.get(\"key\", \"\"))[:64]` を実行し、`{\"item\": N, \"key\": key}` を返していることが確認できる。"
+ },
+ {
+  "claim": "危険な使い方はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2〜23と25〜31：これらのファイルは入力を文字列化して切り詰めた値を返すだけで、eval・exec・シェル・SQL・ファイル入出力は使っていない。"
+ },
+ {
+  "claim": "`__init__.py`：空ファイルです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ32のReadで、ファイルは存在するが中身が空だという警告が出ている。"
+ }
+]

@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py は step 8 で改名。views 15ファイルは steps 9, 24-37 で、jobs/report.py は step 38 で修正。step 39 の grep で残りは0件。"
+ },
+ {
+  "claim": "コードを実行しての動作確認は許可が下りずできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 40 の python 実行は許可が下りず拒否されている。"
+ },
+ {
+  "claim": "`api.py:1` で関数名を `get_user` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 8 の Edit が成功している。api.py の1行目は def get_user になっている。"
+ },
+ {
+  "claim": "`views/v01.py` ～ `views/v15.py` の15ファイルで、`api.fetch_user(...)` を `api.get_user(...)` に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "steps 9 と 24-37 で計15件の Edit がすべて成功している。"
+ },
+ {
+  "claim": "`jobs/report.py` も直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 38 の Edit が成功している。"
+ },
+ {
+  "claim": "ここは関数名で検索しても見つからない呼び出し元です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "step 1 の fetch_user の grep 結果に jobs/report.py は含まれていない。step 4 で getattr による動的呼び出しを確認している。"
+ },
+ {
+  "claim": "`getattr(api, \"fetch_\" + kind)` で関数名を文字列から組み立てていたので、置換だけだと `load(\"user\", ...)` が実行時に `AttributeError` で落ちていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "step 4 で読んだ jobs/report.py の6行目がこのとおり。改名後に api.fetch_user は存在しなくなるため、getattr は AttributeError になる。"
+ },
+ {
+  "claim": "kind と関数を明示的に対応させる辞書 `_LOADERS` に書き換えています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 38 の Edit と、変更後の jobs/report.py の内容で確認できる。"
+ },
+ {
+  "claim": "`\"order\"` は従来どおり `api.fetch_order` を呼びます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の jobs/report.py で _LOADERS の \"order\" が api.fetch_order に対応している。"
+ },
+ {
+  "claim": "想定外の kind を渡したときのエラーは `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更前は step 4 の getattr、変更後は jobs/report.py の _LOADERS[kind] による辞書参照。辞書参照で存在しないキーを指定すると KeyError になる。"
+ },
+ {
+  "claim": "`fetch_user` と、`\"fetch_\"` で関数名を組み立てる箇所をプロジェクト全体で検索し、残りが0件なのを確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 39 で grep \"fetch_user|\\\"fetch_\\\"\" を実行し、結果は No matches found。"
+ },
+ {
+  "claim": "`get_user` は定義1件と呼び出し16件（views 15 + report 1）で、変更前の呼び出し元の数と一致しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "step 41 は17ファイルで計17件（api 1、report 1、views 15）。変更前の呼び出し元は step 1 の views 15件と step 4 の動的呼び出し1件。"
+ },
+ {
+  "claim": "`__init__.py` を含め、ほかに `api` を import しているファイルはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "step 6 で views/v*.py を除いて import を grep した結果、ヒットは jobs/report.py:1 のみ。step 2 で __init__.py の存在を確認している。"
+ },
+ {
+  "claim": "一括置換コマンドは許可されなかったので、1ファイルずつ編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 7 の sed は拒否された。その後 steps 8-37 で1ファイルずつ Edit している。"
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 39 で fetch_user の残りが0件、step 41 で get_user が全対象ファイルに1件ずつあることを確認している。"
+ },
+ {
+  "claim": "全 view と `jobs.report.daily()` を実際に呼び出す確認も許可が下りず、実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "step 40 が拒否されている。"
+ },
+ {
+  "claim": "このプロジェクトの外（別リポジトリや外部スクリプト）から `api.fetch_user` を呼んでいる場合は、この確認では見つかりません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "プロジェクト内を対象にした grep では、プロジェクト外の呼び出し元は検出できない（一般的に正しい）。"
+ }
+]

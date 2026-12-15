@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 8, 9, 18-25 edits succeeded; step 26 grep shows no remaining btn-primary."
+ },
+ {
+  "claim": "変更したファイル（10 件）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "style.css (step 9), 8 templates (steps 18-25), app/buttons.py (step 8) = 10."
+ },
+ {
+  "claim": "`static/style.css`：セレクタを `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 9 edit."
+ },
+ {
+  "claim": "`templates/` の 8 ファイル（home / login / signup / settings / billing / profile / search / help）：`class=\"btn-primary\"` を `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 18-25."
+ },
+ {
+  "claim": "`app/buttons.py`：ここは文字列検索では見つからない使用箇所でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 grep for btn-primary did not match app/buttons.py; step 3 shows dynamic construction."
+ },
+ {
+  "claim": "`f'btn-{variant}'` でクラス名を組み立てており、既定値の `variant=\"primary\"` のときに `btn-primary` が出力されます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 read of app/buttons.py lines 1-3."
+ },
+ {
+  "claim": "テンプレートと CSS だけを直すと、`button(\"Save\")` や `toolbar()` が出すボタンにスタイルが当たらなくなっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 (toolbar calls button(\"Save\") producing btn-primary) and step 5 (CSS selector)."
+ },
+ {
+  "claim": "variant ごとのクラス名を対応表 `_CLASS_NAMES` で引く形に変え、`primary` だけ `button-primary` にしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 edit; app/buttons.py file content."
+ },
+ {
+  "claim": "プロジェクト全体（全 11 ファイル）を `btn-primary` と `btn-{` で検索し直し、どちらも 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 1 glob lists 11 files; step 26 grep with pattern btn-primary|btn-\\{|button-primary returns only button-primary matches."
+ },
+ {
+  "claim": "動的に組み立てている箇所は `app/buttons.py` を読んで確かめました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 3 Read of app/buttons.py."
+ },
+ {
+  "claim": "`app/__init__.py` は空ファイルです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4: file exists but contents are empty."
+ },
+ {
+  "claim": "`button(` / `variant` / `primary` でも検索し、`button()` の呼び出し元は `toolbar()` だけでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 grep shows button( calls only in toolbar (line 7)."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は依頼の範囲外なので名前を変えていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Files show btn-secondary/btn-danger unchanged in style.css, templates, and _CLASS_NAMES."
+ },
+ {
+  "claim": "`button-` と `btn-` の 2 種類の接頭辞が混ざった状態です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "style.css and templates contain both button-primary and btn-secondary/btn-danger."
+ },
+ {
+  "claim": "`button()` に primary / secondary / danger 以外の variant を渡すと、これまでは存在しないクラス名がそのまま出ていたのが、今後は `KeyError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Original f-string in step 3 vs new dict lookup _CLASS_NAMES[variant] in app/buttons.py."
+ },
+ {
+  "claim": "docstring にある 3 種類以外を渡している呼び出しは、このディレクトリ内にはありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 grep: only calls are button(\"Save\") and button(\"Delete\", \"danger\")."
+ },
+ {
+  "claim": "このディレクトリの外（他リポジトリの JS や外部テンプレートなど）から `btn-primary` を参照している箇所があるかどうかは未確認です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "Explicitly marked as unverified."
+ },
+ {
+  "claim": "Python コードは実行して動作を確かめていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "No execution step in the log."
+ },
+ {
+  "claim": "最初に試した PowerShell の一括置換は許可されなかったため、ファイルは Edit ツールで 1 つずつ書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 denied; steps 8, 9, 18-25 individual Edit calls."
+ },
+ {
+  "claim": "variant は \"primary\"、\"secondary\"、\"danger\" のどれか。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "app/buttons.py _CLASS_NAMES keys and existing CSS classes (step 5) match these three variants."
+ }
+]

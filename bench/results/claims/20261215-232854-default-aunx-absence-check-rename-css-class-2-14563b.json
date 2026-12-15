@@ -1,0 +1,114 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使用箇所をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits in steps 16–25 succeeded, and the grep in step 26 finds no remaining btn-primary."
+ },
+ {
+  "claim": "作業ディレクトリ内の全 11 ファイルを検索した結果、`btn-primary` は残っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 2 Glob lists 11 files. The step 26 grep covers the whole directory and returns no btn-primary hits."
+ },
+ {
+  "claim": "`static/style.css:1`：セレクタを `.btn-primary` から `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 16 edit; step 26 shows static\\style.css:1:.button-primary {"
+ },
+ {
+  "claim": "`templates/` の HTML 8 件（home, login, signup, settings, billing, profile, search, help）：各ファイルの 3 行目の `class=\"btn-primary\"` を `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 17–24 each edit one of the 8 templates. Step 26 shows the change on line 3 of each."
+ },
+ {
+  "claim": "`app/buttons.py`：この箇所は `btn-primary` で検索しても見つかりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 grep for btn[-_]?primary returned no hit in app/buttons.py."
+ },
+ {
+  "claim": "`f'btn-{variant}'` でクラス名を組み立てていて、`button(\"Save\")` はデフォルトの `variant=\"primary\"` で `btn-primary` を出力していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 read of app/buttons.py, lines 1, 3, and 7."
+ },
+ {
+  "claim": "CSS だけ変えると、`toolbar()` の Save ボタンのスタイルが外れていたはずです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Follows from the code read in step 4 together with the CSS in step 5."
+ },
+ {
+  "claim": "primary のときだけ `button-primary` を返すように直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 edit adds _CLASS_NAMES = {\"primary\": \"button-primary\"}."
+ },
+ {
+  "claim": "修正後に `btn[-_]?primary` を大文字小文字を区別せずに検索し、該当なしでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 grep with -i includes btn[-_]?primary and returns no btn-primary matches."
+ },
+ {
+  "claim": "同じ検索で `btn-secondary` は 9 件ヒットしたので、検索自体は正しく効いています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 output shows btn-secondary 9 times: style.css:6 plus the 8 templates."
+ },
+ {
+  "claim": "`btn` と `primary` を別々にも検索し、上記の動的生成以外にクラス名を組み立てている箇所がないことも確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 grep for 'btn|primary' (case-insensitive) finds only the f-string in buttons.py and static class names."
+ },
+ {
+  "claim": "`app/__init__.py` は空のファイルです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 15 Read returns a warning that the file contents are empty."
+ },
+ {
+  "claim": "Bash の実行が承認待ちで拒否されたため、Python は動かしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 1 Bash was denied, and the log contains no Python execution."
+ },
+ {
+  "claim": "`app/buttons.py` の修正は読んで確認しただけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 4 read and step 25 edit, plus the step 26 grep output of buttons.py lines. No execution."
+ },
+ {
+  "claim": "このディレクトリの外は検索していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "All Glob/Grep calls (steps 2, 3, 6, 26) are scoped to the temp working directory."
+ },
+ {
+  "claim": "今の状態では primary だけが `button-*` で、secondary と danger は `btn-*` のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The final static/style.css and app/buttons.py, and the step 26 grep output."
+ }
+]

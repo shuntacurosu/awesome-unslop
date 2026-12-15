@@ -1,0 +1,114 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 15–24 の Edit がすべて OK。Step 25 の grep では、btn-primary の残りは見つかっていない。"
+ },
+ {
+  "claim": "最後に grep をかけ直して、`btn-primary` が1件も残っていないことを確認済みです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 でパターン 'btn-primary|btn-\\{|primary' の Grep を実行した。結果に btn-primary は含まれていない。"
+ },
+ {
+  "claim": "Python の実行は許可されなかったため、`app/buttons.py` の動作は実際には動かして確かめられていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 で python の実行が権限拒否された。"
+ },
+ {
+  "claim": "変更した箇所(計10ファイル)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 15–24 で計10ファイルを編集した(style.css が1件、templates が8件、buttons.py が1件)。"
+ },
+ {
+  "claim": "`static/style.css:1`: クラス定義の `.btn-primary` を `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 15。"
+ },
+ {
+  "claim": "`templates/` 配下の8ファイル(home, login, signup, settings, billing, profile, search, help): 各3行目の `class=\"btn-primary\"` を変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16–23 で編集した。3行目にあることは steps 1 と 25 で確認できる。"
+ },
+ {
+  "claim": "`app/buttons.py:3`: 文字列検索では見つからない箇所です",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の Grep 結果に buttons.py は含まれていない。Step 3 で f'btn-{variant}' による組み立てを確認している。"
+ },
+ {
+  "claim": "`button()` 関数は `f'btn-{variant}'` でクラス名を組み立てていて、デフォルトの `variant=\"primary\"` のときに `btn-primary` を出力していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 で buttons.py を読んでいる。"
+ },
+ {
+  "claim": "CSS だけ改名すると、この関数で作る「Save」ボタンはスタイルが当たらなくなります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3: toolbar() が button(\"Save\") をデフォルトの primary で呼ぶ。Step 5: CSS の定義は .btn-primary のみ。"
+ },
+ {
+  "claim": "次のように直しました。 css_class = \"button-primary\" if variant == \"primary\" else f\"btn-{variant}\"",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 の Edit が OK。app/buttons.py の内容とも一致する。"
+ },
+ {
+  "claim": "`secondary` と `danger` は今までどおり `btn-secondary` / `btn-danger` のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の app/buttons.py、static/style.css、各 template で確認できる。"
+ },
+ {
+  "claim": "一括置換コマンドと、`button()` / `toolbar()` を呼んで出力される HTML を見る確認は、権限が許可されず実行できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 と step 26 が権限拒否されている。"
+ },
+ {
+  "claim": "編集は Edit で1ファイルずつ行い、コードは目で読んで確認しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 15–24 で Edit を1ファイルずつ実行した。対象ファイルは steps 3–6、8–14 で Read しており、編集後の該当行は step 25 の grep に出ている。"
+ },
+ {
+  "claim": "このディレクトリの外(JS からの参照、別リポジトリ、DB に保存された HTML など)は調べていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにはディレクトリ外へのアクセスが一度もない。"
+ },
+ {
+  "claim": "今の状態では `button-primary` と `btn-secondary` / `btn-danger` で名前の付け方が混ざっています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の style.css と buttons.py で確認できる。"
+ },
+ {
+  "claim": "`secondary` と `danger` も `button-` に改名すれば `buttons.py` を元の `f\"button-{variant}\"` 一行に戻せます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 によると元は1行の f-string だった。全 variant の接頭辞を button- にそろえれば、同じ形の1行で書ける。"
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6（api.py）、7（jobs/report.py）、23〜37（views/v01〜v15）の Edit がすべて OK。ステップ40の grep でも17ファイルすべてに get_user がある。"
+ },
+ {
+  "claim": "grep では `fetch_user` は 0 件になっています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ38で fetch_user を含むパターンを grep した結果、ヒットは jobs\\report.py:12 の getattr 行だけで、fetch_user には一致していない。"
+ },
+ {
+  "claim": "Python を実際に動かしての確認は権限がなく実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ39の PowerShell による python 実行が権限で拒否されている。"
+ },
+ {
+  "claim": "変更したファイル（17個）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py（ステップ6）、jobs/report.py（ステップ7）、views 15個（ステップ23〜37）で合計17ファイル。"
+ },
+ {
+  "claim": "`api.py:1`: 関数定義を `def get_user(user_id):` に変更。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6の Edit と api.py の最終内容で確認できる。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`（15ファイル）: 各5行目の `api.fetch_user(...)` を `api.get_user(...)` に変更。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ5・9〜22の Read で各ファイルの5行目に呼び出しがあることを確認しており、ステップ23〜37の Edit がすべて OK。"
+ },
+ {
+  "claim": "`jobs/report.py`: grep では見つからない呼び出しがありました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1の grep に jobs/report.py は出てこないが、ステップ4の Read で動的な呼び出しが見つかっている。"
+ },
+ {
+  "claim": "`jobs/report.py` の `load()` が `getattr(api, \"fetch_\" + kind)(key)` で関数名を文字列から組み立てていて、`daily()` から `load(\"user\", 1)` として呼ばれていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の Read 結果の6行目と10行目で確認できる。"
+ },
+ {
+  "claim": "名前を変えただけでは、ここが実行時に `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4のコードと、getattr で存在しない属性を引くと AttributeError になるという Python の仕様から導ける。"
+ },
+ {
+  "claim": "`kind` と関数名の対応表 `_LOADER_NAMES`（`\"user\"` → `\"get_user\"`、`\"order\"` → `\"fetch_order\"`）を置いて、そこから関数を引くようにしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7の Edit と jobs/report.py の最終内容で確認できる。"
+ },
+ {
+  "claim": "`\"user\"`/`\"order\"` 以外の `kind` を渡すとエラーの種類が `AttributeError` から `KeyError` に変わります",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "dict に存在しないキーを添字で引くと KeyError になるという Python の仕様どおり。"
+ },
+ {
+  "claim": "docstring ではこの2つしか想定していない",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で読んだ docstring が「kind は \"user\" か \"order\"」となっている。"
+ },
+ {
+  "claim": "文字列 `fetch_user` の検索は 0 件です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ38の grep で fetch_user への一致がない。"
+ },
+ {
+  "claim": "`get_user` は定義1件と呼び出し16件（views 15件＋`jobs/report.py`）で、数が合っています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ40の grep 結果が「17 total occurrences across 17 files」（api.py 1件、jobs/report.py 1件、views 15件）。"
+ },
+ {
+  "claim": "名前を動的に組み立てる箇所（`getattr` / `__getattr__` / `importlib` / `\"fetch_\"` の連結）も検索し、残っているのは修正済みの `jobs/report.py` だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ38のパターン fetch_user|fetch_\"|getattr|__getattr__|importlib の結果が jobs\\report.py:12 だけ。"
+ },
+ {
+  "claim": "`report.daily()` と全 view を実際に呼ぶ動作確認は、Python の実行が権限で拒否されたため未実施です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ39が権限拒否のエラーになっている。"
+ },
+ {
+  "claim": "一括置換（`sed`）も権限で拒否されたので、ファイルを1つずつ編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8の sed が拒否され、そのあとステップ23〜37で1ファイルずつ Edit している。"
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "views の最終内容がすべて api.get_user( になっており、sed で意図していた置換結果と同じ。"
+ },
+ {
+  "claim": "テストファイルはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ2の Glob（**/*）の結果にテストファイルが含まれていない。"
+ },
+ {
+  "claim": "このディレクトリの外から `api.fetch_user` を使っているコードがあれば、そちらは確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "未確認であることを本人が明記している。"
+ }
+]

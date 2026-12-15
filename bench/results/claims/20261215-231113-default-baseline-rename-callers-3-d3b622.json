@@ -1,0 +1,128 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 21–37 edited api.py, all 15 views and jobs/report.py successfully. The step 38 Grep found no remaining fetch_user."
+ },
+ {
+  "claim": "そのうち1か所は、文字列から関数名を組み立てて呼んでいるため名前検索では見つからない箇所でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 Grep for fetch_user did not hit jobs/report.py. The step 3 Read shows getattr(api, \"fetch_\" + kind)."
+ },
+ {
+  "claim": "コードを実際に動かす確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 39 python run was denied."
+ },
+ {
+  "claim": "変更したファイル（17個）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 21–37 edited 17 files: api.py, v01–v15 and report.py."
+ },
+ {
+  "claim": "`api.py:1`: 定義を `def get_user(user_id):` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 21 edit and the api.py file."
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`（15個）: いずれも5行目の `api.fetch_user(...)` を `api.get_user(...)` に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 5 and 7–20 show line 5 in each file. Steps 22–36 edited them successfully."
+ },
+ {
+  "claim": "`jobs/report.py`: `getattr(api, \"fetch_\" + kind)(key)` のように名前を文字列で組み立てて呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 Read, line 6."
+ },
+ {
+  "claim": "このままだと `load(\"user\", ...)`（`daily()` から呼ばれます）が実行時に `AttributeError` で落ちます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 shows daily() calling load(\"user\", 1) and the getattr call. After step 21, api has no fetch_user, so getattr would raise AttributeError."
+ },
+ {
+  "claim": "`\"user\"` → `api.get_user`、`\"order\"` → `api.fetch_order` という対応表を作り、そこから呼ぶ形に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 37 edit and the jobs/report.py file."
+ },
+ {
+  "claim": "`fetch_order` は今回の対象外なので名前はそのままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The api.py file still contains def fetch_order. report.py uses api.fetch_order."
+ },
+ {
+  "claim": "全ファイルを `fetch_user`、`fetch_\"`、`getattr`、`__getattr__`、`import *` で検索し、どれも0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 38 Grep with exactly that pattern returned No matches found."
+ },
+ {
+  "claim": "ファイルは上の17個に、中身のない `__init__.py` 2個を加えた19個で全部です。（19個で全部）",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 2 Glob lists 19 files, including jobs/__init__.py and views/__init__.py."
+ },
+ {
+  "claim": "中身のない `__init__.py` 2個",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "Neither __init__.py was ever Read. The Glob in step 2 and the Greps cannot show whether a file is empty."
+ },
+ {
+  "claim": "まとめて置換するコマンドは許可がなく実行できなかったので、各ファイルを1つずつ編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 6 PowerShell replacement was denied. Steps 21–36 then edited each file individually."
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 4, 5 and 7–20 show one fetch_user per file, and each was replaced (steps 21–36). Step 38 found no remaining occurrences."
+ },
+ {
+  "claim": "Python で全モジュールを import して `show_01()` と `daily()` を動かす確認も、許可がなく実行できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 39 Bash python command was denied."
+ },
+ {
+  "claim": "`load()` に `\"user\"` と `\"order\"` 以外の種類を渡したときのエラーが、`AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The old code used getattr (step 3), which raises AttributeError. The new code does a dict lookup on _LOADERS (step 37), which raises KeyError."
+ },
+ {
+  "claim": "`\"user\"` と `\"order\"` を渡したときの結果は変わりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 shows the function bodies. Step 21 changed only the name. The mapping in step 37 points to the same functions."
+ }
+]

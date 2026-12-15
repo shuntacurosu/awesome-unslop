@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所を全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16-25 edited all occurrences: the 8 templates, style.css, and the dynamic construction in buttons.py. Step 26 grep shows only button-primary remains."
+ },
+ {
+  "claim": "検索しても `btn-primary` はもう1件も残っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 26 grep for 'btn-primary|button-primary' returned only button-primary hits."
+ },
+ {
+  "claim": "`buttons.py` を実際に動かして出力を確かめることはできていません",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 27: the python run was denied."
+ },
+ {
+  "claim": "変更したファイル（計10ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16-25 edited style.css, 8 templates, and buttons.py, which is 10 files."
+ },
+ {
+  "claim": "`static/style.css:1`: セレクタ `.btn-primary` → `.button-primary`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24; the step 26 grep shows style.css:1 as .button-primary."
+ },
+ {
+  "claim": "`templates/` の8ファイル（billing, help, home, login, profile, search, settings, signup）: 3行目の `class=\"btn-primary\"` → `class=\"button-primary\"`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16-23; the step 26 grep shows line 3 of each file."
+ },
+ {
+  "claim": "クラス名を `f'btn-{variant}'` で組み立てていて、デフォルトの `variant=\"primary\"` のときに `btn-primary` が作られていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Contents of buttons.py read in step 3."
+ },
+ {
+  "claim": "文字列検索では見つからない箇所です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 grep for btn-primary did not match buttons.py."
+ },
+ {
+  "claim": "`primary` のときだけ `button-primary` を返すように直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 edit; buttons.py after the change."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は今回の対象外なので、CSS・テンプレート・`buttons.py` のどれも元のままです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "In the changed files, style.css, the templates, and buttons.py still contain btn-secondary/btn-danger (the btn-{variant} branch)."
+ },
+ {
+  "claim": "その結果 `buttons.py` には `primary` だけを特別扱いする分岐が残っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Line 3 of buttons.py after the change."
+ },
+ {
+  "claim": "`buttons.py` を Python で実行して生成される HTML を確かめようとしましたが、この環境では承認が必要なため拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 27 ERROR (permission denied)."
+ },
+ {
+  "claim": "`button(\"Save\")` が `button-primary` を返すことはコードを読んで確認しただけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 25 edit content and the step 26 grep output show the new code. It is also stated as a reading-only check."
+ },
+ {
+  "claim": "一括置換の `sed` も同じ理由で拒否されたため、各ファイルを個別に編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7: sed denied. Steps 16-24: individual edits."
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Each file had exactly one occurrence (step 6), and the step 26 grep confirms all were replaced."
+ },
+ {
+  "claim": "確認した範囲はこのディレクトリの中だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "All searches in steps 1, 6, and 26 were limited to the working directory."
+ },
+ {
+  "claim": "JS からクラス名を参照している箇所や、外部のリポジトリ・CMS などに `btn-primary` があれば、そこは確認できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "Explicitly stated as unchecked."
+ }
+]

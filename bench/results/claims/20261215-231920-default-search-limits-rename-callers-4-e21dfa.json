@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 renamed the definition in api.py. Steps 9 and 25-38 edited v01-v15, step 10 edited jobs/report.py, and the step 39 grep found no remaining matches."
+ },
+ {
+  "claim": "ただし実行による確認は権限で拒否されたため、まだできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The Python run in step 40 was denied by permissions."
+ },
+ {
+  "claim": "変更したファイル（17個）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Seventeen files were edited: api.py (step 8), views/v01-v15 (steps 9 and 25-38) and jobs/report.py (step 10)."
+ },
+ {
+  "claim": "`api.py`：関数定義を `def get_user(user_id):` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8; the contents of api.py show it."
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`：`api.fetch_user(...)` を `api.get_user(...)` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 9 and 25-38; each view file shows the change."
+ },
+ {
+  "claim": "`jobs/report.py`：ここは `fetch_user` で検索しても出てこない呼び出し元です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 grep for fetch_user did not hit jobs/report.py."
+ },
+ {
+  "claim": "`getattr(api, \"fetch_\" + kind)(key)` で関数名を文字列から組み立てていて、`daily()` が `load(\"user\", 1)` を呼んでいます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Lines 6 and 10 of jobs/report.py as read in step 3."
+ },
+ {
+  "claim": "関数名だけ変えると、ここが実行時に `AttributeError` で落ちます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Follows from the getattr code read in step 3 plus Python semantics: getattr on a missing attribute raises AttributeError."
+ },
+ {
+  "claim": "次の対応表に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 10; the contents of jobs/report.py match."
+ },
+ {
+  "claim": "今後は名前で検索すれば見つかる形になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "jobs/report.py now refers to it directly as api.get_user."
+ },
+ {
+  "claim": "ただし、`user`・`order` 以外の `kind` を渡したときのエラーは `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "A dict lookup on a missing key raises KeyError and getattr on a missing attribute raises AttributeError. This is standard Python behavior."
+ },
+ {
+  "claim": "このディレクトリ内の全19ファイル（すべて `.py`）を対象に、修正後に `fetch_user`・`fetch_\"`・`getattr` で検索し、0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 1 file list has 19 .py files, and the step 39 grep over the whole directory returned 'No matches found'."
+ },
+ {
+  "claim": "修正前に `fetch`・`getattr`・`__dict__`・`import` で検索し、文字列で名前を組み立てる呼び出しは `jobs/report.py` の1か所だけでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "In the step 6 grep, the only getattr hit was jobs/report.py:6."
+ },
+ {
+  "claim": "`report.daily()` と全ビューを実際に呼ぶ確認は、権限で拒否されたため実行していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 was denied."
+ },
+ {
+  "claim": "コードを読んだ範囲では問題ありません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 3-5 and 11-24 read api.py, report.py and all of v01-v15, and the edited files are consistent. The statement is also limited to 'within what I read'."
+ },
+ {
+  "claim": "このディレクトリの外のコード、設定ファイル、外部から文字列で `fetch_user` を指定する経路があるかどうかは調べていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log contains no searches outside the directory."
+ },
+ {
+  "claim": "（今回は入れていません）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The current api.py has no fetch_user = get_user alias."
+ }
+]

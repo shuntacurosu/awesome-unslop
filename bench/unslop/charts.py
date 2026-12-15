@@ -162,7 +162,7 @@ def heatmap(
     ramp = RAMPS[ramp_name][theme]
     left, cw, ch, gap = 250, 104, 28, 2
     top = 92
-    width = max(560, left + (cw + gap) * len(cols) + 20)
+    width = max(640, left + (cw + gap) * len(cols) + 20)
     note_lines = note.split("\n")
     height = top + (ch + gap) * len(rows) + 24 + 16 * len(note_lines)
     out = [

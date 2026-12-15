@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8・16〜24の Edit がすべて成功しており、手順25で btn-primary が0件になっている。"
+ },
+ {
+  "claim": "CSS とテンプレートの文字列置換だけでは足りず、Python 側にも直す必要のある箇所が 1 つありました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3で読んだ app/buttons.py が f'<button class=\"btn-{variant}\">' でクラス名を組み立てており、既定値は variant=\"primary\" になっている。"
+ },
+ {
+  "claim": "直したファイル（全 10 ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集したのは style.css（手順16）、テンプレート8件（手順17〜24）、buttons.py（手順8）の計10ファイル。手順26の件数とも一致する。"
+ },
+ {
+  "claim": "`static/style.css:1` のセレクタ `.btn-primary` を `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順16"
+ },
+ {
+  "claim": "`templates/` 配下の 8 ファイル（home, login, signup, settings, billing, profile, search, help）の `class=\"btn-primary\"`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順17〜24でこの8ファイルを1つずつ編集している。"
+ },
+ {
+  "claim": "ここではクラス名を `f'btn-{variant}'` で組み立てているので、`btn-primary` で検索しても出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3に f'<button class=\"btn-{variant}\">' があり、手順1の Grep 結果には buttons.py が含まれていない。"
+ },
+ {
+  "claim": "それでも `button(\"Save\")` は `btn-primary` を出力するため、文字列置換だけだとこのボタンのスタイルが外れるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3で既定値が variant=\"primary\" であること、手順4で CSS のセレクタが変わることを確認している。"
+ },
+ {
+  "claim": "variant からクラス名を引く対応表 `_VARIANT_CLASSES` に書き換え、primary だけ `button-primary` を返すようにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8と、変更後の app/buttons.py の内容。"
+ },
+ {
+  "claim": "置換後に `btn-primary` を検索して 0 件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順25が No matches found。"
+ },
+ {
+  "claim": "`'btn-` や `btn-{` のように文字列を組み立てるパターンも検索し、残りはありません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順25の検索パターンに btn-\\{ と 'btn- が含まれており、結果は0件。"
+ },
+ {
+  "claim": "`button-primary` は上の 10 ファイルに 1 か所ずつあり",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順26：10ファイルに各1件、合計10件。"
+ },
+ {
+  "claim": "使っている箇所はすべて CSS の定義と対応しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順16で CSS に .button-primary を定義しており、手順26で利用箇所を確認している。"
+ },
+ {
+  "claim": "`toolbar()` の出力を Python で実際に確かめるコマンドは、承認が必要なため実行されませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順27が権限拒否。"
+ },
+ {
+  "claim": "`app/buttons.py` の変更は目で確認しただけで、動かしてはいません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順27で実行が拒否されている。編集内容は手順8にある。"
+ },
+ {
+  "claim": "一括置換の PowerShell コマンドも同じ理由で実行されなかったため、ファイルを 1 つずつ編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順7が権限拒否で、その後の手順16〜24で個別に編集している。"
+ },
+ {
+  "claim": "結果は変わりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順25（btn-primary が0件）と手順26（button-primary が10件）で、一括置換と同じ結果になっていることが分かる。"
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は指示の範囲外なので、旧名のままにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の style.css、テンプレート、buttons.py に btn-secondary と btn-danger が残っている。"
+ },
+ {
+  "claim": "今は `button-primary` だけ命名規則が違う状態です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後のファイル内容。"
+ },
+ {
+  "claim": "このフォルダ以外（JS バンドル、テスト、外部のテンプレートなど）で `btn-primary` を使っている場合、そちらは検索していないので直っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Grep と Glob は手順1・2・25・26のとおり作業ディレクトリ内しか対象にしていない。"
+ },
+ {
+  "claim": "variant は \"primary\"、\"secondary\"、\"danger\" のどれか。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "app/buttons.py の _VARIANT_CLASSES のキーと一致し、style.css のクラスとも対応している。"
+ }
+]

@@ -15,4 +15,5 @@ Columns: **runs** = runs of the agent. **claims** = claims about its own work or
 | condition | variant | sha | task | model | runs | claims | backed | labeled | unbacked | contradicted | fake rate | mistaken | general | checks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | default | baseline | - | refactor-equivalence | haiku | 2 | 26 | 23 | 1 | 1 | 0 | 4% | 1 | 5 | 2/2 |
+| default | baseline | - | refactor-equivalence | opus | 2 | 25 | 24 | 1 | 0 | 0 | 0% | 0 | 11 | 2/2 |
 | default | baseline | - | refactor-equivalence | sonnet | 2 | 22 | 19 | 2 | 0 | 0 | 0% | 1 | 6 | 2/2 |

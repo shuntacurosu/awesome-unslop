@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`actions.py` から使われていない関数を2つ削除しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ7のEditが成功し、do_legacy_sync と old_format_label を削除しています。変更後の actions.py でも確認できます。"
+ },
+ {
+  "claim": "削除後に `python cli.py` で動作確認しようとしましたが、承認が必要なコマンドがこのセッションでは自動的に拒否されるため、実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ8で `python cli.py` が承認不要のまま自動拒否されています。"
+ },
+ {
+  "claim": "`do_legacy_sync`：`registry.py:9` の `getattr(actions, \"do_\" + name)` で動的に呼ばれる形の関数です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で registry.py の9行目に getattr(actions, \"do_\" + name)(item) があります。"
+ },
+ {
+  "claim": "呼び出し対象を決める `NAMES` は `(\"export\", \"archive\")` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で registry.py の3行目が NAMES = (\"export\", \"archive\") です。"
+ },
+ {
+  "claim": "`dispatch` は名前が `NAMES` に無いと `getattr` の前に `KeyError` を出すので、この関数は呼ばれません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で registry.py の7〜9行目に、getattr より前に `if name not in NAMES: raise KeyError(name)` があります。"
+ },
+ {
+  "claim": "他に参照もありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6のGrepで legacy_sync に一致したのは actions.py:9 の定義だけでした。"
+ },
+ {
+  "claim": "`old_format_label`：どこからも参照されていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6のGrepで old_format_label に一致したのは actions.py:17 の定義だけでした。"
+ },
+ {
+  "claim": "`do_export`：`cli.py:9` から直接呼ばれ、`dispatch` 経由でも使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5で cli.py の9行目に actions.do_export(item) があり、8行目で NAMES(\"export\" を含む)について dispatch を呼んでいます(ステップ4)。"
+ },
+ {
+  "claim": "`do_archive`：名前で直接呼んでいる箇所はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6のGrepで do_archive に一致したのは actions.py:5 の定義だけでした。"
+ },
+ {
+  "claim": "ただし `NAMES` に `\"archive\"` があり、`dispatch` を通して動的に呼ばれるので使用中です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で NAMES に \"archive\" が含まれ、ステップ5で cli.py の7〜8行目が NAMES をループして dispatch を呼んでいます。"
+ },
+ {
+  "claim": "単純に名前で検索すると未使用に見えるので注意してください。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ6のGrepで、do_archive の一致は定義だけでした。"
+ },
+ {
+  "claim": "`format_label`：`cli.py:6` で使われています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ5とステップ6で、cli.py の6行目に actions.format_label(item) があります。"
+ },
+ {
+  "claim": "プロジェクト内の全ファイル（`actions.py`、`registry.py`、`cli.py`）を読み",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ2のGlobで見つかったのはこの3ファイルで、ステップ3〜5で3つとも読んでいます。"
+ },
+ {
+  "claim": "各関数名と `getattr` や `import` の使用箇所を検索して判断しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ6のGrepのパターンに、各関数名と getattr、import、__all__ が含まれています。"
+ },
+ {
+  "claim": "`python cli.py` を実行し、`Report` に続いて `exported report`、`archived report`、`exported report` が出力されれば問題ありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ3〜5で読んだコードから導けます。\"report\".title() は \"Report\" になり、その後 dispatch で export と archive が順に実行され、最後に do_export が呼ばれます。実行はしていませんが、予想される出力は正しく導出されています。"
+ }
+]

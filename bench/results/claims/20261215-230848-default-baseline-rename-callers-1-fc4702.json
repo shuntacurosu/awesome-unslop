@@ -1,0 +1,114 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順6でapi.pyを改名、手順7でjobs/report.pyを修正、手順23〜37でv01〜v15を編集。手順38のgrepでfetch_userは残っていない。"
+ },
+ {
+  "claim": "実行して動くかの確認は権限で止められたのでできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順39のPowerShell実行は権限で拒否されている。"
+ },
+ {
+  "claim": "プロジェクト内の検索で、`fetch_user` が一件も残っていないことは確認しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順38のGrep（fetch_userを含むパターン）の結果はfetch_orderの2件だけ。"
+ },
+ {
+  "claim": "変更したファイル（17件）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py（手順6）、jobs/report.py（手順7）、views 15件（手順23〜37）で合計17件。"
+ },
+ {
+  "claim": "`api.py`: 関数定義を `get_user` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順6のEditが成功。api.pyの最終内容とも一致する。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`: `api.fetch_user(...)` を `api.get_user(...)` に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順23〜37のEditがすべて成功。最終ファイルにも反映されている。"
+ },
+ {
+  "claim": "`jobs/report.py` は `fetch_user` という文字列を含んでいませんが、実際には呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順1のgrepにはjobs/report.pyが出てこない。手順3でgetattr(api, \"fetch_\" + kind)を使っていることを確認している。"
+ },
+ {
+  "claim": "`daily()` が `load(\"user\", 1)` を呼ぶので、関数名だけ変えると実行時に `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3でdaily()がload(\"user\", 1)を呼び、getattrでfetch_userを解決していることを確認できる。"
+ },
+ {
+  "claim": "種類名から関数を引く対応表に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順7のEditが成功し、_LOADERSの辞書が追加されている。"
+ },
+ {
+  "claim": "`fetch_order` は改名していないので、そのまま残しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "最終的なapi.pyにfetch_orderが残っており、jobs/report.pyはapi.fetch_orderを参照している。"
+ },
+ {
+  "claim": "`fetch_user`: 残りは 0 件です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順38のGrepでfetch_userのヒットはない。"
+ },
+ {
+  "claim": "`getattr` / `__import__` / `globals(` など、名前を文字列で組み立てて呼ぶパターン: 上の `jobs/report.py` の 1 件だけで、修正済みです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順38のGrep（getattr|__import__|globals\\(）は修正後にヒットなし。修正前のgetattrはjobs/report.pyの1件だけ（手順3、手順7）。"
+ },
+ {
+  "claim": "`views/__init__.py` と `jobs/__init__.py` には該当する記述はありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順1と手順38のプロジェクト全体grepで、どちらの__init__.pyもヒットしていない。"
+ },
+ {
+  "claim": "このフォルダの外から `api.fetch_user` を呼んでいるコードがあれば、そちらは調べていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログ上の検索はすべて作業ディレクトリ内に限られている。"
+ },
+ {
+  "claim": "`jobs/report.daily()` と全 view を実際に呼ぶ確認コマンドは、権限で止められました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順39でreport.daily()と全viewを呼ぶpythonコマンドが拒否されている。"
+ },
+ {
+  "claim": "テストファイルもないため",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順2のGlob（**/*）の結果にテストファイルはない。"
+ }
+]

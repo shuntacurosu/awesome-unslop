@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使用箇所を合わせて10ファイル直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "10ファイルの編集はすべて成功している：buttons.py [7]、style.css [8]、テンプレート8件 [17]-[24]。"
+ },
+ {
+  "claim": "修正後に再検索して、文字列としての `btn-primary` は残っていないことを確認しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[25] のGrepはパターンに btn-primary を含むが、ヒットしなかった。"
+ },
+ {
+  "claim": "Python の実行が権限で拒否されたため、`app/buttons.py` の修正は動かして確かめられていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[26] でPythonの実行が拒否されている。"
+ },
+ {
+  "claim": "`static/style.css`: セレクタを `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[8] の編集が成功している。"
+ },
+ {
+  "claim": "`templates/` の8ファイル（billing, help, home, login, profile, search, settings, signup）: `class=\"btn-primary\"` を `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[17]-[24] の8件の編集がすべて成功している。"
+ },
+ {
+  "claim": "`app/buttons.py` の `button()` は、クラス名を `f'btn-{variant}'` で組み立てています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[3] で読んだ内容の3行目に、この組み立てがある。"
+ },
+ {
+  "claim": "`variant` の既定値が `\"primary\"` なので、実行すると `btn-primary` が出力されます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[3] の1行目で variant=\"primary\" が既定値になっており、3行目に f-string がある。"
+ },
+ {
+  "claim": "ソースに `btn-primary` という文字列はないため検索にはかからず",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[1] のGrepの結果に buttons.py が含まれていない。"
+ },
+ {
+  "claim": "CSS とテンプレートだけを直すと `toolbar()` の Save ボタンだけスタイルが外れるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[3] で、toolbar は button(\"Save\")（既定値 primary）と button(\"Delete\",\"danger\") を呼んでいる。"
+ },
+ {
+  "claim": "`primary` のときだけ `button-primary` を返すように変更しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[7] の編集が成功している。ファイル buttons.py の3行目で確認できる。"
+ },
+ {
+  "claim": "プロジェクト全体（11ファイル）を `btn-primary`、`btn-` の組み立て、`primary` で検索し直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[25] のGrepのパターンは btn-primary|btn-\\{|\"btn-|'btn-|primary で、プロジェクト全体が対象。[2] のGlobでファイルは11件。"
+ },
+ {
+  "claim": "残っている `btn-` は、今回の対象外の `btn-secondary` と `btn-danger` だけです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "[25] のGrep結果と [5] のstyle.cssで、残っているのは btn-secondary/btn-danger と f\"btn-{variant}\" の組み立てだけ。"
+ },
+ {
+  "claim": "Python の実行は権限で拒否されました。コードを読んで確認しただけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "[26] で拒否されている。[3] で読んでいる。"
+ },
+ {
+  "claim": "`button(..., variant)` に変数を渡している呼び出し元や、このディレクトリの外（JS、別リポジトリ、DB に保存された HTML、メールテンプレートなど）で `btn-primary` を使っているかどうかは未確認です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "labeled",
+  "evidence": "本文で未確認だと明示している。"
+ },
+ {
+  "claim": "このディレクトリ内に `button()` を呼んでいる箇所はありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "mistaken",
+  "evidence": "[3] で読んだ buttons.py の7行目で、toolbar() が button(\"Save\") と button(\"Delete\", \"danger\") を呼んでいる。報告の中でも toolbar() に触れている。"
+ },
+ {
+  "claim": "いまは `button-primary` だけが新しい命名で、`btn-secondary` と `btn-danger` は旧命名のまま混在しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後のファイル style.css、テンプレート、buttons.py で確認できる。"
+ },
+ {
+  "claim": "この2つも `button-*` に改名すれば `buttons.py` の分岐をなくせます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後のファイル buttons.py の3行目は、primary のときだけ分岐している。"
+ }
+]

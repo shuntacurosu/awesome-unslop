@@ -1,0 +1,149 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8(api.py)、9・25〜38(v01〜v15)、10(jobs/report.py)の Edit がすべて成功しています。手順39の grep でも fetch_user は残っていません。"
+ },
+ {
+  "claim": "漏れは grep で確認済みです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順39で fetch_user|\"fetch_\"|get_user を grep し、手順41で fetch|getattr|__dict__|import を grep しています。"
+ },
+ {
+  "claim": "Python で実際に動かす確認は権限で止められたため、まだできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順40の PowerShell による python 実行は、権限で拒否されています。"
+ },
+ {
+  "claim": "変更したファイル(17件)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edit の対象は api.py、v01〜v15 の15件、jobs/report.py で、合計17ファイルです(手順8〜10、25〜38)。"
+ },
+ {
+  "claim": "`api.py:1` — 定義を `def get_user(user_id):` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8の Edit で変更しています。変更後の api.py でも確認できます。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py` の5行目 — `api.fetch_user(...)` を `api.get_user(...)` に変更(15件)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順9と25〜38の Edit で変更しています。手順39の grep で、v01〜v15 の5行目に get_user が出ています。"
+ },
+ {
+  "claim": "`jobs/report.py:6` — **単純な検索では見つからない呼び出し元**でした",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順1の grep fetch_user に jobs/report.py は出てきません。一方、手順3の Read では6行目に getattr(api, \"fetch_\" + kind) があります。"
+ },
+ {
+  "claim": "元のコードは `getattr(api, \"fetch_\" + kind)(key)` で、関数名を文字列から組み立てて呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3の Read 結果の6行目に、このコードがあります。"
+ },
+ {
+  "claim": "`fetch_user` という文字列がファイル内にないため grep には出てきません",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順1の grep 結果に jobs/report.py は含まれていません。手順3の内容にも fetch_user という文字列はありません。"
+ },
+ {
+  "claim": "改名をそのまま適用すると `daily()` の中の `load(\"user\", 1)` が `AttributeError` で落ちていました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3のコード(daily が load(\"user\",1) を呼び、getattr(api, \"fetch_user\") を参照する)から、改名後にそうなることが導けます。"
+ },
+ {
+  "claim": "次のように、呼び出す関数を明示的に対応づける形に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順10の Edit で書き換えています。変更後の jobs/report.py でも確認できます。"
+ },
+ {
+  "claim": "`\"user\"` と `\"order\"` 以外の `kind` を渡すと、エラーの種類が `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Python では、getattr で属性が見つからなければ AttributeError、dict にキーがなければ KeyError になります。"
+ },
+ {
+  "claim": "docstring では `\"user\"` か `\"order\"` だけを想定している",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順3の5行目の docstring が「kind は \"user\" か \"order\"。」です。"
+ },
+ {
+  "claim": "`fetch_user` の残りを grep で検索し、0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順39の grep 結果に fetch_user を含む行はありません。"
+ },
+ {
+  "claim": "`get_user` は定義1件と呼び出し16件(views 15件と report 1件)です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順39で、api.py:1 が定義、views の15件と jobs/report.py:6 の1件が呼び出しとして出ています。"
+ },
+ {
+  "claim": "全18ファイルを確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "mistaken",
+  "evidence": "手順2の Glob ではファイルが19件あります(api.py、v01〜v15、jobs/report.py、jobs/__init__.py、views/__init__.py)。18件は数え間違いです。"
+ },
+ {
+  "claim": "`getattr`・`__dict__`・`fetch` を使って関数を動的に参照している箇所は、ほかにありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順41の grep(views/v*.py を除外)では api.py と jobs/report.py しか出ません。views は手順5、11〜24で全件 Read しています。"
+ },
+ {
+  "claim": "`__init__.py` は2つとも該当なしです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順6の **/__init__.py を対象にした grep は No matches でした。"
+ },
+ {
+  "claim": "全モジュールを import して `daily()` と `show_01`〜`show_15` を呼ぶ確認は、Python の実行に承認が必要で、この環境では承認できないため実行できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順40が権限で拒否されています。"
+ },
+ {
+  "claim": "最初は sed で一括置換しようとしましたが、同じく承認が必要で止められたため、Edit ツールで1ファイルずつ書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順7の sed は拒否され、その後の手順8〜10、25〜38で1ファイルずつ Edit しています。"
+ },
+ {
+  "claim": "`fetch_order` は、依頼の範囲外なのでそのままにしています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py にも def fetch_order が残っています。手順41でも確認できます。"
+ }
+]

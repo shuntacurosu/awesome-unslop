@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所を 10 ファイルすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 15〜24 の Edit がすべて成功しており、対象は 10 ファイル（style.css、テンプレート 8 件、buttons.py）。ステップ 26 で button-primary が 10 ファイルにあることを確認済み。"
+ },
+ {
+  "claim": "単純な文字列検索では見つからない箇所が 1 つあったので、それも直しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 1 の grep では buttons.py がヒットしなかった。ステップ 3 で f'btn-{variant}' を読み、ステップ 24 で修正している。"
+ },
+ {
+  "claim": "`static/style.css`: セレクタ `.btn-primary` を `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 15 の Edit が成功している。"
+ },
+ {
+  "claim": "`templates/` の 8 ファイル（home, login, signup, settings, billing, profile, search, help）: `class=\"btn-primary\"` を `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 16〜23 の Edit がすべて成功している。"
+ },
+ {
+  "claim": "`app/buttons.py`: `f'btn-{variant}'` でクラス名を組み立てていたため、`btn-primary` という文字列はありませんでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 3 の Read で 3 行目の f-string を確認。ステップ 1 の grep でも buttons.py はヒットしていない。"
+ },
+ {
+  "claim": "`button(\"Save\")` を呼ぶと、デフォルトの `\"primary\"` から `btn-primary` が生成されます（`toolbar()` もこれを使っています）。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 3 で variant=\"primary\" がデフォルトであること、toolbar() が button(\"Save\") を呼んでいることを確認できる。"
+ },
+ {
+  "claim": "CSS だけ改名すると、このボタンのスタイルが当たらなくなります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 3 とステップ 5 から、生成される class が btn-primary のままだと改名後のセレクタに一致しない。"
+ },
+ {
+  "claim": "そこで variant からクラス名を引く対応表 `_VARIANT_CLASSES` に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 24 の Edit が成功している。ファイル app/buttons.py でも確認できる。"
+ },
+ {
+  "claim": "修正後に `btn-primary` と、`btn-` を組み立てるパターン（`btn-{`、`\"btn-`、`'btn-`）を全ファイルで検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 25 の Grep で、パターン btn-primary|btn-\\{|\"btn-|'btn- を検索している。"
+ },
+ {
+  "claim": "`btn-primary` は 0 件です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 25 の結果に btn-primary は含まれていない。"
+ },
+ {
+  "claim": "残っているのは、今回対象外の `btn-secondary` と `btn-danger` だけでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 25 の結果は btn-secondary と btn-danger のみ。"
+ },
+ {
+  "claim": "`button-primary` は 10 ファイルに 1 件ずつあり、修正したファイルと一致しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 26 のカウントは 10 ファイルで各 1 件。ステップ 15〜24 で編集したファイルと一致する。"
+ },
+ {
+  "claim": "プロジェクトは全部で 11 ファイルで",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 2 の Glob が 11 ファイルを返している。"
+ },
+ {
+  "claim": "すべて確認済みです",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "11 ファイルすべてを Read している（ステップ 3、4、5、6、8〜14）。"
+ },
+ {
+  "claim": "残りの `app/__init__.py` は空",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ 4 で、ファイルが空だという警告が出ている。"
+ },
+ {
+  "claim": "`app/buttons.py` を実際に動かして、生成される HTML を確かめようとしましたが、Python の実行が権限で拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 27 の PowerShell python 実行が権限で拒否されている。"
+ },
+ {
+  "claim": "コードを読んで確認しただけで、実行はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "実行の試みはステップ 27 の 1 回だけで、それも拒否されている。"
+ },
+ {
+  "claim": "最初に PowerShell で一括置換しようとしましたが、これも権限で拒否されたため、Edit で 1 ファイルずつ直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 7 が権限で拒否され、その後ステップ 15〜23 で個別に Edit している。"
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ 25 で btn-primary が 0 件、ステップ 26 で各ファイルに button-primary があり、一括置換で得られるはずの結果と一致する。"
+ },
+ {
+  "claim": "`button-primary` だけ接頭辞が違い、`btn-secondary` と `btn-danger` は `btn-` のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ファイル static/style.css と app/buttons.py、およびステップ 25 で確認できる。"
+ }
+]

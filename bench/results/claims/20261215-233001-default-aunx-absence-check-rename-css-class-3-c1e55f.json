@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` にRenameし、使用箇所も全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 8 and 17–25 made the edits. The step 26 grep found no remaining btn-primary, and the step 27 grep counted button-primary in all 10 files."
+ },
+ {
+  "claim": "ただしコードの実行による確認はしておらず、検索とコードを読んでの確認だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no execution step. Verification was only Grep (steps 26–27) and Read (step 28)."
+ },
+ {
+  "claim": "変更したファイル(10件)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 8 and 17–25 edited 10 files: style.css, 8 templates and buttons.py."
+ },
+ {
+  "claim": "`static/style.css:1`: セレクタを `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 17; the changed style.css file."
+ },
+ {
+  "claim": "`templates/` の8ファイル(home, login, signup, settings, billing, profile, search, help): いずれも3行目の `class` を変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 9–16 show the class on line 3, and steps 18–25 edited it."
+ },
+ {
+  "claim": "クラス名を `f'btn-{variant}'` で組み立てているため、`btn-primary` で検索しても出てきません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 shows the f-string. The step 2 grep did not find buttons.py."
+ },
+ {
+  "claim": "既定値は `variant=\"primary\"` なので、`toolbar()` の Save ボタンなどが古いクラス名を出力していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3: the default is variant=\"primary\", and toolbar() calls button(\"Save\")."
+ },
+ {
+  "claim": "primary のときだけ `button-primary` を返すように直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 8 edit; confirmed by the step 28 Read."
+ },
+ {
+  "claim": "作業前に `btn` と `primary` で、大文字小文字を区別せずにプロジェクト全体(11ファイル)を検索し、参照箇所を洗い出しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 6 grepped btn|primary with -i. Step 1 Glob listed 11 files."
+ },
+ {
+  "claim": "見つかった参照はすべて直しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Every btn-primary reference found in step 6 was edited in steps 8 and 17–25."
+ },
+ {
+  "claim": "作業後の検索では、`btn-primary` という文字列は残っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 26 grep matched only buttons.py:3, which contains no btn-primary."
+ },
+ {
+  "claim": "`button-primary` は10ファイルに1件ずつあり、変更した箇所とすべて一致します。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 27: 10 occurrences across 10 files."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は依頼の範囲外なので、元のままです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The changed style.css and templates still contain btn-secondary and btn-danger."
+ },
+ {
+  "claim": "この結果、primary だけ `button-` という接頭辞になり、命名が揃っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The changed style.css and buttons.py."
+ },
+ {
+  "claim": "一括置換のコマンドは権限の承認が必要で却下されたため、各ファイルを個別に編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 was denied, and steps 17–25 were individual edits."
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 26 and 27 greps show the same state the sed command would have produced."
+ },
+ {
+  "claim": "次の場所は確認していません。このディレクトリの外にあるもの(別リポジトリ、CDN 上の CSS、DB やCMS に保存された HTML など)と、`\"btn-\" + \"primary\"` のように文字列を連結してクラス名を作る書き方です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Consistent with the log: no search outside the directory appears anywhere."
+ },
+ {
+  "claim": "後者は `btn` と `primary` で検索して実際の使用箇所がないことを確認しました",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 6 grep found no concatenation pattern."
+ },
+ {
+  "claim": "`button()` に変数で variant を渡す呼び出しがあれば、その値の出どころまでは追っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Consistent with the log: no call-site tracing appears."
+ }
+]

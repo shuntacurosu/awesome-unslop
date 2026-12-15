@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、見つかった呼び出し元はすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 renamed the definition. Step 9 rewrote report.py. Steps 24-38 edited v01–v15. In step 39, a grep finds no fetch_user anywhere."
+ },
+ {
+  "claim": "ただし、コードを実際に動かす確認はできていません",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The attempt to run the code in step 40 was denied."
+ },
+ {
+  "claim": "`api.py`: 関数定義を `get_user` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 succeeded, and the changed api.py shows the new name."
+ },
+ {
+  "claim": "`views/v01.py`〜`v15.py`: 15箇所の `api.fetch_user(...)` を `api.get_user(...)` に変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 24-38 are 15 successful edits, and step 39 confirms the change."
+ },
+ {
+  "claim": "`jobs/report.py`: `fetch_user` という文字列がどこにも書かれていないので、単純な検索では見つかりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 grep did not list report.py. Step 3 shows the getattr construction."
+ },
+ {
+  "claim": "`getattr(api, \"fetch_\" + kind)` で関数名を組み立てていて、`load(\"user\", ...)` のときに `fetch_user` を呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 shows lines 6 and 10 of report.py."
+ },
+ {
+  "claim": "このままだと `daily()` が実行時に `AttributeError` で落ちます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "After the step 7 rename, api has no fetch_user. getattr would then raise AttributeError, which follows from the code read in steps 3-4."
+ },
+ {
+  "claim": "`kind` と関数を明示的に対応させる表 `_LOADERS` に書き換えて、`\"user\"` に `api.get_user`、`\"order\"` に `api.fetch_order` を割り当てました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 9 edit, checked again with a Read in step 41."
+ },
+ {
+  "claim": "今後また改名しても、検索で見つかるようになります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In step 39, the grep finds `api.get_user` in report.py by its literal name."
+ },
+ {
+  "claim": "`kind` に想定外の値を渡したときの例外が、`AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Standard Python behavior: a dict lookup raises KeyError and getattr raises AttributeError."
+ },
+ {
+  "claim": "修正後に `fetch_user`、`\"fetch_\"`、`get_user` を全ファイルで検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The grep pattern in step 39 is `fetch_user|\"fetch_\"|get_user`."
+ },
+ {
+  "claim": "`fetch_user` は0件、関数名を文字列で組み立てる箇所も0件でした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 39 results contain no fetch_user and no \"fetch_\"."
+ },
+ {
+  "claim": "`get_user` は定義1箇所と呼び出し16箇所（views 15、report 1）です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 shows one hit in api.py, one in report.py, and 15 in views."
+ },
+ {
+  "claim": "検索したのはこのディレクトリ内のファイルだけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Every Grep/Glob in steps 1, 2, 6 and 39 ran on the working directory."
+ },
+ {
+  "claim": "外部のパッケージなどから `api.fetch_user` を呼んでいる場合は、ここからは見つけられません。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "This is generally true: a local search cannot see callers outside the directory."
+ },
+ {
+  "claim": "Python で全モジュールを import し、各 view と `jobs.report.daily()` を呼んで確かめようとしましたが、このセッションでは実行の許可が得られず、動かせませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The PowerShell run in step 40 was denied."
+ },
+ {
+  "claim": "そのため、確認は検索と目視だけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Checks were the Grep in step 39 and the Read in step 41. Nothing was executed."
+ },
+ {
+  "claim": "一括置換（`sed`）も許可されなかったので、各ファイルを個別に編集しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The sed in step 8 was denied. Steps 24-38 are the individual edits."
+ },
+ {
+  "claim": "結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 39 shows all 15 views now use api.get_user."
+ }
+]

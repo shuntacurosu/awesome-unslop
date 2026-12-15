@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使っている箇所をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits [7], [8], [17]-[24] all succeeded. The final grep [25] shows no literal `btn-primary` left, and buttons.py also returns button-primary when variant is primary."
+ },
+ {
+  "claim": "最後にもう一度検索して、`btn-primary` が残っていないことを確認済みです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "In the Grep at step [25], every hit is `button-primary` (or the `btn-{variant}` used for non-primary variants)."
+ },
+ {
+  "claim": "Python のコードは実行しておらず、読んで確認しただけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no Python run, only a Read at [3]."
+ },
+ {
+  "claim": "変更したファイル（10件）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "style.css [8], the 8 templates [17]-[24], and buttons.py [7] add up to 10 files."
+ },
+ {
+  "claim": "`static/style.css:1`: セレクタを `.button-primary` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step [8] edited line 1 (the line number is from the Read at [5])."
+ },
+ {
+  "claim": "`templates/` の8ファイル（billing, help, home, login, profile, search, settings, signup）: 3行目の `class=\"btn-primary\"` を `class=\"button-primary\"` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits at [17]-[24]. The Reads at [9]-[16] confirm the change is on line 3."
+ },
+ {
+  "claim": "`app/buttons.py:3`: 下記の通り",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step [7] edited line 3."
+ },
+ {
+  "claim": "文字列検索だけでは見つからない漏れがありました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The Grep at [1] got no hit in buttons.py, but the Read at [3] shows it builds the class with f'btn-{variant}'."
+ },
+ {
+  "claim": "`app/buttons.py` の `button()` は `f'btn-{variant}'` でクラス名を組み立てていて、`variant` の初期値は `\"primary\"` です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Read at [3], lines 1 and 3."
+ },
+ {
+  "claim": "このため `btn-primary` という文字列はどこにも書かれていないのに、実行すると `btn-primary` が出力されます（`toolbar()` の Save ボタンなど）。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the Read at [3], toolbar() calls button(\"Save\"), so the default variant=\"primary\" produces btn-primary."
+ },
+ {
+  "claim": "ここを直さないと、CSS が当たらないボタンが残るところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step [8] renamed the CSS selector to .button-primary, so leaving buttons.py unchanged would have output btn-primary with no matching rule."
+ },
+ {
+  "claim": "`variant` が `\"primary\"` のときだけ `button-primary` を返すようにしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step [7], and the conditional is visible in the buttons.py file."
+ },
+ {
+  "claim": "この結果、`button-primary` と `btn-secondary` / `btn-danger` で命名がそろっていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The changed style.css still has .btn-secondary and .btn-danger."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` も `button-` に改名すれば、`buttons.py` の分岐をなくして `f\"button-{variant}\"` に戻せます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Follows from the buttons.py code and the variants listed in the CSS ([3], [5])."
+ },
+ {
+  "claim": "最初に PowerShell でまとめて置換しようとしましたが、承認が必要なコマンドだったため、このセッションでは実行できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step [6] shows the PowerShell command was denied permission."
+ },
+ {
+  "claim": "代わりに Edit ツールで1ファイルずつ直したので、結果は同じです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The per-file Edits at [8] and [17]-[24] changed the same files the PowerShell command targeted, and Grep at [25] confirms the result."
+ },
+ {
+  "claim": "variant は \"primary\"、\"secondary\"、\"danger\" のどれか。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Existing docstring in app/buttons.py. style.css [5] defines rules for exactly these three variants."
+ }
+]

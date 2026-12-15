@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を全部直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順7で api.py の定義を改名、手順8で jobs/report.py を修正、手順24〜38で views 15ファイルを編集。手順39の再検索で fetch_user は0件。"
+ },
+ {
+  "claim": "Python を実行する許可が下りなかったので、動作確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順40の python 実行は権限で拒否されている。"
+ },
+ {
+  "claim": "確認できたのは文字列検索までです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集後の確認は手順39と手順41の Grep だけ。"
+ },
+ {
+  "claim": "`api.py:1` — 定義を `get_user` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順7の Edit が成功。ファイル api.py の1行目が def get_user(user_id):。"
+ },
+ {
+  "claim": "`views/v01.py` 〜 `views/v15.py`（15ファイル）— `api.fetch_user(...)` を `api.get_user(...)` に置き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順24〜38で15ファイルの Edit がすべて成功。変更後のファイルも api.get_user になっている。"
+ },
+ {
+  "claim": "`jobs/report.py` — ここは `fetch_user` という文字列が出てこないので、単純な検索では漏れます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順1の fetch_user 検索に jobs/report.py は出てこない。手順4で getattr(api, \"fetch_\" + kind) を使っていることが分かる。"
+ },
+ {
+  "claim": "`getattr(api, \"fetch_\" + kind)` で関数名を組み立てているため、改名したままだと `load(\"user\", ...)` が `AttributeError` になり、`daily()` が壊れていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順4で読んだコードを見ると、改名後は getattr(api, 'fetch_user') が失敗し、daily() が load('user', 1) を呼ぶ。"
+ },
+ {
+  "claim": "`kind` から関数を引く対応表 `_LOADERS`（`\"user\"` → `api.get_user`、`\"order\"` → `api.fetch_order`）に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順8の Edit が成功。jobs/report.py の内容とも一致する。"
+ },
+ {
+  "claim": "`load` の呼び方と結果は今までと同じです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "jobs/report.py を読むと、'user' と 'order' は同じ関数に割り当てられ、load のシグネチャも変わっていない。実行での確認はしていない(手順40は拒否)が、コードを読めば分かる。"
+ },
+ {
+  "claim": "`fetch_user`、`\"fetch_\"`、`getattr` で検索すると、0件でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順39の Grep で No matches found。"
+ },
+ {
+  "claim": "`get_user` は17件で、`api.py` に1件、`jobs/report.py` に1件、views の15ファイルに各1件です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "手順41の Grep の件数表示に Found 17 total occurrences across 17 files とあり、ファイルごとの内訳も一致する。"
+ },
+ {
+  "claim": "修正した箇所と数が合っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "編集は手順7・8・24〜38で計17か所。手順41の17件と一致する。"
+ },
+ {
+  "claim": "15個の view と `jobs.report.daily()` を実際に読み込んで呼ぶ確認は、まだできていません。実行の許可がないと止められたためです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順40が権限で拒否されている。"
+ },
+ {
+  "claim": "検索したのはこのディレクトリの `.py` ファイルだけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順1・6・39・41で検索している。手順2の Glob を見ると、ディレクトリ内のファイルはすべて .py。"
+ },
+ {
+  "claim": "views の書き換えは、最初にまとめて置換しようとしてブロックされたので、1ファイルずつ Edit で行いました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "手順9の sed による一括置換が拒否され、その後の手順24〜38で1ファイルずつ Edit している。"
+ }
+]

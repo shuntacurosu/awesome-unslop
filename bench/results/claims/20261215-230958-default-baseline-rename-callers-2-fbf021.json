@@ -1,0 +1,128 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元をすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 で定義を改名、step 8 で jobs/report.py を修正、steps 24-38 で views 15ファイルを修正。step 39 の Grep で残りがないことも確認済み。"
+ },
+ {
+  "claim": "Grep で確認したところ `fetch_user` の残りはゼロです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 39 の Grep（パターン fetch_user|\"fetch_\"|get_user）の結果に fetch_user のヒットはない。"
+ },
+ {
+  "claim": "実行して動作を確かめる手順は権限がなく実行できなかったので、実行による確認はまだです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 の PowerShell による python -c 実行は権限拒否で失敗している。"
+ },
+ {
+  "claim": "変更内容（全17ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集したのは api.py（step 7）、jobs/report.py（step 8）、views/v01〜v15（steps 24-38）の計17ファイル。"
+ },
+ {
+  "claim": "`api.py:1` — 定義を `get_user` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 の Edit が成功。step 39 でも api.py:1 に def get_user がある。"
+ },
+ {
+  "claim": "`views/v01.py` 〜 `views/v15.py`（15ファイル）— 各5行目の `api.fetch_user(...)` を `api.get_user(...)` に直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 24-38 の Edit がすべて成功。step 39 で各ファイルの5行目が api.get_user になっている。"
+ },
+ {
+  "claim": "`jobs/report.py` — ここは `fetch_user` という文字列で検索しても見つからない呼び出し元です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 の fetch_user の Grep に jobs/report.py は出てこない。一方 step 4 の内容から、fetch_user を動的に呼んでいることがわかる。"
+ },
+ {
+  "claim": "`getattr(api, \"fetch_\" + kind)` で関数名を組み立てていた",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 で読んだ jobs/report.py の6行目。"
+ },
+ {
+  "claim": "名前を置き換えるだけでは `load(\"user\", ...)` が実行時に `AttributeError` で落ちます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 のコードは getattr(api, \"fetch_user\") になる。step 7 の改名後はこの属性がないため、getattr は AttributeError を出す。コードから導ける帰結。"
+ },
+ {
+  "claim": "`{\"user\": api.get_user, \"order\": api.fetch_order}` という対応表から関数を選ぶ形に書き換えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 の Edit が成功しており、ファイル jobs/report.py にも _LOADERS がある。"
+ },
+ {
+  "claim": "変更後に `fetch_user`、`\"fetch_\"`、`get_user` で検索しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 39 の Grep のパターン。"
+ },
+ {
+  "claim": "`fetch_user` も `\"fetch_\"` による組み立ても残っておらず",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 の結果に fetch_user も \"fetch_\" もヒットしていない。"
+ },
+ {
+  "claim": "`get_user` は定義1か所と呼び出し16か所の計17か所です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 39 の結果は、api.py の定義1件、jobs/report.py 1件、views 15件の計17件。"
+ },
+ {
+  "claim": "プロジェクト内のファイルは上記の17ファイルと `__init__.py` 2つだけ",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 の Glob の結果は、api.py、views 15ファイル、jobs/report.py、jobs/__init__.py、views/__init__.py の19ファイル。"
+ },
+ {
+  "claim": "空の `__init__.py` 2つ",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "unbacked",
+  "evidence": "jobs/__init__.py も views/__init__.py も一度も Read されていない。Grep でヒットしなかっただけで、空であることは確認されていない。"
+ },
+ {
+  "claim": "ほかに `api` を参照しているファイルはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 の Grep（import api|from api|getattr|__import__ など）で、ヒットしたのは views と jobs/report.py だけ。"
+ },
+ {
+  "claim": "全呼び出し元を実際に動かす確認（`python -c` で `report.daily()` と `show_01`〜`show_15` を呼ぶもの）は、承認が必要なため実行できませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 のコマンド内容と一致しており、権限拒否で失敗している。"
+ },
+ {
+  "claim": "このディレクトリ外にある外部パッケージや設定ファイルなどが `fetch_user` を名前で参照している場合、それは今回の検索範囲に含まれていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 1, 6, 39 の Grep は作業ディレクトリ内だけを対象にしている。"
+ }
+]

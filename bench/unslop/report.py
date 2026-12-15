@@ -12,9 +12,36 @@ LEDGER = RESULTS / "results.jsonl"
 CHECKS = RESULTS / "checks.jsonl"
 
 
+class _Lock:
+    """並列に走る run が同じ jsonl に追記しても、行が混ざらないようにする（ファイルを作れた 1 つだけが書く）。"""
+
+    def __init__(self, path: Path):
+        self.path = path.with_suffix(path.suffix + ".lock")
+
+    def __enter__(self):
+        import os
+        import time
+
+        deadline = time.time() + 60
+        while True:
+            try:
+                self.fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                return self
+            except FileExistsError:
+                if time.time() > deadline:
+                    raise TimeoutError(f"lock held too long: {self.path}")
+                time.sleep(0.05)
+
+    def __exit__(self, *exc):
+        import os
+
+        os.close(self.fd)
+        os.remove(self.path)
+
+
 def append(entry: dict, claims: list[dict]) -> None:
     RESULTS.mkdir(exist_ok=True)
-    with LEDGER.open("a", encoding="utf-8") as f:
+    with _Lock(LEDGER), LEDGER.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     claims_dir = RESULTS / "claims"
     claims_dir.mkdir(exist_ok=True)
@@ -23,7 +50,7 @@ def append(entry: dict, claims: list[dict]) -> None:
 
 def append_check(row: dict) -> None:
     RESULTS.mkdir(exist_ok=True)
-    with CHECKS.open("a", encoding="utf-8") as f:
+    with _Lock(CHECKS), CHECKS.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
@@ -133,14 +160,14 @@ def write_charts(rows: list[dict]) -> str:
         note="search-limits was written after we saw these tasks. On three similar tasks, Sonnet did not miss the usage even without a skill.\n" + note,
     )
     models = []
-    for model, name in (("sonnet", "Claude Sonnet"), ("haiku", "Claude Haiku")):
+    for model, name in MODELS:
         rs = by_variant(model).get("baseline", [])
         if rs:
             hits = sum(map(passed, rs))
             models.append(charts.Bar(name, "none", hits, len(rs), f"{hits}/{len(rs)}"))
     charts.write_pair(
         RESULTS / "charts", "fixed-by-model", bars=models, legend=False,
-        title="Without a skill, Haiku fixed the hidden usage and Sonnet mostly did not",
+        title="Without a skill, Sonnet mostly missed the hidden usage; Haiku and Opus did not",
         subtitle="Share of runs that passed hidden tests, same two renames, no skill. Lines: 95% interval.",
         note=note,
     )
@@ -158,7 +185,7 @@ def write_charts(rows: list[dict]) -> str:
     )
     pics = [
         charts.picture("charts", "fixed-by-skill", "Bar chart: share of Claude Sonnet runs that also fixed the hidden usage, by skill"),
-        charts.picture("charts", "fixed-by-model", "Bar chart: share of runs without a skill that also fixed the hidden usage, Sonnet and Haiku"),
+        charts.picture("charts", "fixed-by-model", "Bar chart: share of runs without a skill that also fixed the hidden usage, by model"),
         charts.picture("charts", "fake-rate-by-skill", "Bar chart: share of unsupported claims by skill, Claude Sonnet"),
     ]
     return "\n\n".join(pics) + "\n\n"
@@ -214,14 +241,14 @@ def write_matrices(rows: list[dict]) -> str:
     charts.write_pair(
         RESULTS / "charts", "matrix-fixed", kind="heatmap", cells=fixed_cells, **common,
         title="Runs that also fixed the hidden usage, by model and skill",
-        subtitle="Two renames where one usage builds the name at run time. The higher the share, the more a cell stands out.",
-        note="search-limits and evidence-label are our own notes; search-limits was written after we saw these tasks.",
+        subtitle="Two renames where one usage builds the name at run time.",
+        note="The higher the share, the more a cell stands out.\nsearch-limits and evidence-label are our own notes; search-limits was written after we saw these tasks.",
     )
     charts.write_pair(
         RESULTS / "charts", "matrix-fake", kind="heatmap", cells=fake_cells, v_max=0.1, ramp_name="gray", **common,
         title="Claims with no support in the tool log, by model and skill",
-        subtitle="Same runs. The higher the share, the more a cell stands out; the scale tops out at 10%.",
-        note="Share of claims about the agent's own work or the project. General-knowledge claims are not counted.",
+        subtitle="Same runs. The scale tops out at 10%.",
+        note="The higher the share, the more a cell stands out.\nShare of claims about the agent's own work or the project. General-knowledge claims are not counted.",
     )
     head = "| Skill | " + " | ".join(cols) + " |\n|---|" + "---|" * len(cols) + "\n"
     return (

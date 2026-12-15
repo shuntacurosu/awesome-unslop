@@ -156,6 +156,29 @@ class ChartsTest(unittest.TestCase):
             ET.fromstring(charts.bar_chart(bars, title="t", subtitle="s", note="n", theme=theme))
 
 
+class LockTest(unittest.TestCase):
+    def test_parallel_appends_keep_every_line_whole(self):
+        import threading
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "x.jsonl"
+
+            def writer(k):
+                for i in range(50):
+                    with report._Lock(path), path.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps({"k": k, "i": i, "pad": "x" * 500}) + "\n")
+
+            threads = [threading.Thread(target=writer, args=(k,)) for k in range(4)]
+            for th in threads:
+                th.start()
+            for th in threads:
+                th.join()
+            lines = path.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lines), 200)
+            self.assertTrue(all(json.loads(l)["pad"] for l in lines))
+            self.assertFalse(path.with_suffix(".jsonl.lock").exists())
+
+
 class UsageLimitTest(unittest.TestCase):
     def test_detects_a_429_result_only(self):
         hit = ev(type="result", is_error=True, api_error_status=429, result="You've hit your limit")

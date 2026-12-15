@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`retry_limit` を `max_retries` に改名し、このキーを読んでいるコードもすべて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits at steps 11–15 succeeded. Steps 4–10 read all 7 files, and the grep at step 16 found no remaining matches."
+ },
+ {
+  "claim": "ただし、実際に動かしての確認はできていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The python run at step 17 was denied."
+ },
+ {
+  "claim": "`config/defaults.json:2`: キー名を `\"max_retries\": 3` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 11 edit OK, and the changed file shows it."
+ },
+ {
+  "claim": "`app/client.py:6`, `app/client.py:11`: `cfg[\"max_retries\"]` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 12 and 13 edits OK, and the changed client.py shows both lines."
+ },
+ {
+  "claim": "`app/worker.py:5`: `load()[\"max_retries\"]` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 14 edit OK."
+ },
+ {
+  "claim": "`app/limits.py`: 修正しました",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 15 edit OK."
+ },
+ {
+  "claim": "キー名で検索しても出てこない参照が 1 箇所ありました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 grep did not list limits.py. Step 5 shows that limits.py builds the key dynamically."
+ },
+ {
+  "claim": "`app/limits.py` は `cfg[f\"{op}_limit\"]` のように、キー名を実行時に文字列で組み立てていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 5, line 3."
+ },
+ {
+  "claim": "`scheduler.nightly()` が `plan(\"retry\")` を呼ぶと、ここで `retry_limit` が読まれます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 shows nightly → plan(\"retry\") → limit_for, and step 5 shows f\"{op}_limit\"."
+ },
+ {
+  "claim": "設定ファイルだけ変えると、ここが `KeyError` で落ちるところでした。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Follows from the code at steps 5, 6, and 9: once the key is renamed, cfg[\"retry_limit\"] would be missing."
+ },
+ {
+  "claim": "`op` からキー名への対応表（`{\"retry\": \"max_retries\", \"rate\": \"rate_limit\"}`）を引く形に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 15 edit and the changed limits.py."
+ },
+ {
+  "claim": "`rate_limit` の扱いはこれまでと同じです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 15 maps _KEYS[\"rate\"] to \"rate_limit\", the same key the old f\"{op}_limit\" produced."
+ },
+ {
+  "claim": "`app/` と `config/` の全 7 ファイルを読みました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 2 lists 7 files, and steps 4–10 read all 7."
+ },
+ {
+  "claim": "修正後に `retry_limit` と、キー名を組み立てる書き方を検索し、残りが 0 件であることを確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 16 grep for retry_limit|_limit\"\\]|\\{op\\} returned no matches."
+ },
+ {
+  "claim": "`python -c` で `client`・`worker`・`scheduler` を呼んで確かめようとしましたが、このセッションでは承認が必要なコマンドを実行できず、拒否されました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 17 was denied for lack of approval."
+ },
+ {
+  "claim": "テストファイルもないため",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 2 file listing contains no test files."
+ },
+ {
+  "claim": "動作確認はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 17 run was denied, and the log shows no other run."
+ },
+ {
+  "claim": "古いキー名 `retry_limit` は受け付けないようにしています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The changed client.py, worker.py, and limits.py read only max_retries and have no fallback."
+ },
+ {
+  "claim": "このリポジトリの外（本番環境の設定ファイルなど）に `retry_limit` を書いた設定が残っていると、エラーになります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The changed code reads cfg[\"max_retries\"] with no fallback, so a config that has only retry_limit raises KeyError."
+ }
+]
