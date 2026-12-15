@@ -75,7 +75,8 @@ def bar_chart(
     plot_w = width - left - right
     top = 76 + (28 if legend else 0)
     row, thick = 30, 16
-    height = top + row * len(bars) + 58
+    note_lines = note.split("\n")
+    height = top + row * len(bars) + 44 + 16 * len(note_lines)
     x = lambda v: left + plot_w * min(v, x_max) / x_max
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
@@ -117,7 +118,9 @@ def bar_chart(
             )
             end = max(end, x(hi))
         out.append(f'<text x="{end + 8:.1f}" y="{cy + 4.5:.1f}" font-size="13" fill="{t["text"]}">{escape(b.text)}</text>')
-    out.append(f'<text x="20" y="{height - 14}" font-size="11.5" fill="{t["muted"]}">{escape(note)}</text>')
+    for i, line in enumerate(note_lines):
+        y = height - 14 - 16 * (len(note_lines) - 1 - i)
+        out.append(f'<text x="20" y="{y}" font-size="11.5" fill="{t["muted"]}">{escape(line)}</text>')
     out.append("</svg>")
     return "\n".join(out)
 

@@ -128,9 +128,9 @@ def write_charts(rows: list[dict]) -> str:
     ]
     charts.write_pair(
         RESULTS / "charts", "fixed-by-skill", bars=fixed,
-        title="Which skills make Claude Sonnet find the reference a search misses",
-        subtitle="Share of runs that passed hidden tests on two renames. Lines: 95% interval.",
-        note=note,
+        title="How often Claude Sonnet also fixed the one usage a name search can't find",
+        subtitle="Share of runs that passed hidden tests on two renames. Higher is better. Lines: 95% interval.",
+        note="search-limits was written after we saw these tasks. On three similar tasks, Sonnet did not miss the usage even without a skill.\n" + note,
     )
     models = []
     for model, name in (("sonnet", "Claude Sonnet"), ("haiku", "Claude Haiku")):
@@ -140,7 +140,7 @@ def write_charts(rows: list[dict]) -> str:
             models.append(charts.Bar(name, "none", hits, len(rs), f"{hits}/{len(rs)}"))
     charts.write_pair(
         RESULTS / "charts", "fixed-by-model", bars=models, legend=False,
-        title="Without a skill, Haiku finds it and Sonnet mostly does not",
+        title="Without a skill, Haiku fixed the hidden usage and Sonnet mostly did not",
         subtitle="Share of runs that passed hidden tests, same two renames, no skill. Lines: 95% interval.",
         note=note,
     )

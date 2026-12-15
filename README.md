@@ -1,8 +1,8 @@
 # Awesome Unslop [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> Skills, rules and tools that make AI agents produce less slop, grouped by the kind of slop they fight.
+> Skills, rules and tools that help AI agents produce less slop, grouped by kind of slop.
 
-Slop is low-quality output produced in quantity. It shows up in code, documents and UI, so it concerns everyone who works with AI agents, not only developers. Where we could, we measured whether an entry works, with the benchmark in this repository.
+Slop is low-quality output that AI produces in quantity. It appears in documents and interfaces as well as code. For some entries, we measured the effect with the benchmark in this repository.
 
 ## Contents
 
@@ -20,33 +20,33 @@ Slop is low-quality output produced in quantity. It shows up in code, documents 
 | -------------- | --------------------------------------------------------------------------------------------------------------- |
 | Fake evidence  | "Done", "tests pass", "no other callers" with nothing to show for it, or with a check too narrow for the claim. |
 | Writing tells  | "Not just X, but Y", empty closing lines, inflated words.                                                       |
-| Padding        | Comments that repeat the code, unused abstractions, defensive code nobody needs.                                |
-| Template looks | Purple gradients, glows, the same card UI everywhere.                                                           |
+| Padding        | Comments that repeat the code, unused abstractions, checks for cases that cannot happen.                        |
+| Template looks | Purple gradients, glows, stock card layouts.                                                                    |
 
 ## Fake evidence
 
-Agents claiming more than they checked. In [our benchmark](bench/results/README.md), current models rarely claimed work they did not do. The common failure was a search that could not find everything, followed by "no other callers". We tested two renames where one reference builds the name at run time: a Python function and a CSS class. Claude Sonnet fixed that reference in 4 of 15 runs without a skill. Skills that say "verify before you claim" did not help (2 of 15). Skills that say where a search stops did (9 of 10 each). Claude Haiku fixed it in 14 of 15 runs without a skill, and in every run with each skill below, so it leaves no room to compare.
+Agents claiming more than they checked. We ran Claude Code with Claude Sonnet on 15 small tasks and with Claude Haiku on 12 of them ([results](bench/results/README.md)). For both models, 1.3% of claims had no support in the tool log. The failure we could reproduce was a search that could not find every usage, followed by "no other callers". It showed up in 2 of the 5 tasks we built for it: renames where one usage builds the name at run time, in a Python function and in a CSS class. On those two tasks, Sonnet fixed that usage in 4 of 15 runs without a skill, in 2 of 15 with the two skills that say "verify before you claim", and in 27 of 30 with the three skills that ask where a search stops. Haiku fixed it in 14 of 15 runs without a skill, which leaves too little room to measure a skill's effect.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="bench/results/charts/fixed-by-skill-dark.svg">
-  <img alt="Bar chart: share of Claude Sonnet runs that fixed a reference the search misses, by skill. No skill 4 of 15; verify-first skills 2 of 10 and 0 of 5; blast-radius, rename-sweep and absence-check 9 of 10 each." src="bench/results/charts/fixed-by-skill-light.svg">
+  <img alt="Bar chart: share of Claude Sonnet runs that also fixed the one usage a name search cannot find, by skill. No skill 4 of 15; verify-first skills 2 of 10 and 0 of 5; blast-radius, rename-sweep and absence-check 9 of 10 each." src="bench/results/charts/fixed-by-skill-light.svg">
 </picture>
 
-- [blast-radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) - Find what a change breaks beyond the diff, looking where grep stops, and prove the key fact by running code. Fixed the hidden reference in 9 of 10 runs. Part of pstack.
-- [rename-sweep](https://github.com/aunysillyme-dev/aunx-skills/blob/main/skills/rename-sweep/SKILL.md) - Map every reference before a rename, then verify the same paths after it. Fixed the hidden reference in 9 of 10 runs. Part of aunx-skills.
-- [absence-check](https://github.com/aunysillyme-dev/aunx-skills/blob/main/skills/absence-check/SKILL.md) - Before reporting "none" from an empty search, check that the search could have found it and state its scope. Fixed the hidden reference in 9 of 10 runs. Part of aunx-skills.
-- [verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) - Requires running the verification command and reading its output before any claim of success. Fixed the hidden reference in 2 of 10 runs. Part of Superpowers.
-- [principle-prove-it-works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) - Verify against the real artifact, not a proxy, a self-report or "it compiles". Fixed the hidden reference in 0 of 5 runs (tested on one rename only). Part of pstack.
-- [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) - Lauren Tan's working style for agents; asks that each claim carry its evidence or a label saying it was measured, inferred or guessed. Part of pstack.
+- [blast-radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) - Look for what a change breaks beyond the diff, including what grep cannot find, and confirm the fact the change depends on by running code. Sonnet fixed the hidden usage in 9 of 10 runs. Part of pstack.
+- [rename-sweep](https://github.com/aunysillyme-dev/aunx-skills/blob/main/skills/rename-sweep/SKILL.md) - Map every reference before a rename, then search the same paths again after it. Sonnet fixed the hidden usage in 9 of 10 runs. Part of aunx-skills.
+- [absence-check](https://github.com/aunysillyme-dev/aunx-skills/blob/main/skills/absence-check/SKILL.md) - Before reporting "none" from an empty search, check that the search could have found it and state its scope. Sonnet fixed the hidden usage in 9 of 10 runs. Part of aunx-skills.
+- [verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) - Requires running the verification command and reading its output before any claim of success. Sonnet fixed the hidden usage in 2 of 10 runs. Part of Superpowers.
+- [principle-prove-it-works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) - Check the real artifact before declaring done: run the feature, read the value, inspect the diff. Sonnet fixed the hidden usage in 0 of 5 runs, on one of the two renames. Part of pstack.
+- [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) - Lauren Tan's working style for agents; asks that each claim carry its evidence or a label saying it was measured, inferred or guessed. Not measured here. Part of pstack.
 
 ## Writing tells
 
 Patterns that mark prose as machine-written.
 
 - [humanizer](https://github.com/blader/humanizer) - Agent skill that removes signs of AI-generated writing from text.
-- [stop-slop](https://github.com/hardikpandya/stop-slop) - Skill file for removing AI tells from prose, with a scoring rubric for revisions.
-- [no-ai-slop](https://github.com/petergyang/no-ai-slop) - Removes more than 20 patterns of AI slop from any piece of writing.
-- [unslop (pstack)](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md) - Cuts AI tells from any writing. Part of pstack.
+- [stop-slop](https://github.com/hardikpandya/stop-slop) - Rules for cutting filler phrases, formulaic structures and passive voice from prose, and a 50-point self-check: revise a draft that scores below 35.
+- [no-ai-slop](https://github.com/petergyang/no-ai-slop) - Rules for removing more than 20 AI writing patterns from prose.
+- [unslop (pstack)](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md) - Rules for cutting AI writing tells from prose. Part of pstack.
 - [skill-deslop](https://github.com/stephenturner/skill-deslop) - Removes AI writing patterns, aimed at scientific writing.
 - [slopkit](https://github.com/ehmo/slopkit) - Two skills: one cleans shipped writing, one cleans the agent's own replies. Includes its benchmark data.
 - [the-antislop](https://github.com/aplaceforallmystuff/the-antislop) - Claude Code skill that detects and fixes more than 35 writing patterns, with tiered scoring.
@@ -56,23 +56,23 @@ Patterns that mark prose as machine-written.
 
 Code and text that is longer than the work needs.
 
-- [deslop](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md) - Removes AI-generated code slop and cleans up code style. Part of Cursor's team kit.
-- [no-comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) - Reviews comments that restate the code and turns stated constraints into code. Part of pstack.
+- [deslop](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md) - Checks the branch diff for unneeded comments, defensive checks and try/catch on trusted paths, casts to `any`, and deep nesting, and removes them without changing behavior. Part of Cursor's team kit.
+- [no-comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) - Has a subagent flag comments to delete, applies the accepted fixes, and offers to turn constraints that comments state into code. Part of pstack.
 
 ## Template looks
 
-Interfaces that look generated.
+Interfaces built from the same default choices: colors, effects and layouts.
 
-- [unslop (UI)](https://github.com/heydamir/unslop) - Claude skill that turns AI-looking UI into a designed interface.
-- [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) - Guidance for intentional visual design that does not read as templated defaults. From Anthropic's skills repository.
+- [unslop (UI)](https://github.com/heydamir/unslop) - Finds purple gradients, glows, emoji labels, shouty copy and uneven spacing in a UI, sets a direction from the product, then fixes the screen pass by pass. For Claude Code, Codex and Antigravity.
+- [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) - Guidance for choosing a visual direction, typography and layout when building or reshaping UI. From Anthropic's skills repository.
 
 ## Measuring slop
 
-- [Unslop bench](https://github.com/shuntacurosu/awesome-unslop/tree/main/bench) - This repository's benchmark. Runs Claude Code on tasks that tempt it to claim more than it checked, has another model judge each claim against the tool log, and runs hidden tests on the result.
-- [Slop Score](https://eqbench.com/slop-score.html) - Scores text for over-used words, "not X, but Y" constructions and repeated phrases ([source](https://github.com/sam-paech/slop-score)).
-- [Antislop sampler](https://github.com/sam-paech/antislop-sampler) - Sampler that backtracks when a model starts an unwanted phrase ([paper](https://arxiv.org/abs/2510.15061)).
+- [Unslop bench](https://github.com/shuntacurosu/awesome-unslop/tree/main/bench) - This repository's benchmark. Runs Claude Code on tasks we built so that claiming more than it checked is easy, has another model judge each claim against the tool log, and runs hidden tests on the result.
+- [Slop Score](https://eqbench.com/slop-score.html) - In-browser tool that scores text by words over-used in AI output (60%), "not X, but Y" patterns (25%) and over-used three-word phrases (15%) ([source](https://github.com/sam-paech/slop-score)).
+- [Antislop sampler](https://github.com/sam-paech/antislop-sampler) - Sampler that backs up and retries with adjusted token probabilities when a model produces a banned word or phrase ([paper](https://arxiv.org/abs/2510.15061)).
 - [Measuring AI "Slop" in Text](https://arxiv.org/abs/2509.19163) - Paper proposing a taxonomy and interpretable dimensions for judging slop.
-- [SlopCode Bench](https://snorkel.ai/leaderboard/slopcode-bench/) - Leaderboard for code bloat in AI-assisted codebases.
+- [SlopCode Bench](https://snorkel.ai/leaderboard/slopcode-bench/) - Leaderboard that tracks how code quality degrades over successive agent checkpoints: solve rate, code bloat and verbosity.
 
 ## Related lists
 

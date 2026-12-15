@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="402" viewBox="0 0 760 402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Claims stated as fact without evidence: low for every skill, no clear difference">
-<rect width="760" height="402" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="404" viewBox="0 0 760 404" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Claims stated as fact without evidence: low for every skill, no clear difference">
+<rect width="760" height="404" fill="#0d1117"/>
 <text x="20" y="30" font-size="17" font-weight="600" fill="#efefef">Claims stated as fact without evidence: low for every skill, no clear difference</text>
 <text x="20" y="52" font-size="13" fill="#9c9c9c">Claude Sonnet, same runs. Share of claims about its own work or the project that the tool log does not support.</text>
 <rect x="20" y="71" width="12" height="12" rx="3" fill="#6e7681"/>
@@ -50,5 +50,5 @@
 <path d="M250.0,321.0 H303.5 Q307.5,321.0 307.5,325.0 V333.0 Q307.5,337.0 303.5,337.0 H250.0 Z" fill="#00a888"/>
 <line x1="265.8" y1="329.0" x2="448.5" y2="329.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="265.8" y1="324.0" x2="265.8" y2="334.0" stroke="#9c9c9c" stroke-width="1.5"/><line x1="448.5" y1="324.0" x2="448.5" y2="334.0" stroke="#9c9c9c" stroke-width="1.5"/>
 <text x="456.5" y="333.5" font-size="13" fill="#efefef">2.7%</text>
-<text x="20" y="388" font-size="11.5" fill="#9c9c9c">bench/results · judge rev 3 · checks rev 1 · runs up to 2026-12-15</text>
+<text x="20" y="390" font-size="11.5" fill="#9c9c9c">bench/results · judge rev 3 · checks rev 1 · runs up to 2026-12-15</text>
 </svg>
