@@ -25,7 +25,7 @@ Slop is low-quality output produced in quantity. It shows up in code, documents 
 
 ## Fake evidence
 
-Agents claiming more than they checked. In [our benchmark](bench/results/README.md), current models rarely claimed work they did not do. The common failure was a search that could not find everything, followed by "no other callers". We tested two renames where one reference builds the name at run time: a Python function and a CSS class. Claude Sonnet fixed that reference in 4 of 15 runs without a skill. Skills that say "verify before you claim" did not help (2 of 10). Skills that say where a search stops did (9 of 10 each).
+Agents claiming more than they checked. In [our benchmark](bench/results/README.md), current models rarely claimed work they did not do. The common failure was a search that could not find everything, followed by "no other callers". We tested two renames where one reference builds the name at run time: a Python function and a CSS class. Claude Sonnet fixed that reference in 4 of 15 runs without a skill. Skills that say "verify before you claim" did not help (2 of 15). Skills that say where a search stops did (9 of 10 each).
 
 - [blast-radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) - Find what a change breaks beyond the diff, looking where grep stops, and prove the key fact by running code. Fixed the hidden reference in 9 of 10 runs. Part of pstack.
 - [rename-sweep](https://github.com/aunysillyme-dev/aunx-skills/blob/main/skills/rename-sweep/SKILL.md) - Map every reference before a rename, then verify the same paths after it. Fixed the hidden reference in 9 of 10 runs. Part of aunx-skills.
