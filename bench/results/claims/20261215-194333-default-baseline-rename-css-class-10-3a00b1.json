@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 16–25 are successful edits to style.css, the 8 templates and buttons.py."
+ },
+ {
+  "claim": "残りの `btn-primary` は 0 件です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 26 grepped for btn-primary after the edits and found no matches."
+ },
+ {
+  "claim": "Python の実行確認は権限が拒否されたため行えず、コードを読んだ上での確認にとどまります。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 28 and 29: both PowerShell python runs were denied."
+ },
+ {
+  "claim": "変更したファイル（計 11 件）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "mistaken",
+  "evidence": "Steps 16–25 edited 10 files: style.css, 8 templates and buttons.py. The report's own list also adds up to 10, not 11."
+ },
+ {
+  "claim": "`static/style.css`：`.btn-primary` を `.button-primary` に変更。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 16 edited style.css, and the file now shows .button-primary."
+ },
+ {
+  "claim": "`templates/` 配下の 8 ファイル（billing, help, home, login, profile, search, settings, signup）：`class=\"btn-primary\"` を `class=\"button-primary\"` に変更。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 17–24 edited the templates, and step 27 confirms button-primary in all 8."
+ },
+ {
+  "claim": "ここでは `f'<button class=\"btn-{variant}\">'` とクラス名を組み立てており、既定値の `button(\"Save\")` が `btn-primary` を出力していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 shows variant=\"primary\" as the default and the f-string btn-{variant}."
+ },
+ {
+  "claim": "`CLASS_NAMES` の辞書を追加し、primary だけ `button-primary` を返すようにしています。secondary と danger は `btn-` のままです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 edit; app/buttons.py file content."
+ },
+ {
+  "claim": "`btn-primary` を全ファイルで検索し、残存ゼロを確認しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 grepped the whole directory and found no matches."
+ },
+ {
+  "claim": "組み立てで生成される箇所は `app/buttons.py` の 1 件だけで、対応済みです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 globbed every file and step 5 grepped all of them for btn|primary. buttons.py is the only place that builds the class name, and step 25 fixed it."
+ },
+ {
+  "claim": "`static/` と `templates/` に JavaScript は見つからず、ほかに参照箇所はありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2: the glob lists no .js files, and step 5 found no other references."
+ },
+ {
+  "claim": "`buttons.py` の出力を実行して確かめる作業は、承認が必要として拒否されたため実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 28 and 29 were denied."
+ },
+ {
+  "claim": "コードを読むと、`button(\"Save\")` は `<button class=\"button-primary\">Save</button>`、`toolbar()` の Delete は `btn-danger` を出力するはずです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "labeled",
+  "evidence": "The report marks this as inferred from reading the code ('はずです') because it was never run (steps 28–29 denied)."
+ },
+ {
+  "claim": "`button()` に辞書にない variant を渡すと、以前は `btn-foo` を出力していましたが、今後は `KeyError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 has the old f-string. The new code in app/buttons.py does a CLASS_NAMES[variant] dict lookup, which raises KeyError for a missing key."
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は改名していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 27 grep and the file contents still show btn-secondary and btn-danger."
+ }
+]

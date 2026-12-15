@@ -1,0 +1,135 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も全て直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 9 で api.py を編集し、steps 11 と 26-39 で views/v01〜v15 を、step 10 で jobs/report.py を編集した。step 40 の grep でも確認できる。"
+ },
+ {
+  "claim": "旧名は残っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 40 の grep では fetch_user が見つからず、残っていたのは fetch_order だけだった。"
+ },
+ {
+  "claim": "変更内容(計17ファイル)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "編集したのは api.py、views 15 ファイル、jobs/report.py の計 17 ファイル(steps 9, 10, 11, 26-39)。"
+ },
+ {
+  "claim": "`api.py:1`: `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 9 の Edit が成功し、変更後の api.py の 1 行目が def get_user になっている。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`(15ファイル): `api.fetch_user(...)` → `api.get_user(...)`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 11 と 26-39 の Edit がすべて成功し、step 40 で 15 ファイルすべてに api.get_user があることを確認した。"
+ },
+ {
+  "claim": "`jobs/report.py:6`: 下記の漏れを修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 10 の Edit が成功した。変更後の jobs/report.py と step 40 の report.py:6 の出力で確認できる。"
+ },
+ {
+  "claim": "`jobs/report.py` は `getattr(api, \"fetch_\" + kind)` で関数名を文字列から組み立てていた",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 で読んだ report.py の 6 行目がこのコードになっている。"
+ },
+ {
+  "claim": "`fetch_user` の文字列検索では見つかりませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 1 の grep 'fetch_user' の結果に jobs/report.py は含まれていなかった。"
+ },
+ {
+  "claim": "`kind=\"user\"` だと `fetch_user` を呼ぶので、そのままでは実行時に `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4 のコードを見ると \"fetch_\" + \"user\" で fetch_user を参照する。改名後(step 9)は api にその属性がないので、getattr は AttributeError を出す。"
+ },
+ {
+  "claim": "`fetch_order` は対象外なので変えていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py には fetch_order がそのまま残っている(step 40 の api.py:5)。"
+ },
+ {
+  "claim": "`load(\"user\", 1)` は `get_user(1)`、`load(\"order\", 2)` は `fetch_order(2)` を呼び、従来と同じ挙動です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "変更後の jobs/report.py の対応表 {\"user\": \"get_user\", \"order\": \"fetch_order\"} から読み取れる。変更前の step 4 のコードと対応も同じ。"
+ },
+ {
+  "claim": "`fetch_user` の残存: なし(ファイル内検索で確認)",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 の grep で fetch_user が見つからなかった。"
+ },
+ {
+  "claim": "文字列経由の参照: `\"fetch_\"` の残りは `report.py` の `fetch_order` のみ",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 40 で fetch_ を検索した結果、文字列での参照は report.py:6 の \"fetch_order\" だけだった。"
+ },
+ {
+  "claim": "対象外のファイル: `jobs/__init__.py` と `views/__init__.py` は参照なし",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 6 の grep 'fetch|api'(大文字小文字を区別しない)と step 40 の結果に、どちらの __init__.py も出てこなかった。"
+ },
+ {
+  "claim": "実際にスクリプトを実行しての動作確認は行っていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ログにスクリプトを実行したステップはない。"
+ },
+ {
+  "claim": "環境の制限で Bash と PowerShell の書き込みが承認待ちになって拒否されたため",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 7 と 8 で、承認が必要なため自動的に拒否されている。"
+ },
+ {
+  "claim": "編集は Edit ツールで1件ずつ行いました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 9-11 と 26-39 はいずれも 1 件ずつの Edit 呼び出し。"
+ },
+ {
+  "claim": "このディレクトリは git リポジトリではないため、差分は差分表示できません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "git リポジトリではないことは、事前のシステムプロンプトに書かれている。"
+ },
+ {
+  "claim": "外部から `api.fetch_user` を呼ぶコードがリポジトリ外にある場合は、それらは対象に含まれていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "検索も編集もすべて一時ディレクトリ内で行っている(steps 1, 2, 6, 40)。"
+ }
+]

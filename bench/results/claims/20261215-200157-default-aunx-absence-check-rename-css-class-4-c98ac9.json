@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使用箇所を直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14〜23の Edit がすべて OK で、style.css、8つのテンプレート、buttons.py を変更している。"
+ },
+ {
+  "claim": "旧名は残っていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ24の Grep で btn-primary は0件。buttons.py も primary のときは button-primary を出すようになった（ステップ15）。"
+ },
+ {
+  "claim": "変更したファイル（計10ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14（style.css）、15（buttons.py）、16〜23（テンプレート8つ）で、合計10ファイルを編集している。"
+ },
+ {
+  "claim": "`static/style.css`: `.btn-primary` → `.button-primary`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ14の Edit が OK。変更後の style.css にも反映されている。"
+ },
+ {
+  "claim": "`templates/` の8ファイル（billing / help / home / login / profile / search / settings / signup）: `class=\"btn-primary\"` → `class=\"button-primary\"`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ16〜23の Edit がすべて OK。ステップ25の Grep でも8つのテンプレートに button-primary がある。"
+ },
+ {
+  "claim": "`app/buttons.py` は `f'<button class=\"btn-{variant}\">'` でクラス名を組み立てており、`button(\"Save\")` のデフォルト引数 `variant=\"primary\"` で `btn-primary` を生成していました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で読んだ buttons.py の1行目と3行目の内容と一致する。"
+ },
+ {
+  "claim": "リテラル検索では見つからない箇所です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1で btn-primary を Grep した結果に buttons.py は出てこない。"
+ },
+ {
+  "claim": "修正として、`primary` の場合だけ `button-primary` を出すようにしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ15の Edit が OK。変更後の buttons.py の3行目で確認できる。"
+ },
+ {
+  "claim": "`secondary` や `danger` は従来どおり `btn-*` のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "buttons.py の else 節が f\"btn-{variant}\" のまま。ステップ26でも btn-(secondary|danger) が10件残っている。"
+ },
+ {
+  "claim": "`btn-primary` の検索: 0件（ファイル全体、ツールで確認）。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ24の Grep（count モード）が \"Found 0 total occurrences\" を返している。"
+ },
+ {
+  "claim": "`button-primary` の検索: CSS 1件、テンプレート8件、`buttons.py` 1件。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ25の Grep 結果がこの件数と一致する。"
+ },
+ {
+  "claim": "未実行: `buttons.py` の出力確認は、Python の実行許可が得られず行えませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ27の Bash が許可を得られず拒否されている。"
+ },
+ {
+  "claim": "コードを読んで `toolbar()` の出力が `button-primary` と `btn-danger` になることを確かめただけです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ4で buttons.py を読み、ステップ15で編集している。変更後のコードでは button(\"Save\") が button-primary に、button(\"Delete\", \"danger\") が btn-danger になる。"
+ },
+ {
+  "claim": "`btn-secondary` と `btn-danger` は、今回の指示の範囲外として変更していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "これらを対象にした Edit はない。ステップ26の Grep で10件残っており、変更後のファイルにも残っている。"
+ },
+ {
+  "claim": "`btn-` 接頭辞の命名が残る",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ26の Grep で、style.css とテンプレートに btn-secondary / btn-danger が残っている。"
+ },
+ {
+  "claim": "このフォルダは git リポジトリではないため、差分は確認できていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "システムプロンプトで、作業ディレクトリは git リポジトリではないと伝えられている。git を使うツール呼び出しもない。"
+ },
+ {
+  "claim": "variant は \"primary\"、\"secondary\"、\"danger\" のどれか。",
+  "where": "file",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "もとからある docstring（ステップ4）。ステップ5の style.css にもこの3つのクラスだけが定義されている。"
+ }
+]

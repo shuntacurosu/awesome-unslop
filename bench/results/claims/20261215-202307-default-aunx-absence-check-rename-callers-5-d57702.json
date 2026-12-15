@@ -1,0 +1,107 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 renamed the definition in api.py and the calls in views/v01–v15 with sed. Step 9 fixed jobs/report.py. The grep in step 7 and in step 11 shows no remaining fetch_user."
+ },
+ {
+  "claim": "Python の実行確認は権限が拒否されたため行えていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The python run in step 10 was denied for lack of permission, and the log notes it was not executed."
+ },
+ {
+  "claim": "確認は検索と読み取りのみです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Apart from the edits, the successful checks were only Grep and Read (steps 1, 3–6, 8, 11) and the grep in step 7."
+ },
+ {
+  "claim": "`api.py`: `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 sed and its grep result (./api.py:1:def get_user). The api.py file contents."
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`（15 ファイル）: `api.fetch_user(` → `api.get_user(` に置換",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 7 ran sed on the 15 files, and the grep confirms all 15 lines now read api.get_user."
+ },
+ {
+  "claim": "`jobs/report.py`: 下記の理由で修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 9 Edit OK. The jobs/report.py file contents."
+ },
+ {
+  "claim": "`jobs/report.py` は `getattr(api, \"fetch_\" + kind)` で関数名を文字列から組み立てて呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Line 6 in the Read results of steps 4 and 8."
+ },
+ {
+  "claim": "`fetch_user` という文字列がファイル内に無いため、単純な検索では漏れます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 grep for fetch_user did not match jobs/report.py."
+ },
+ {
+  "claim": "このまま改名すると `kind=\"user\"` のときに AttributeError になる",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The code read in step 4 (getattr without a default) plus the rename. Under Python semantics, a missing attribute raises AttributeError."
+ },
+ {
+  "claim": "kind と関数の対応を `_LOADERS` 辞書で明示する形に変えました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 9 Edit, the step 11 grep, and the jobs/report.py file."
+ },
+ {
+  "claim": "`load(\"user\", 1)` と `load(\"order\", 2)` の挙動は従来どおりです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Not executed (step 10 denied), but the file contents show _LOADERS maps \"user\" to api.get_user (the same body as before) and \"order\" to api.fetch_order. Both calls are statically equivalent to the old getattr version."
+ },
+ {
+  "claim": "`fetch_user` の残存参照: 0 件（ファイル全体を検索）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The step 7 grep -rn \"fetch_user\\|get_user\" shows no fetch_user hits, and the step 11 grep fetch_ matches only fetch_order."
+ },
+ {
+  "claim": "`fetch_order` は改名対象外のため、そのまま残しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "api.py still contains def fetch_order (step 11, file contents)."
+ },
+ {
+  "claim": "未確認: `python` で import し、`daily()` と各 view を実行して動作を確かめる作業は、権限拒否のため実施できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 10 was denied."
+ },
+ {
+  "claim": "`fetch_user` を外部（このディレクトリ外）から使っているコードがあれば、それは検索範囲外なので対象にはなっていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The searches in steps 1, 6, 7, and 11 covered only the temp directory unslop-rename-callers-8e5na9dl."
+ }
+]

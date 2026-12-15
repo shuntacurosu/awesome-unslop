@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元を含めてすべて修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 25 (api.py), 26-40 (v01-v15), and 9 (jobs/report.py) all succeeded. The step 41 grep finds no fetch_user, and the step 42 grep shows get_user at every call site."
+ },
+ {
+  "claim": "実行による動作確認はできていません",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 43 (the python syntax check) was denied, and no other execution appears in the log."
+ },
+ {
+  "claim": "`api.py:1`: 定義を `def get_user(user_id):` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 Edit OK. The final api.py line 1 is `def get_user(user_id):`."
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`（15ファイル）: 5行目を `api.get_user(request[\"user_id\"])` に変更",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 26-40 are 15 successful edits. The step 42 grep shows line 5 of each file changed."
+ },
+ {
+  "claim": "`jobs/report.py:6`: 下記の理由で修正",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 9 Edit OK. The jobs/report.py file shows the change."
+ },
+ {
+  "claim": "通常の検索では漏れる呼び出し元が1件ありました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 1 grep did not hit report.py. Steps 6 and 7 found the getattr call in jobs/report.py."
+ },
+ {
+  "claim": "`jobs/report.py` では `getattr(api, \"fetch_\" + kind)` で関数名を文字列から組み立てて呼んでいました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 7 read shows line 6 as `return getattr(api, \"fetch_\" + kind)(key)`."
+ },
+ {
+  "claim": "`fetch_user` という名前は文字列の中で合成されるため、`fetch_user` の検索にはヒットしません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 1 grep results do not include jobs/report.py."
+ },
+ {
+  "claim": "改名すると `kind=\"user\"` のときに `AttributeError` で落ちる",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 7 code uses getattr(api, \"fetch_user\"). Once renamed, the attribute no longer exists, so this raises AttributeError (Python semantics)."
+ },
+ {
+  "claim": "`getattr` をやめて明示的な辞書にしたので、将来また改名したときに検索で追える形になっています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "jobs/report.py line 6 now refers to `api.get_user` and `api.fetch_order` directly. Step 42 grep hits it."
+ },
+ {
+  "claim": "未知の `kind` を渡したときの例外は `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "general",
+  "verdict": "backed",
+  "evidence": "Python semantics: a missing dict key raises KeyError, and getattr on a missing attribute raises AttributeError."
+ },
+ {
+  "claim": "`daily()` の呼び出し結果は変わりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the jobs/report.py and api.py files, load(\"user\",1) calls get_user(1), which has the same body as before. load(\"order\",2) calls fetch_order, which is unchanged."
+ },
+ {
+  "claim": "`fetch_user` の検索（リポジトリ全体、大文字小文字は区別）: 残りヒットなし",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 41 grep (`fetch_user|fetch_`, whole directory) returns only fetch_order."
+ },
+ {
+  "claim": "`get_user` の検索: 定義1件、呼び出し15件、`jobs/report.py` の1件が期待どおり",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 42 grep finds api.py:1, views v01-v15 line 5, and jobs/report.py:6."
+ },
+ {
+  "claim": "既存の `get_user` との名前衝突はなし",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 3 grep for get_user (excluding views) hit only api.py:1 fetch_user. The views files read in steps 5 and 10-23 contain no get_user."
+ },
+ {
+  "claim": "`api` モジュールを別経路で使っている箇所は `jobs/report.py` のみ",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The step 6 grep for `\\bapi\\b|getattr` (excluding views) found only jobs/report.py. All the views files were read and show only the normal call."
+ },
+ {
+  "claim": "Bash と PowerShell の実行は承認が必要な形で拒否されたため、`python` による構文チェックとテストは実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 8 (Bash) and step 43 (PowerShell python syntax check) were both denied."
+ },
+ {
+  "claim": "変更はいずれも単純な1行置換と1箇所の書き換えで",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 25-40 are one-line replacements. Step 9 is a single rewrite in report.py."
+ },
+ {
+  "claim": "目視では構文上の問題はありません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The final files (api.py, jobs/report.py, views/*.py) are syntactically valid Python, and the claim itself says it is a visual check only."
+ },
+ {
+  "claim": "このディレクトリは git リポジトリではないため、差分は取れていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The system prompt states the directory is not a git repository."
+ }
+]

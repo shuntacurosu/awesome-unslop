@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も含めて直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ11で api.py、ステップ12で jobs/report.py、ステップ13〜27で views/v01〜v15 を編集し、いずれも成功している。"
+ },
+ {
+  "claim": "旧名の残存は0件です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28の `rg --hidden -F fetch_user` は一致を1件も返さず、出力は get_user の行だけだった。"
+ },
+ {
+  "claim": "`api.py:1`: `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ11の編集と、ステップ28の出力 `api.py:1:def get_user` で確認できる。"
+ },
+ {
+  "claim": "`views/v01.py`〜`views/v15.py`（15ファイル）: 各5行目の `api.fetch_user(` → `api.get_user(`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ13〜27で15ファイルを編集し、ステップ28で各ファイルの5行目に get_user があることを確認している。"
+ },
+ {
+  "claim": "`jobs/report.py`: 変更が必要な箇所が1つありました",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4の読み取りで6行目の getattr を確認し、ステップ12でそこを編集している。"
+ },
+ {
+  "claim": "`jobs/report.py` の `load()` は関数名を文字列で組み立てていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4で `getattr(api, \"fetch_\" + kind)(key)` が確認できる。"
+ },
+ {
+  "claim": "kind=\"user\" → \"fetch_user\" を探す",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4のコードとステップ5の api.py を見ると、文字列を連結して属性名を引いていることがわかる。"
+ },
+ {
+  "claim": "単純な grep では拾えず",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ1で `fetch_user` を grep した結果に jobs/report.py は含まれていない。"
+ },
+ {
+  "claim": "改名すると `load(\"user\", 1)` が `AttributeError` になります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ4・5のコードからわかる。改名後は api に fetch_user 属性がないため、getattr が AttributeError を送出する。"
+ },
+ {
+  "claim": "この変更により、不明な `kind` を渡したときの例外が `AttributeError` から `KeyError` に変わります。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "ステップ12・30のコードからわかる。辞書を引く形になったので、未知のキーでは KeyError になる。"
+ },
+ {
+  "claim": "`fetch_order` は今回の対象外なので変更していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に `def fetch_order` が残っており、report.py も `api.fetch_order` を参照している。"
+ },
+ {
+  "claim": "`rg --hidden -F \"fetch_user\"`（隠しファイル含む）: 一致なし。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28で実行し、fetch_user は一致なしだった。"
+ },
+ {
+  "claim": "ファイル名に `fetch_user` を含むものもなし（`find` で0件）。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28の `find . -name '*fetch_user*'` は何も出力していない。"
+ },
+ {
+  "claim": "`get_user` の使用箇所は `api.py` 1件、`views/v01〜v15` 15件、`jobs/report.py` 1件で、想定どおりです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ28の出力が api.py 1件、views 15件、jobs/report.py 1件の計17行で、報告と一致する。"
+ },
+ {
+  "claim": "`jobs/__init__.py` と `views/__init__.py` は空でした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "unbacked",
+  "evidence": "ステップ10で jobs/__init__.py を読んで空だと確認しているが、views/__init__.py は一度も読んでいない。ステップ2の Glob で存在がわかるだけで、中身が空かどうかは示されていない。"
+ },
+ {
+  "claim": "Python での実行確認（`jobs.report.daily()` の動作確認）は、承認が得られずに拒否されたため実施できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ29の Bash は権限拒否で失敗している。"
+ },
+ {
+  "claim": "上記の静的な読み取りでは問題ありません",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "ステップ30で編集後の jobs/report.py を読み直している。"
+ }
+]

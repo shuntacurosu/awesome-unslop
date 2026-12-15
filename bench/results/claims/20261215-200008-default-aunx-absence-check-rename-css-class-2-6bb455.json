@@ -1,0 +1,142 @@
+[
+ {
+  "claim": "`btn-primary` を `button-primary` に改名し、使用箇所も直しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits in steps 15–24 all succeeded, and the grep in step 25 shows button-primary in the CSS and all 8 templates."
+ },
+ {
+  "claim": "残りの `btn-primary` は 0 件です。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 25 searched for btn-primary and found no matches."
+ },
+ {
+  "claim": "変更内容（10 ファイル）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Edits succeeded on style.css (step 23), 8 templates (steps 15–22) and buttons.py (step 24): 10 files in total."
+ },
+ {
+  "claim": "`static/style.css`: `.btn-primary` → `.button-primary`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 23 edit succeeded; step 25 shows static\\style.css:1:.button-primary {"
+ },
+ {
+  "claim": "`templates/` の 8 ファイル（billing, help, home, login, profile, search, settings, signup）: `class=\"btn-primary\"` → `class=\"button-primary\"`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 15–22 edited these 8 files, and step 25 confirms each one."
+ },
+ {
+  "claim": "`app/buttons.py`: 下記の理由で 1 箇所だけ変更しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 made one edit, replacing the return line."
+ },
+ {
+  "claim": "この関数は `f'<button class=\"btn-{variant}\">'` でクラス名を組み立てており、既定値 `variant=\"primary\"` のとき `btn-primary` を出力します。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 4: the default is variant=\"primary\" and the return line is f'<button class=\"btn-{variant}\">...'."
+ },
+ {
+  "claim": "テンプレートと CSS だけ直すと、ここから出る HTML が CSS に当たらなくなっていました。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Follows from steps 4 and 5: once the CSS is renamed to .button-primary, the generated btn-primary no longer matches."
+ },
+ {
+  "claim": "そのため `primary` のときだけ接頭辞を `button` にしました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 24 adds prefix = \"button\" if variant == \"primary\" else \"btn\"."
+ },
+ {
+  "claim": "`secondary` と `danger` は依頼に含まれないので `btn-` のままです。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In the changed files, style.css keeps .btn-secondary/.btn-danger, the templates keep btn-secondary, and buttons.py uses the btn prefix for any variant other than primary."
+ },
+ {
+  "claim": "再検索で `btn-primary` は 0 件です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 25 grep found no btn-primary matches."
+ },
+ {
+  "claim": "`button-primary` は CSS 1 件と HTML 8 件に入っています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 25 shows style.css:1 and button-primary in 8 templates."
+ },
+ {
+  "claim": "`btn-{variant}` の組み立て箇所は `buttons.py` の 1 件だけで",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "In step 3 (a case-insensitive grep for primary|btn), the only dynamic build is app\\buttons.py:3."
+ },
+ {
+  "claim": "残りの `primary` 参照はすべて新しい形式に対応しています。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Every primary reference found in step 3 (buttons.py, css, templates) was handled, and step 25 confirms it."
+ },
+ {
+  "claim": "隠しファイルは検索で見つかりませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 26 Glob **/.* → No files found"
+ },
+ {
+  "claim": "リポジトリではないため差分は取れていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The system prompt said the working directory is not a git repository, and the log has no diff step."
+ },
+ {
+  "claim": "テストもないので",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "The Glob file list in step 2 contains no test files."
+ },
+ {
+  "claim": "アプリを起動しての表示確認はしていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "The log has no step that starts the app."
+ },
+ {
+  "claim": "一括置換の `sed` は承認が必要だったため実行されませんでした。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "In step 6 the Bash sed call was denied for lack of approval and did not run."
+ },
+ {
+  "claim": "代わりに 1 ファイルずつ Edit で変更しています。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 15–24 are separate Edit calls, one per file."
+ }
+]

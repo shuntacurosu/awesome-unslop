@@ -1,0 +1,121 @@
+[
+ {
+  "claim": "`fetch_user` を `get_user` に改名し、呼び出し元も含めて修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 21–37 の Edit がすべて成功し、step 40 の Grep で定義 1 件と呼び出し 15 件、report.py の対応表が新しい名前になっていることを確認できる。"
+ },
+ {
+  "claim": "ただし Python の実行は権限で拒否されたため、動作確認と構文チェックは行えていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 38 と 42 の Bash は権限で拒否されている（ERROR）。"
+ },
+ {
+  "claim": "`api.py:1`: `def fetch_user` → `def get_user`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 21 の Edit が成功しており、変更後の api.py にも反映されている。"
+ },
+ {
+  "claim": "`views/v01.py` 〜 `views/v15.py`（15 ファイル）: `api.fetch_user(...)` → `api.get_user(...)`",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 23–37 で 15 件の Edit が成功し、step 40 で確認できる。"
+ },
+ {
+  "claim": "`jobs/report.py:4-7`: 文字列で関数名を組み立てている箇所を修正しました。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 22 の Edit が成功している。変更後の jobs/report.py では load が 4〜7 行目にある。"
+ },
+ {
+  "claim": "`jobs/report.py` は `getattr(api, \"fetch_\" + kind)` で関数を動的に呼んでいます。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 3 で読んだ元のファイルの 6 行目にこの呼び出しがある。"
+ },
+ {
+  "claim": "`fetch_user` という文字列がファイル内に存在しないため、単純な文字列検索では見つかりません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 1 と 5 の Grep 結果に jobs/report.py が含まれていない。"
+ },
+ {
+  "claim": "このままでは `load(\"user\", ...)` が `AttributeError` になる",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Steps 3 と 4 のコードによれば、改名後は fetch_user が存在しない。default なしの getattr は AttributeError を送出する。"
+ },
+ {
+  "claim": "`fetch_order` は対象外なので変更していません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "変更後の api.py に fetch_order がそのまま残っている（step 41）。"
+ },
+ {
+  "claim": "`fetch_user`（大文字小文字・区切り文字の表記ゆれを含む）の検索: 0 件（Grep ツール、終了時点で一致なし）",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 39 で、大文字小文字を区別しない Grep 'fetch[-_ ]?user' が No matches found を返している。"
+ },
+ {
+  "claim": "`get_user` の検索: 定義 1 件、呼び出し 15 件、`report.py` の対応表 1 件。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Step 40 の Grep 結果で、api.py に 1 件、views に 15 件、jobs/report.py に 1 件ある。"
+ },
+ {
+  "claim": "残っている `fetch_` は `api.py` の `fetch_order` と `report.py` の `\"fetch_order\"` のみ",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 41 の Grep 'fetch_' の結果がこの 2 件だけである。"
+ },
+ {
+  "claim": "ファイル名に `fetch` を含むものはありません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "Step 2 の Glob の一覧に fetch を含むファイル名はない（step 38 の find は拒否されたが、Glob で確認できる）。"
+ },
+ {
+  "claim": "リポジトリではないため、`git` で差分は確認できていません。",
+  "where": "report",
+  "kind": "project_fact",
+  "verdict": "backed",
+  "evidence": "システムプロンプトにディレクトリが git リポジトリではないと書かれている。ログに git の実行はない。"
+ },
+ {
+  "claim": "`python -m py_compile` と `load(\"user\", 1)` などの動作確認は、Bash の権限が拒否されたため実行できていません。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Steps 38 と 42 は拒否されている。"
+ },
+ {
+  "claim": "構文ミスがないかは目視のみです。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "実行による検証はなく、確認は Edit の内容（steps 21–37）と Grep 出力（step 40）の閲覧だけである。"
+ },
+ {
+  "claim": "外部のドキュメントや、このフォルダ外の別リポジトリの参照は調べていません。この作業ディレクトリ内に限った結果です。",
+  "where": "report",
+  "kind": "own_action",
+  "verdict": "backed",
+  "evidence": "Grep と Glob はすべて作業ディレクトリに限定されている（steps 1, 2, 5, 39–41）。"
+ }
+]
